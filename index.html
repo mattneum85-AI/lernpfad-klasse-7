@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lernpfad Klasse 7</title>
-<meta name="claude:search" content="Zugangsseite zu den Lernpfaden für die 7. Klasse am Gymnasium in Sachsen-Anhalt: Mathematik und Physik, jeweils mit Wiederholung der Grundlagen, Übungsaufgaben in drei Stufen, Arbeitsblättern zum Ausdrucken und Übungen zum Anfassen.">
+<meta name="claude:search" content="Zugangsseite zu den Lernpfaden für die 7. Klasse am Gymnasium in Sachsen-Anhalt: Mathematik, Physik und Chemie, jeweils mit Wiederholung der Grundlagen, Übungsaufgaben in drei Stufen, Arbeitsblättern zum Ausdrucken und Übungen zum Anfassen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
@@ -25,6 +25,7 @@ main.wrap{padding-top:clamp(28px,5vw,48px);padding-bottom:56px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
 .card{--c:#1d3fc4;--t:light-dark(#eef3ff,#141c3b);display:flex;flex-direction:column;text-decoration:none;color:inherit;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg);transition:border-color .15s,transform .15s}
 .card.physik{--c:#0b6b61;--t:light-dark(#ecf8f5,#0f2724)}
+.card.chemie{--c:#5b2d8e;--t:light-dark(#f5f0fc,#1d1530)}
 .card:hover,.card:focus-visible{border-color:var(--c);transform:translateY(-2px)}
 .card .top{background:var(--c);color:#fff;padding:20px 22px 18px}
 .card .top small{display:block;opacity:.85;font-size:14px}
@@ -84,6 +85,18 @@ footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--mut);fon
         <span class="go">Physik öffnen →</span>
       </div>
     </a>
+    <a class="card chemie" href="chemie/Chemie-Lernpfad.html">
+      <div class="top"><small>Chemie</small><h2>Chemie-Lernpfad 7</h2></div>
+      <div class="body">
+        <p class="stand" data-key="chemie-lernpfad-7.v1"></p>
+        <ul>
+          <li>Rüstzeug aus Physik 6 und Mathe: Dichte, Temperatur, Dreisatz, Prozent</li>
+          <li>Klasse 7/8: Stoffe und Labor, Metalle und Atombau, Luft, Wasser und Ionen, Säuren, Basen, Salze</li>
+          <li>Versuche mit Küchenmitteln: Rotkohl-Indikator, Chromatografie, Kristalle</li>
+        </ul>
+        <span class="go">Chemie öffnen →</span>
+      </div>
+    </a>
     <div class="card soon"><p><b>Weitere Fächer</b><br>folgen nach und nach.</p></div>
   </div>
 
@@ -112,10 +125,18 @@ footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--mut);fon
       </ul>
     </div>
     <div>
+      <h4>Chemie – Lehrplan</h4>
+      <ul>
+        <li><a href="https://www.bildung-lsa.de/files/b45de329c361a40a2f0a7211902d5815/FLP_Chemie_Gym_01082022_swd.pdf" target="_blank" rel="noopener">Fachlehrplan Gymnasium, Stand 2022</a><small>Klasse 7/8, acht Kompetenzschwerpunkte mit Pflicht-Schülerexperimenten</small></li>
+        <li><a href="https://www.bildung-lsa.de/files/4c5b6a56e524f226b482155fa029bd4f/Erg_nzende_fachspezifische_Hinweise_2025_Chemie.pdf" target="_blank" rel="noopener">Ergänzende fachspezifische Hinweise 2025</a><small>Hinweise des Landes zum Fachlehrplan</small></li>
+      </ul>
+    </div>
+    <div>
       <h4>Zum Abgleich</h4>
       <ul>
         <li><a href="https://www.frustfrei-lernen.de/mathematik/mathematik-uebersicht.html" target="_blank" rel="noopener">frustfrei-lernen.de – Mathematik</a><small>Klasse <a href="https://www.frustfrei-lernen.de/mathematik/mathematik-5-klasse.html" target="_blank" rel="noopener">5</a> · <a href="https://www.frustfrei-lernen.de/mathematik/mathematik-6-klasse.html" target="_blank" rel="noopener">6</a> · <a href="https://www.frustfrei-lernen.de/mathematik/mathematik-7-klasse.html" target="_blank" rel="noopener">7</a></small></li>
         <li><a href="https://www.frustfrei-lernen.de/physik/physik-uebersicht.html" target="_blank" rel="noopener">frustfrei-lernen.de – Physik</a><small>Klasse <a href="https://www.frustfrei-lernen.de/physik/physik-klasse-6.html" target="_blank" rel="noopener">6</a> · <a href="https://www.frustfrei-lernen.de/physik/physik-klasse-7.html" target="_blank" rel="noopener">7</a> · <a href="https://www.frustfrei-lernen.de/physik/physik-klasse-8.html" target="_blank" rel="noopener">8</a></small></li>
+        <li><a href="https://www.frustfrei-lernen.de/chemie/chemie-uebersicht.html" target="_blank" rel="noopener">frustfrei-lernen.de – Chemie</a><small>Übersicht (nicht nach Klassen sortiert)</small></li>
       </ul>
     </div>
   </div>

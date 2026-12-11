@@ -6,6 +6,7 @@
    LAYOUT laptop: title + full-width path map, then practice; module: rules left, sticky exercise book right; phone: stacked */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1226);--ink:light-dark(#14203f,#e7ecf9);--mut:light-dark(#56627f,#a3aecb);--blue:light-dark(#1d4ed8,#8ea8ff);--onblue:light-dark(#ffffff,#0d1226);--band:light-dark(#1d3fc4,#152270);--bandink:#ffffff;--tint:light-dark(#eef3ff,#141c3b);--line:light-dark(#cfd9f0,#2a3663);--grid:light-dark(#e4ebf9,#18213f);--red:light-dark(#cc1f36,#ff8392);--hl:light-dark(#fff2a0,#4a4316);--hlk:#ffd84d}
 :root[data-fach=physik]{--band:light-dark(#0b6b61,#0c3a35);--blue:light-dark(#0f766e,#5eead4);--tint:light-dark(#ecf8f5,#0f2724);--line:light-dark(#c4e4dd,#1f4640);--grid:light-dark(#ddf1ec,#142e2a)}
+:root[data-fach=chemie]{--band:light-dark(#5b2d8e,#2e1a4a);--blue:light-dark(#6d28d9,#c4b5fd);--tint:light-dark(#f5f0fc,#1d1530);--line:light-dark(#dccdf2,#3d2e5c);--grid:light-dark(#ece3f8,#261c3a)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -157,7 +158,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .il .f-shade{fill:currentColor;fill-opacity:.15;stroke:none}.il .f-shadow{fill:light-dark(#334155,#020617)}.il .f-half{fill:light-dark(#a3afbf,#334155)}
 .il .f-gas{fill:light-dark(#fef3c7,#4a3f12)}.il .f-gas2{fill:light-dark(#fde68a,#6b5a12)}.il .f-exh{fill:light-dark(#d1d5db,#374151)}
 .il .f-oil{fill:light-dark(#fde9b0,#5c4a12)}.il .f-brick{fill:light-dark(#f2a07b,#9a4a2a)}
-.il .f-epot{fill:var(--blue)}.il .f-ekin{fill:var(--red)}.lpw{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.il .f-epot{fill:var(--blue)}.il .f-ekin{fill:var(--red)}
+.il .f-aH{fill:light-dark(#ffffff,#e5e7eb)}.il .f-aO{fill:light-dark(#f87171,#dc2626)}.il .f-aC{fill:light-dark(#6b7280,#9ca3af)}.il .f-aN{fill:light-dark(#60a5fa,#2563eb)}.il .f-aCl{fill:light-dark(#86efac,#16a34a)}.il .f-aNa{fill:light-dark(#c4b5fd,#7c3aed)}.il .f-aMe{fill:light-dark(#cbd5e1,#64748b)}.il .f-el{fill:light-dark(#1d4ed8,#93c5fd)}.il .f-flb{fill:light-dark(#93c5fd,#1d4ed8)}.il .f-fli{fill:light-dark(#e0f2fe,#7dd3fc)}.il .f-acid{fill:light-dark(#fecaca,#7f1d1d)}.il .f-base{fill:light-dark(#bfdbfe,#1e3a8a)}.il .f-neut{fill:light-dark(#bbf7d0,#14532d)}.il .f-pink{fill:light-dark(#f9a8d4,#9d174d)}.il .f-milk{fill:light-dark(#f8fafc,#cbd5e1)}.lpw{padding:clamp(24px,4vw,48px) max(5vw,16px)}
 .lpw h2{margin-top:28px}
 .lpw .src{font-size:15px;margin:-4px 0 12px}
 .quellen{list-style:none;padding:0;margin:8px 0 18px;max-width:80ch}.quellen li{padding:8px 0;border-bottom:1px solid var(--line)}.quellen small{display:block;color:var(--mut);font-size:14px}
