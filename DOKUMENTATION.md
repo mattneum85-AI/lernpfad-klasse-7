@@ -119,6 +119,28 @@ Insgesamt 11 Module mit 234 Aufgabentypen und Skizzen: Spiegel, Diagramme, Linse
 - Die Seite bietet nur wenige Übungsseiten mit je 2–3 Aufgaben (Dichte, Ohm'sches Gesetz, Leistung, Linsen). Zu Hebel, Druck, Auftrieb und Wärmekapazität gibt es dort keine.
 - Alle Aufgaben hier sind selbst geschrieben, Texte wurden nicht übernommen.
 
+## 3b. Chemie
+
+**Grundlage:** [Fachlehrplan Chemie Gymnasium Sachsen-Anhalt, Stand 01.08.2022](https://www.bildung-lsa.de/files/b45de329c361a40a2f0a7211902d5815/FLP_Chemie_Gym_01082022_swd.pdf) und die [Ergänzenden fachspezifischen Hinweise 2025](https://www.bildung-lsa.de/files/4c5b6a56e524f226b482155fa029bd4f/Erg_nzende_fachspezifische_Hinweise_2025_Chemie.pdf). Chemie beginnt in Klasse 7 mit dem Doppeljahrgang 7/8. Vorne steht deshalb ein Modul „Rüstzeug“ mit dem nötigen Vorwissen aus Physik 6 und Mathe. Alle acht Kompetenzschwerpunkte haben je ein Modul.
+
+| Modul | Kompetenzschwerpunkt | Inhalte |
+|---|---|---|
+| Rüstzeug (F) | – | Teilchenmodell, Dichte, Temperatur, Dreisatz und Prozent für Chemie |
+| Stoffe & Labor | Chemie als Naturwissenschaft beschreiben | Sicherheit und GHS, Laborgeräte, Brenner, Stoffeigenschaften, Aggregatzustände, Reinstoff/Gemisch, Trennverfahren, chemische Reaktion |
+| Metalle & Atombau | Stoffklasse der Metalle untersuchen | Metalleigenschaften, Metallbindung, Atombau (Kern-Hülle, Schalen), PSE, Legierungen, Redoxreihe einfach |
+| Luft & Verbrennung | Bestandteile der Luft charakterisieren | Luftzusammensetzung, Nachweise, Oxidation, Branddreieck, Energie bei Reaktionen, Reaktionsgleichungen und Ausgleichen, Massenerhaltung, Katalysator (Vorgriff) |
+| Wasser & Ionen | Wasser als besonderes Oxid analysieren | Wasser als Oxid, Knallgas, Hofmann-Apparat, Dipol, Ionen und Ionenbildung, Ionengitter, Hydratation |
+| Säuren | Reaktion von Nichtmetalloxiden mit Wasser untersuchen | saure Lösungen, Säuren aus Nichtmetalloxiden, saurer Regen, Indikatoren, H₃O⁺ (Vorgriff) |
+| Basen & pH | Reaktion von Metalloxiden mit Wasser untersuchen | Hydroxide, Laugen, pH-Skala, Alltags-pH, Faktor 10 (Zusatz, Vorgriff) |
+| Neutralisation & Salze | Neutralisation als eine Salzbildungsreaktion erläutern | Neutralisation, Salzformeln, Salzbildung, Salz in der Region (Halle, Bad Dürrenberg, Schönebeck, Staßfurt) |
+| Systematik & Nachweise | Säuren, Basen und Salze vergleichen und systematisieren | genetische Reihen, Nachweisreaktionen, Vergleich der Stoffklassen, Umwelt |
+
+Insgesamt 9 Module mit **163 Aufgabentypen**, **38 Bildern im Merkwissen** und 14 Aufgabenskizzen (GHS, PSE, Atom, Gitter, Branddreieck, Hofmann, Energiediagramm, pH, NaCl-Gitter, Nachweise u. a.). Formeln werden als Auswahl abgefragt, Gleichungen mit einem Zahlenfeld je Stoff ausgeglichen. Zu jedem Modul gibt es **Versuche zum Selbermachen** mit Küchenmitteln, z. B. Rotkohl-Indikator, Chromatografie mit Kaffeefilter, Kristalle züchten. Versuche mit Hitze oder Strom nur mit einem Erwachsenen. Bei der Elektrolyse wird Natron verwendet, kein Kochsalz, weil dabei Chlor entstehen kann.
+
+**Vorgriffe** sind vereinfacht und als „Vorgriff“ markiert, ohne neue Formelgrößen: H₃O⁺, Katalysator, Faktor 10 je pH-Stufe.
+
+**Abgleich mit frustfrei-lernen.de** ([Chemie-Übersicht](https://www.frustfrei-lernen.de/chemie/chemie-uebersicht.html)): Chemie ist dort nicht nach Klassen sortiert, und eigene Seiten für Klasse 7/8 gibt es nicht. Die Grundlagen-Themen dort (Atombau, PSE, Trennverfahren, Luft, exotherm/endotherm, Mol) sind hier abgedeckt, das Mol nur als Vorgriff über die molare Masse. Alle Aufgaben hier sind selbst geschrieben.
+
 ---
 
 ## 4. Funktionen
@@ -226,10 +248,14 @@ learning course/
 │   ├── Mathe-Lernpfad.html    fertige Einzeldatei (wird gebaut, nicht von Hand ändern)
 │   ├── index.html             Seite für die Ordner-Version
 │   └── js/  m14.js, m56.js, m7.js (Module), ergaenzung.js (Lehrplan-Ergänzungen), bilder.js (Bilder + Aufgabenskizzen LP.MB), praxis.js (Zum Anfassen), fach.js
-└── physik/
-    ├── Physik-Lernpfad.html   fertige Einzeldatei (wird gebaut)
+├── physik/
+│   ├── Physik-Lernpfad.html   fertige Einzeldatei (wird gebaut)
+│   ├── index.html
+│   └── js/  p6.js (Klasse 6 + Aufgabenskizzen), p78.js (Klasse 7/8), bilder.js (Bilder im Merkwissen), praxis.js (Versuche), fach.js
+└── chemie/
+    ├── Chemie-Lernpfad.html   fertige Einzeldatei (wird gebaut)
     ├── index.html
-    └── js/  p6.js (Klasse 6 + Aufgabenskizzen), p78.js (Klasse 7/8), bilder.js (Bilder im Merkwissen), praxis.js (Versuche), fach.js
+    └── js/  daten.js (Elemente, Ionen, Salze, Gleichungen, Formel-Helfer LP.CHEM), c7.js (Rüstzeug bis Wasser), c8.js (Säuren bis Systematik), bilder.js (Bilder + Skizzen LP.CF), praxis.js (Versuche), fach.js
 ```
 
 Jedes Fach legt in `fach.js` fest:
@@ -288,13 +314,14 @@ Ein neues Fach oder Modul folgt demselben Muster. Neue Module erscheinen automat
 | 8 | Physik-Abgleich mit dem Fachlehrplan: Lücken in allen 11 Themen geschlossen (`physik/js/ergaenzung.js`): Merkwissen ergänzt und 58 neue Aufgabentypen (jetzt 226). Neu u. a.: schiefe Ebene mit Kräftezerlegung, Reibung als Vorgriff auf Klasse 9, einseitiger Hebel, feste/lose Rolle, ebener Spiegel und Hohlspiegel, Reinstoff/Stoffgemisch, Bewegungsformen und Reaktionsweg, Thermometer, Schaltzeichen, thermodynamische Systeme, Wetter, Luftdruck, dynamischer Auftrieb, Volumenarbeit, Dieselmotor, Potenziometer und Kommutator. 4 neue Bilder. Test: 226 Aufgabentypen, 0 Fehler. |
 | 9 | Kräfte & Energie vertieft: Hebel in drei Abschnitte geteilt (Begriffe und Lösungsschritte, zweiseitiger Hebel, einseitiger Hebel mit Kraftarm bzw. Lastarm länger). Eigene Abschnitte für Rollen und Flaschenzug (lose Rolle als Hebel erklärt), schiefe Ebene mit Grenzfällen, Goldene Regel mit Vergleichstabelle. Reibung als Vorgriff vereinfacht: ohne Reibungszahl μ, nur Messen mit dem Kraftmesser und Zusammenhänge. Neues Bild „Hebelarten im Vergleich“. Die Kräfte-Aufgaben stehen jetzt im Modul selbst (`p78.js`). 234 Aufgabentypen, 0 Fehler. |
 | 10 | Mathe-Abgleich mit dem Fachlehrplan: 60 selbst gezeichnete Bilder im Merkwissen (vorher 1), 7 Aufgabenskizzen, vertieftes Merkwissen mit 13 neuen Abschnitten (`mathe/js/ergaenzung.js`) und 45 neue Aufgabentypen (jetzt 347). Test: 347 Aufgabentypen, 0 Fehler, alle Bilder platziert. |
+| 11 | Chemie nach dem Fachlehrplan 2022: Rüstzeug-Modul und 8 Module für die Kompetenzschwerpunkte 7/8, 163 Aufgabentypen, 38 Bilder und 14 Skizzen, Versuche mit Küchenmitteln, Lehrplan-Seite mit allen verbindlichen Schülerexperimenten. Karte auf der Zugangsseite, Offline-Speicher `lernpfad7-v9`. Test: 163 Aufgabentypen je 300-mal, 0 Fehler. Alle 54 Reaktionsgleichungen, 36 Neutralisationen und 90 Salzformeln automatisch auf Ausgleich geprüft. |
 
 ## 9. Mögliche nächste Schritte
 - Themen 7/8 ergänzen: lineare Funktionen, Pythagoras, Körper, Ähnlichkeit, Baumdiagramme.
 - Mit dem Stoffverteilungsplan der Schule abgleichen und die Reihenfolge der Klasse-7-Module anpassen.
 - Die Gymnasial-Fassung von 2022 mit der Grundlage von 2019 vergleichen und Abweichungen einarbeiten.
-- Weitere Fächer im selben Aufbau anlegen, zum Beispiel Biologie oder Chemie.
-- Physik mit dem Stoffverteilungsplan der Schule abgleichen: Welche 7/8-Themen kommen in Klasse 7?
+- Weitere Fächer im selben Aufbau anlegen, zum Beispiel Biologie.
+- Physik und Chemie mit dem Stoffverteilungsplan der Schule abgleichen: Welche 7/8-Themen kommen in Klasse 7?
 
 ---
 
@@ -309,11 +336,15 @@ Alle Links wurden am 11.12.2026 geprüft und waren erreichbar. Dieselbe Übersic
 | Mathematik | [Fachlehrplan Gymnasium, angepasste Fassung 01.08.2022 (PDF)](https://lisa.sachsen-anhalt.de/fileadmin/Bibliothek/Politik_und_Verwaltung/MK/LISA/Unterricht/Lehrplaene/Gym/Anpassung_2022/FLP_Mathe_Gym_010822_swd.pdf) | aktuelle Fassung, Vergleich mit 2019 steht noch aus |
 | Mathematik | [Fachlehrplan Grundschule, Stand 01.08.2026 (PDF)](https://www.bildung-lsa.de/files/7c5f6ff122fa27b7eb9822ab54ee6396/FLP_GS_Mathe_LT_01082026.pdf) | Fundament Klasse 1–4 |
 | Physik | [Fachlehrplan Gymnasium, Stand 01.08.2022 (PDF)](https://www.bildung-lsa.de/files/b45de329c361a40a2f0a7211902d5815/FLP_Physik_Gym_01082022_swd.pdf) | Klasse 6 und 7/8, Schülerexperimente |
+| Chemie | [Fachlehrplan Gymnasium, Stand 01.08.2022 (PDF)](https://www.bildung-lsa.de/files/b45de329c361a40a2f0a7211902d5815/FLP_Chemie_Gym_01082022_swd.pdf) | Doppeljahrgang 7/8, Schülerexperimente |
+| Chemie | [Fachlehrplan Gymnasium, Stand 01.07.2019 (PDF)](https://www.bildung-lsa.de/files/b45de329c361a40a2f0a7211902d5815/Chemie_FLP_Gym_01_07_2019.pdf) | Vergleich |
+| Chemie | [Ergänzende fachspezifische Hinweise 2025 (PDF)](https://www.bildung-lsa.de/files/4c5b6a56e524f226b482155fa029bd4f/Erg_nzende_fachspezifische_Hinweise_2025_Chemie.pdf) | aktuelle Hinweise |
 
 ### Zum Abgleich (keine Texte übernommen)
 | Fach | Seiten |
 |---|---|
 | Mathematik | [Übersicht](https://www.frustfrei-lernen.de/mathematik/mathematik-uebersicht.html) · [Klasse 5](https://www.frustfrei-lernen.de/mathematik/mathematik-5-klasse.html) · [Klasse 6](https://www.frustfrei-lernen.de/mathematik/mathematik-6-klasse.html) · [Klasse 7](https://www.frustfrei-lernen.de/mathematik/mathematik-7-klasse.html) · [Aufgaben und Übungen](https://www.frustfrei-lernen.de/mathematik/mathematik-aufgaben-uebungen.html) |
 | Physik | [Übersicht](https://www.frustfrei-lernen.de/physik/physik-uebersicht.html) · [Klasse 6](https://www.frustfrei-lernen.de/physik/physik-klasse-6.html) · [Klasse 7](https://www.frustfrei-lernen.de/physik/physik-klasse-7.html) · [Klasse 8](https://www.frustfrei-lernen.de/physik/physik-klasse-8.html) |
+| Chemie | [Übersicht](https://www.frustfrei-lernen.de/chemie/chemie-uebersicht.html) |
 
-Ändert das Land einen Lehrplan, wechselt meist die Adresse. Dann die Links in `mathe/js/fach.js`, `physik/js/fach.js`, `index.html` und hier anpassen und neu bauen.
+Ändert das Land einen Lehrplan, wechselt meist die Adresse. Dann die Links in `mathe/js/fach.js`, `physik/js/fach.js`, `chemie/js/fach.js`, `index.html` und hier anpassen und neu bauen.
