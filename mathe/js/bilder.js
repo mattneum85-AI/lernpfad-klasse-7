@@ -487,7 +487,7 @@ const kreisbegriffe = () => {
   const [d1, d2] = [p(210), p(30)]; s += G('c-red', L(...d1, ...d2, 'thick'), T(d2[0] - 26, d2[1] + 2, 'd', '')) ;
   const rr = p(75); s += G('c-blue', L(...M, ...rr, 'thick'), T((M[0] + rr[0]) / 2 - 10, (M[1] + rr[1]) / 2, 'r', ''));
   const s1 = p(250), s2 = p(320); s += L(...s1, ...s2, 'thick') + T((s1[0] + s2[0]) / 2 - 4, (s1[1] + s2[1]) / 2 - 8, 'Sehne', 'sm');
-  const k1 = p(115), k2 = p(165), dx = k2[0] - k1[0], dy = k2[1] - k1[1]; s += L(k1[0] - dx * .5, k1[1] - dy * .5, k2[0] + dx * .6, k2[1] + dy * .6) + T(k2[0] + dx * .6 - 4, k2[1] + dy * .6 + 14, 'Sekante', 'sm', 'end');
+  const k1 = p(115), k2 = p(165), dx = k2[0] - k1[0], dy = k2[1] - k1[1]; s += L(k1[0] - dx * .5, k1[1] - dy * .5, k2[0] + dx * .6, k2[1] + dy * .6) + T(k2[0] + dx * .6 + 6, k2[1] + dy * .6 + 12, 'Sekante', 'sm', 'start');
   const t = p(0); s += L(t[0], 20, t[0], 200) + L(...M, ...t, 'dash c-mut') + rightMark(t, [t[0], 20], M, 8) + T(t[0] + 6, 30, 'Tangente', 'sm', 'start');
   s += L(250, 172, 320, 110) + T(324, 106, 'Passante', 'sm', 'start') + C(...M, 3.5, 'f-ink nos') + T(M[0] + 4, M[1] + 18, 'M', 'sm');
   return fig(390, 212, 'Begriffe am Kreis', 'Radius r (blau) und Durchmesser d = 2r (rot). Eine Sehne verbindet zwei Kreispunkte. Eine Sekante schneidet den Kreis, eine Tangente berührt ihn und steht senkrecht auf dem Berührungsradius, eine Passante verfehlt ihn.', s);
