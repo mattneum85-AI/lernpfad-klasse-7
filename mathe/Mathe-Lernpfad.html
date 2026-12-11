@@ -68,6 +68,7 @@ h3{font-size:19px;font-weight:600;margin:26px 0 8px}
 .due li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
 .due span{color:var(--mut);font-size:14px}
 .lvls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.lvls.l4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .lvls b{font-size:17px}
 .lvls p{margin:6px 0 0}
 .crumb{margin:0 0 10px;font-size:14px;opacity:.85}
@@ -95,6 +96,8 @@ h3{font-size:19px;font-weight:600;margin:26px 0 8px}
 .ctl{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
 .ctl2{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg.l4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.seg.l4 button{font-size:14px}
 .seg button{font:inherit;font-size:15px;font-weight:600;border:0;background:var(--bg);color:var(--ink);min-height:48px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;padding:4px}
 .seg button+button{border-left:1.5px solid var(--line)}
 .seg button span{font-size:12px;color:var(--mut)}
@@ -220,6 +223,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .tk-k .tk-h{gap:6px}
 .tk-k .tk-tag{font-size:11px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .tk-work.w3{height:46mm}
+.tk-work.w4{height:62mm}
 .tk-ans{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:14px}
 .tk-opt{display:flex;flex-wrap:wrap;gap:6px 22px}
 .tk-act{border:1.5px dashed #1d3fc4;border-radius:6px;padding:6px 12px;margin-top:12px;break-inside:avoid}
@@ -242,8 +246,8 @@ body{background:#fff}
 .sheet{box-shadow:none;padding:0;max-width:none;font-size:11.5pt}
 .sols{break-before:page;page-break-before:always;border-top:0}
 }
-@media(max-width:960px){.pgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mgrid{grid-template-columns:minmax(0,1fr)}.prac{position:static;max-height:none;overflow:visible}.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.lvls{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:repeat(3,minmax(0,1fr))}.st:nth-child(3n)::before{right:50%}.st:nth-child(3n+1)::before{left:50%}.brand{font-size:16px}.nav a{padding:6px 9px;font-size:14px}.q{font-size:17px}.iw input{width:9em}
+@media(max-width:960px){.lvls.l4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mgrid{grid-template-columns:minmax(0,1fr)}.prac{position:static;max-height:none;overflow:visible}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.lvls,.lvls.l4{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:repeat(3,minmax(0,1fr))}.st:nth-child(3n)::before{right:50%}.st:nth-child(3n+1)::before{left:50%}.brand{font-size:16px}.nav a{padding:6px 9px;font-size:14px}.q{font-size:17px}.iw input{width:9em}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td:last-child{white-space:normal}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mut)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
@@ -883,7 +887,7 @@ gens: {
 () => { const [a, b] = [R(1, 8), R(2, 9)], [c, d] = [R(1, 8), R(2, 9)]; return T(`Berechne: ${FP(-a, b)} · ${F(c, d)}`, [A.frac(-a * c, b * d, { red: true })], `Verschiedene Vorzeichen → negativ. ${F(a + ' · ' + c, b + ' · ' + d)} = ${F(a * c, b * d)} → <b>${FR(-a * c, b * d)}</b>`, 'Vorzeichenregel und Bruchrechnung kombinieren.'); },
 ],
 3: [
-() => { const a = nz(-6, 6), b = R(-9, 9), c = R(-9, 9), e = nz(-6, 6), d = e * R(-9, 9), v = a * (b - c) + d / e; return T(`Berechne: ${N(a)} · (${N(b)} − ${P(c)}) + ${P(d)} : ${P(e)}`, [A.num(v)], `Klammer: ${N(b)} − ${P(c)} = ${N(b - c)}. Punkt: ${N(a)} · ${P(b - c)} = ${N(a * (b - c))} und ${P(d)} : ${P(e)} = ${N(d / e)}. Strich: ${N(a * (b - c))} + ${P(d / e)} = <b>${N(v)}</b>`, 'Klammer → Punkt → Strich – und auf jedes Vorzeichen achten.'); },
+() => { const a = nz(-6, 6), b = nz(-9, 9), c = nz(-9, 9), e = nz(-6, 6), d = e * nz(-9, 9), v = a * (b - c) + d / e; return T(`Berechne: ${N(a)} · (${N(b)} − ${P(c)}) + ${P(d)} : ${P(e)}`, [A.num(v)], `Klammer: ${N(b)} − ${P(c)} = ${N(b - c)}. Punkt: ${N(a)} · ${P(b - c)} = ${N(a * (b - c))} und ${P(d)} : ${P(e)} = ${N(d / e)}. Strich: ${N(a * (b - c))} + ${P(d / e)} = <b>${N(v)}</b>`, 'Klammer → Punkt → Strich – und auf jedes Vorzeichen achten.'); },
 () => { const L = [['7', 0], ['−4', 1], ['−2/3', 2, F(-2, 3)], ['0,25', 2], ['√2', 3], ['√16', 0], ['−√9', 1], ['π', 3], ['−0,5', 2], ['12/4', 0, F(12, 4)]], [t, v, html] = pick(L);
   return T(`Zu welchem kleinsten Zahlenbereich gehört ${html || t}?`, A.ch(['ℕ', 'ℤ', 'ℚ', 'ℝ'], v), `${html || t} ${['ist eine natürliche Zahl', 'ist ganz, aber negativ', 'ist ein Bruch, aber nicht ganz', 'ist irrational (unendlicher, nicht periodischer Dezimalbruch)'][v]} → <b>${['ℕ', 'ℤ', 'ℚ', 'ℝ'][v]}</b>`, 'Rechne den Wert erst aus, wenn möglich (z. B. √16).'); },
 () => { let xs; do xs = Array.from({ length: 5 }, () => R(-10, 8)); while (sum(xs) % 5); return T(`Tagestiefsttemperaturen einer Woche in Magdeburg (°C): ${xs.map(N).join('; ')}. Berechne den Mittelwert.`, [A.num(sum(xs) / 5, { u: '°C' })], `Summe: ${N(sum(xs))}. Mittelwert: ${N(sum(xs))} : 5 = <b>${N(sum(xs) / 5)} °C</b>`, 'Summe aller Werte geteilt durch die Anzahl – negative Werte mitrechnen.'); },
@@ -1915,6 +1919,70 @@ auf('rationale-zahlen', {
       return T(`Rechne geschickt: ${N(-a)} + [${P(-b)} − (${N(-a)} + ${N(c)})]`, [A.num(v)], `Innere Klammer auflösen (Minus davor):<br>${N(-a)} + [${P(-b)} + ${a} − ${N(c)}]<br>Eckige Klammer weglassen, Gegenzahlen suchen: ${N(-a)} + ${a} = 0<br>Rest: ${N(-b)} − ${N(c)} = −(${N(b)} + ${N(c)}) = <b>${N(v)}</b>`, `Löse die Klammern von innen nach außen auf. Wo steckt die Gegenzahl von ${N(-a)}?`); }],
 });
 
+/* ---- Rationale Zahlen: Stufe 4 „Profi“ ---- */
+{
+const sup = (b, e) => `${b}<sup>${e}</sup>`, FP = LP.FP, frac = A.frac;
+mod('rationale-zahlen').gens[4] = [
+  // Summe aller ganzen Zahlen in einem Bereich: Gegenzahlen-Paare
+  () => { const a = R(25, 90), up = Math.random() < .6, b = up ? a + R(2, 4) : a - R(2, 4);
+    let v = 0; for (let k = -a; k <= b; k++) v += k; const rest = up ? `${a + 1} bis ${b}` : `−${a} bis −${b + 1}`;
+    return T(`Berechne die Summe aller ganzen Zahlen von −${a} bis ${b}:<br>(−${a}) + (−${a - 1}) + (−${a - 2}) + … + ${b - 1} + ${b}`, [A.num(v)],
+      `Gegenzahlen-Paare: (−${Math.min(a, b)}) + ${Math.min(a, b)} = 0, (−${Math.min(a, b) - 1}) + ${Math.min(a, b) - 1} = 0, … und die 0 selbst.<br>Übrig bleiben nur die Zahlen von ${rest}.<br>Summe: <b>${N(v)}</b>`,
+      'Welche Zahlen heben sich gegenseitig auf? Was bleibt übrig?'); },
+  // Wechselnde Vorzeichen
+  () => { const n = R(20, 60), k = R(0, 2);
+    if (k === 0) return T(`Berechne: 1 − 2 + 3 − 4 + 5 − 6 + … + ${2 * n - 1} − ${2 * n}`, [A.num(-n)], `Je zwei Zahlen zusammenfassen: (1 − 2) + (3 − 4) + … + (${2 * n - 1} − ${2 * n}).<br>Jede Klammer ergibt −1, und es sind ${2 * n} : 2 = ${n} Klammern.<br>${n} · (−1) = <b>−${n}</b>`, 'Fasse immer zwei Nachbarn zusammen. Wie viele Paare gibt es?');
+    if (k === 1) return T(`Berechne: 1 − 2 + 3 − 4 + … − ${2 * n} + ${2 * n + 1}`, [A.num(n + 1)], `Paare bilden: (1 − 2) + (3 − 4) + … + (${2 * n - 1} − ${2 * n}) = ${n} · (−1) = −${n}.<br>Dazu kommt die letzte Zahl: −${n} + ${2 * n + 1} = <b>${n + 1}</b>`, 'Paare bilden, aber pass auf die letzte Zahl auf.');
+    const f = pick([0.5, 0.25, 1.5]); return T(`Berechne: (−1 + 2 − 3 + 4 − … − ${2 * n - 1} + ${2 * n}) · ${P(-f)}`, [A.num(-n * f)], `In der Klammer: (−1 + 2) + (−3 + 4) + … = ${n} · 1 = ${n}.<br>${n} · ${P(-f)} = <b>${N(-n * f)}</b>`, 'Erst die lange Klammer mit Paaren, dann multiplizieren.'); },
+  // Teleskop-Produkt mit Vorzeichen
+  () => { const n = R(6, 15), s = (n - 1) % 2 ? -1 : 1;
+    return T(`Berechne: (${F(1, 2)} − 1) · (${F(1, 3)} − 1) · (${F(1, 4)} − 1) · … · (${F(1, n)} − 1)<br>Gib das Ergebnis als Bruch an.`, [frac(s, n)],
+      `Jede Klammer ist negativ: ${F(1, 2)} − 1 = −${F(1, 2)}; ${F(1, 3)} − 1 = −${F(2, 3)}; ${F(1, 4)} − 1 = −${F(3, 4)}; …; ${F(1, n)} − 1 = −${F(n - 1, n)}.<br>Vorzeichen: ${n - 1} Minuszeichen, ${vz(n - 1)}.<br>Beträge: ${F(1, 2)} · ${F(2, 3)} · ${F(3, 4)} · … · ${F(n - 1, n)}. Jeder Zähler kürzt sich mit dem Nenner davor, übrig bleibt ${F(1, n)}.<br>Ergebnis: <b>${FR(s, n)}</b>`,
+      'Rechne die ersten drei Klammern aus und schau, was beim Multiplizieren passiert.'); },
+  // Teleskop-Summe
+  () => { const n = R(6, 20);
+    return T(`Berechne und gib das Ergebnis als Bruch an:<br>(−1 + ${F(1, 2)}) + (−${F(1, 2)} + ${F(1, 3)}) + (−${F(1, 3)} + ${F(1, 4)}) + … + (−${F(1, n - 1)} + ${F(1, n)})`, [frac(-(n - 1), n)],
+      `Klammern weglassen: −1 + ${F(1, 2)} − ${F(1, 2)} + ${F(1, 3)} − ${F(1, 3)} + … + ${F(1, n - 1)} − ${F(1, n - 1)} + ${F(1, n)}.<br>Alle mittleren Brüche sind Gegenzahlen-Paare.<br>Übrig: −1 + ${F(1, n)} = <b>${FR(-(n - 1), n)}</b>`,
+      'Schreibe alles ohne Klammern hin. Was hebt sich auf?'); },
+  // Potenzen mit Vorzeichen und Rechenvorteil
+  () => { const a = R(2001, 2099), b = R(2001, 2099), c = R(5, 9), d = R(2, c - 2), [x, y] = pick([[0.5, 4], [0.25, 8], [0.2, 10], [2.5, 0.4], [1.5, 2]]), p = x * y;
+    const s1 = a % 2 ? -1 : 1, s2 = b % 2 ? -1 : 1, q = (-2) ** (c - d), v = s1 - s2 + q - p * p;
+    return T(`Berechne: ${sup('(−1)', a)} − ${sup('(−1)', b)} + ${sup('(−2)', c)} : ${sup('(−2)', d)} − ${sup(`(${N(-x)})`, 2)} · ${sup(`(${N(-y)})`, 2)}`, [A.num(v)],
+      `${sup('(−1)', a)} = ${N(s1)}, denn ${a} ist ${s1 < 0 ? 'ungerade' : 'gerade'}. ${sup('(−1)', b)} = ${N(s2)}.<br>${sup('(−2)', c)} : ${sup('(−2)', d)} = ${N((-2) ** c)} : ${P((-2) ** d)} = ${N(q)}. Kürzer: ${d} der ${c} Faktoren (−2) kürzen sich weg, übrig bleibt ${sup('(−2)', c - d)} = ${N(q)}.<br>${sup(`(${N(-x)})`, 2)} · ${sup(`(${N(-y)})`, 2)} = ${sup(`(${N(x)} · ${N(y)})`, 2)} = ${sup(N(p), 2)} = ${N(p * p)}.<br>${N(s1)} − ${P(s2)} + ${P(q)} − ${N(p * p)} = <b>${N(v)}</b>`,
+      '(−1) hoch gerade Zahl ergibt 1, hoch ungerade Zahl ergibt −1. Beim letzten Produkt erst die beiden Zahlen in den Klammern multiplizieren, dann quadrieren.'); },
+  // Gleicher Faktor in drei Schreibweisen
+  () => { const [f, pn, q] = pick([[0.25, 1, 4], [0.75, 3, 4], [0.125, 1, 8], [0.2, 1, 5], [0.4, 2, 5], [1.25, 5, 4]]);
+    let a, b, c, d, k; do { a = R(11, 99); b = R(11, 99); c = R(11, 99); k = nz(-3, 3); d = q * k + a + b - c; } while (d < 5 || d > 150);
+    return T(`Berechne geschickt: ${N(f)} · ${P(-a)} − ${F(pn, q)} · ${b} + ${P(-f)} · ${P(-c)} − ${FP(-pn, q)} · ${d}`, [A.num(pn * k)],
+      `Alle vier Produkte haben denselben Faktor: ${N(f)} = ${F(pn, q)}. Vorzeichen in die Klammer ziehen:<br>${N(f)} · (${N(-a)} − ${b} + ${c} + ${d})<br>In der Klammer: ${N(-a)} − ${b} + ${c} + ${d} = ${N(q * k)}<br>${N(f)} · ${P(q * k)} = <b>${N(pn * k)}</b>`,
+      `${N(f)} und ${F(pn, q)} sind dieselbe Zahl. Achte bei jedem Produkt auf die Vorzeichen.`); },
+  // Lange verschachtelte Kette mit Division und Brüchen
+  () => { const m = R(2, 5), y = -R(2, 9) / 10, x = rd(y * m), h = pick([1, 3]), [q1, q2] = pick([[4, 6], [6, 4], [3, 4], [4, 3]]);
+    let p1, p2; do { p1 = R(1, q1 - 1); p2 = R(1, q2 - 1); } while (p1 * q2 === p2 * q1 || gcd(p1, q1) !== 1 || gcd(p2, q2) !== 1);
+    const r = R(2, 6), An = 4 * m - h * h, Bn = -p1 * q2 + p2 * q1, Bd = q1 * q2, vn = An * Bn * -r, vd = 4 * Bd, [bn, bd] = LP.red(Bn, Bd), Btxt = bd === 1 ? P(bn) : FP(bn, bd);
+    return T(`Berechne und gib das Ergebnis als Bruch an:<br>[${P(x)} : ${P(y)} − ${sup(`(${N(-h / 2)})`, 2)}] · [${FP(-p1, q1)} − ${FP(-p2, q2)}] : ${FP(-1, r)}`, [frac(vn, vd)],
+      `Erste Klammer: ${P(x)} : ${P(y)} = ${m}; ${sup(`(${N(-h / 2)})`, 2)} = ${N(h * h / 4)}; ${m} − ${N(h * h / 4)} = ${N(An / 4)} = ${FR(An, 4)}.<br>Zweite Klammer: ${FP(-p1, q1)} + ${F(p2, q2)} = ${FR(Bn, Bd)} (Hauptnenner ${Bd / gcd(q1, q2)}).<br>Durch ${FP(-1, r)} teilen heißt mit ${N(-r)} multiplizieren.<br>${FR(An, 4)} · ${Btxt} · ${P(-r)} = <b>${FR(vn, vd)}</b>`,
+      'Erst jede eckige Klammer einzeln ausrechnen. Durch einen Bruch teilen = mit dem Kehrbruch malnehmen.'); },
+];
+
+// Zu leichte Knobel-Aufgaben eine Stufe tiefer einordnen (Rückmeldung: ★★★ war bei Rationalen Zahlen teils zu einfach)
+const RZ = mod('rationale-zahlen'), leicht = ['kleinsten Zahlenbereich gehört ${html', 'auf der Zahlengeraden auseinander', '∛${n ** 3}', 'Rechne vorteilhaft: (−25)', 'Berechne geschickt: (−${a}) · ${c}'];
+RZ.gens[3] = RZ.gens[3].filter(g => { const s = String(g); if (leicht.some(k => s.includes(k))) { RZ.gens[2].push(g); return false; } return true; });
+RZ.gens[3].push(
+  // Mehrere Klammerebenen, Brüche und Dezimalzahlen gemischt
+  () => { const [t, tt] = pick([[0.75, '0,75'], [0.25, '0,25'], [0.5, '0,5'], [0.2, '0,2'], [0.8, '0,8']]), n = R(1, 5), d1 = -(n + t), d2 = -t, q = pick([3, 4, 6]);
+    let p; do p = R(1, q - 1); while (gcd(p, q) !== 1); const d3 = R(1, 9) + .5, v = rd(-n + 1 - d3);
+    return T(`Rechne geschickt: (${N(d1)} + ${F(p, q)}) − [${P(d2)} − (${F(q - p, q)} − ${N(d3)})]`, [A.num(v)],
+      `Von innen nach außen auflösen. Minus vor der eckigen Klammer kehrt alle Vorzeichen darin um:<br>${N(d1)} + ${F(p, q)} + ${tt} + ${F(q - p, q)} − ${N(d3)}<br>Partner suchen: (${N(d1)} + ${tt}) + (${F(p, q)} + ${F(q - p, q)}) − ${N(d3)}<br>= ${N(-n)} + 1 − ${N(d3)} = <b>${N(v)}</b>`,
+      'Löse die Klammern von innen nach außen auf und achte auf jedes Minus davor. Dann Partner suchen.'); },
+  // Produkt- und Quotientenkette mit Vorzeichen
+  () => { const [a, b] = pick([[1.25, 0.8], [2.5, 0.4], [0.2, 5], [0.125, 8], [0.25, 4]]); let x; do x = R(11, 99) / 10; while (Number.isInteger(x));
+    const dv = pick([0.25, 0.5, 0.2]), m = pick([2, 3, 4, 5]), s = [1, 2, 3, 4, 5].map(() => pick([1, -1])), neg = s.filter(e => e < 0).length, sg = neg % 2 ? -1 : 1, v = rd(sg * x * m / dv);
+    return T(`Rechne geschickt: ${P(s[0] * a)} · ${P(s[1] * x)} · ${P(s[2] * b)} : ${P(s[3] * dv)} · ${P(s[4] * m)}`, [A.num(v)],
+      `Vorzeichen: ${neg} Minuszeichen, ${vz(neg)}.<br>Durch ${N(dv)} teilen heißt mal ${N(1 / dv)} nehmen.<br>Partner: ${N(a)} · ${N(b)} = 1. Übrig: ${N(x)} · ${N(1 / dv)} · ${m} = ${N(Math.abs(v))}<br>Ergebnis: <b>${N(v)}</b>`,
+      'Erst die Minuszeichen zählen. Teilen durch 0,25 ist dasselbe wie mal 4.'); });
+}
+
 /* ---- Terme ---- */
 neu('terme', null, `<h3>Mit Variablen beschreiben und beweisen</h3>
 <p>Mit Variablen kann man Aussagen für <b>alle</b> Zahlen beschreiben und beweisen – Beispiele mit Zahlen zeigen nur einzelne Fälle.</p>
@@ -2750,7 +2818,10 @@ LP.CFG.lp = {
 const L = LP, MODS = L.MODS, byId = Object.fromEntries(MODS.map(m => [m.id, m]));
 const main = document.getElementById('main');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const C = L.CFG, KEY = C.key, CUR = C.rows.find(r => r.cur), rowOf = g => C.rows.find(r => r.g === g), GOAL = 6, LV = ['Grundlagen', 'Anwenden', 'Knobeln'];
+const C = L.CFG, KEY = C.key, CUR = C.rows.find(r => r.cur), rowOf = g => C.rows.find(r => r.g === g), GOAL = 6, LV = ['Grundlagen', 'Anwenden', 'Knobeln', 'Profi'];
+// Stufe 4 „Profi“ gibt es nur in Themen, die dafür Aufgaben haben. Sie zählt nicht für die drei Sterne, sondern ist ein Extra.
+const has4 = m => !!(m && m.gens[4] && m.gens[4].length), lvOf = m => (has4(m) ? [1, 2, 3, 4] : [1, 2, 3]), any4 = MODS.some(has4);
+const LV4TXT = 'Für Profis, nur bei einigen Themen: lange Rechenketten, mehrere Rechengesetze auf einmal, Aufgaben wie im Mathe-Wettbewerb. Zählt nicht für die Sterne, ist ein Extra.';
 let S = {};
 try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; }
 S.p = S.p || {}; S.last = S.last || {}; S.err = S.err || []; S.lv = S.lv || {}; S.done7 = S.done7 || {}; if (S.mix === undefined) S.mix = true;
@@ -2761,7 +2832,8 @@ const prog = id => [1, 2, 3].reduce((s, l) => s + Math.min(stat(id, l).c, GOAL),
 const acc = id => { let c = 0, a = 0; for (const l of [1, 2, 3]) { c += stat(id, l).c; a += stat(id, l).a; } return a ? c / a : null; };
 const days = id => (S.last[id] ? (Date.now() - S.last[id]) / 864e5 : Infinity);
 const record = (id, l, ok) => { const p = S.p[id] = S.p[id] || {}; const s = p[l] = p[l] || { c: 0, a: 0 }; s.a++; if (ok) s.c++; S.last[id] = Date.now(); save(); };
-const starTxt = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+const starTxt = n => '★'.repeat(n) + '☆'.repeat(Math.max(0, 3 - n));
+const profi = id => stat(id, 4).c >= GOAL;
 const due = () => MODS.filter(m => m.grade !== CUR.g).map(m => {
   const d = days(m.id), a = acc(m.id);
   const why = d === Infinity ? 'noch nicht geübt' : a !== null && a < .7 ? `Trefferquote ${Math.round(a * 100)} %` : d < 1 ? 'heute geübt' : `zuletzt vor ${Math.floor(d)} ${Math.floor(d) === 1 ? 'Tag' : 'Tagen'}`;
@@ -2773,6 +2845,7 @@ const k7active = () => MODS.filter(m => m.grade === CUR.g && (S.done7[m.id] || S
 const decks = {};
 const draw = (m, l) => { const k = m.id + l, gs = m.gens[l]; if (!decks[k] || !decks[k].length) { const prev = decks[k + 'p']; let d; do d = L.shuffle(gs.map((_, i) => i)); while (gs.length > 1 && d[0] === prev); decks[k] = d; } const i = decks[k].shift(); decks[k + 'p'] = i; return gs[i]; };
 const gen = (m, l) => {
+  if (l === 4 && !has4(m)) l = 3;
   let t;
   for (let k = 0; k < 5 && !t; k++) { try { t = draw(m, l)(); } catch (e) { console.error(m.id, l, e); } }
   return { ...t, mod: m.id, lvl: l };
@@ -2880,8 +2953,8 @@ function viewStart() {
   <section class="band tint">
     <div class="wrap">
       <h2>So funktionieren die Stufen</h2>
-      <div class="lvls">
-${C.lvls.map((t, i) => `
+      <div class="lvls${any4 ? ' l4' : ''}">
+${[...C.lvls, ...(any4 ? [C.lvl4 || LV4TXT] : [])].map((t, i) => `
         <div><b>${'★'.repeat(i + 1)} ${LV[i]}</b><p>${t}</p></div>`).join('')}
       </div>
       <p class="note">Jede 4. Aufgabe in einem Modul mit Vorwissen ist eine Wiederholung aus den Themen, auf denen es aufbaut. Ein Stern gibt es für ${GOAL} richtige Aufgaben einer Stufe. Falsch gelöste Aufgaben landen im Fehlerheft. Der Fortschritt wird nur in diesem Browser gespeichert.</p>
@@ -2896,7 +2969,7 @@ function viewMod(m) {
     <div class="wrap">
       <p class="crumb"><a href="#start">Lernpfad</a> · ${rowOf(m.grade).crumb} · ${m.area}</p>
       <h1>${m.title}</h1>
-      <p class="ks">Lehrplan: ${m.ks} · ${starTxt(stars(m.id))}</p>
+      <p class="ks">Lehrplan: ${m.ks} · ${starTxt(stars(m.id))}${profi(m.id) ? ' · Profi geschafft' : ''}</p>
       ${m.needs.length ? `<p class="needs">Baut auf: ${m.needs.map(n => `<a href="#${n}">${byId[n].short}</a>`).join('')}</p>` : ''}
       <div class="jump"><a href="#" data-j="sum">Merkwissen</a><a href="#" data-j="card">Aufgaben</a>
       ${m.grade === CUR.g ? `<label class="chk"><input type="checkbox" id="done7" ${S.done7[m.id] ? 'checked' : ''}> Im Unterricht schon behandelt</label>` : ''}</div>
@@ -2911,10 +2984,10 @@ function viewMod(m) {
   main.querySelectorAll('[data-j]').forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById(a.dataset.j).scrollIntoView({ behavior: 'smooth' }); });
   main.querySelector('#tosheet').onclick = () => { S.print = { ...(S.print || PDEF), mods: [m.id] }; save(); };
   const d7 = main.querySelector('#done7'); if (d7) d7.onchange = () => { S.done7[m.id] = d7.checked; save(); };
-  const st = { n: 0, right: 0, lvl: S.lv[m.id] || 1 };
+  const st = { n: 0, right: 0, lvl: Math.min(S.lv[m.id] || 1, lvOf(m).length) };
   card(document.getElementById('card'), {
     kind: 'mod',
-    head: () => `<div class="ctl"><div class="seg" role="group" aria-label="Stufe">${[1, 2, 3].map(l => `<button data-l="${l}" class="${l === st.lvl ? 'on' : ''}" aria-pressed="${l === st.lvl}">${LV[l - 1]}<span>${'★'.repeat(l)}</span></button>`).join('')}</div>
+    head: () => `<div class="ctl"><div class="seg${has4(m) ? ' l4' : ''}" role="group" aria-label="Stufe">${lvOf(m).map(l => `<button data-l="${l}" class="${l === st.lvl ? 'on' : ''}" aria-pressed="${l === st.lvl}">${LV[l - 1]}<span>${'★'.repeat(l)}</span></button>`).join('')}</div>
       <div class="ctl2">${m.needs.length ? `<label class="chk"><input type="checkbox" id="mixchk" ${S.mix ? 'checked' : ''}> Wiederholung einmischen</label>` : '<span></span>'}<span class="cnt">${st.right} von ${st.n} richtig</span></div></div>`,
     num: () => st.n + 1,
     count: () => `${st.right} von ${st.n} richtig`,
@@ -2986,7 +3059,7 @@ function viewPrint() {
     <p class="ks">Themen und Stufen wählen, Blatt erstellen, ausdrucken. Rechenaufgaben haben ein Karofeld, kurze Aufgaben (Ankreuzen, kurze Grundaufgaben) stehen platzsparend in zwei Spalten. Jede Aufgabe hat ein Kästchen zum Abhaken. Das Lösungsblatt kommt auf eine eigene Seite – zum Selbstkorrigieren mit Rotstift.</p></div></section>
   <div class="wrap pform noprint">
     <div class="pgrid">${C.rows.map(r => grp(r.g, r.short)).join('')}
-      <div class="pg"><b>Stufen</b>${[1, 2, 3].map(l => `<label class="chk"><input type="checkbox" name="pl" value="${l}" ${P.lv.includes(l) ? 'checked' : ''}> ${'★'.repeat(l)} ${LV[l - 1]}</label>`).join('')}
+      <div class="pg"><b>Stufen</b>${(any4 ? [1, 2, 3, 4] : [1, 2, 3]).map(l => `<label class="chk"><input type="checkbox" name="pl" value="${l}" ${P.lv.includes(l) ? 'checked' : ''}> ${'★'.repeat(l)} ${LV[l - 1]}${l === 4 ? ' (nur einige Themen, sonst ★★★)' : ''}</label>`).join('')}
         <b class="mt">Umfang</b><label class="chk">Aufgaben <select id="pn">${[6, 10, 15, 20, 30, 40, 50, 60].map(n => `<option ${n === P.n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
         <label class="chk"><input type="checkbox" id="pmix" ${P.mix ? 'checked' : ''}> Wiederholung einmischen</label>
         <label class="chk"><input type="checkbox" id="pact" ${P.act ? 'checked' : ''}> „Zum Anfassen“-Übung</label>

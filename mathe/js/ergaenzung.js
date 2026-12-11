@@ -202,6 +202,70 @@ auf('rationale-zahlen', {
       return T(`Rechne geschickt: ${N(-a)} + [${P(-b)} − (${N(-a)} + ${N(c)})]`, [A.num(v)], `Innere Klammer auflösen (Minus davor):<br>${N(-a)} + [${P(-b)} + ${a} − ${N(c)}]<br>Eckige Klammer weglassen, Gegenzahlen suchen: ${N(-a)} + ${a} = 0<br>Rest: ${N(-b)} − ${N(c)} = −(${N(b)} + ${N(c)}) = <b>${N(v)}</b>`, `Löse die Klammern von innen nach außen auf. Wo steckt die Gegenzahl von ${N(-a)}?`); }],
 });
 
+/* ---- Rationale Zahlen: Stufe 4 „Profi“ ---- */
+{
+const sup = (b, e) => `${b}<sup>${e}</sup>`, FP = LP.FP, frac = A.frac;
+mod('rationale-zahlen').gens[4] = [
+  // Summe aller ganzen Zahlen in einem Bereich: Gegenzahlen-Paare
+  () => { const a = R(25, 90), up = Math.random() < .6, b = up ? a + R(2, 4) : a - R(2, 4);
+    let v = 0; for (let k = -a; k <= b; k++) v += k; const rest = up ? `${a + 1} bis ${b}` : `−${a} bis −${b + 1}`;
+    return T(`Berechne die Summe aller ganzen Zahlen von −${a} bis ${b}:<br>(−${a}) + (−${a - 1}) + (−${a - 2}) + … + ${b - 1} + ${b}`, [A.num(v)],
+      `Gegenzahlen-Paare: (−${Math.min(a, b)}) + ${Math.min(a, b)} = 0, (−${Math.min(a, b) - 1}) + ${Math.min(a, b) - 1} = 0, … und die 0 selbst.<br>Übrig bleiben nur die Zahlen von ${rest}.<br>Summe: <b>${N(v)}</b>`,
+      'Welche Zahlen heben sich gegenseitig auf? Was bleibt übrig?'); },
+  // Wechselnde Vorzeichen
+  () => { const n = R(20, 60), k = R(0, 2);
+    if (k === 0) return T(`Berechne: 1 − 2 + 3 − 4 + 5 − 6 + … + ${2 * n - 1} − ${2 * n}`, [A.num(-n)], `Je zwei Zahlen zusammenfassen: (1 − 2) + (3 − 4) + … + (${2 * n - 1} − ${2 * n}).<br>Jede Klammer ergibt −1, und es sind ${2 * n} : 2 = ${n} Klammern.<br>${n} · (−1) = <b>−${n}</b>`, 'Fasse immer zwei Nachbarn zusammen. Wie viele Paare gibt es?');
+    if (k === 1) return T(`Berechne: 1 − 2 + 3 − 4 + … − ${2 * n} + ${2 * n + 1}`, [A.num(n + 1)], `Paare bilden: (1 − 2) + (3 − 4) + … + (${2 * n - 1} − ${2 * n}) = ${n} · (−1) = −${n}.<br>Dazu kommt die letzte Zahl: −${n} + ${2 * n + 1} = <b>${n + 1}</b>`, 'Paare bilden, aber pass auf die letzte Zahl auf.');
+    const f = pick([0.5, 0.25, 1.5]); return T(`Berechne: (−1 + 2 − 3 + 4 − … − ${2 * n - 1} + ${2 * n}) · ${P(-f)}`, [A.num(-n * f)], `In der Klammer: (−1 + 2) + (−3 + 4) + … = ${n} · 1 = ${n}.<br>${n} · ${P(-f)} = <b>${N(-n * f)}</b>`, 'Erst die lange Klammer mit Paaren, dann multiplizieren.'); },
+  // Teleskop-Produkt mit Vorzeichen
+  () => { const n = R(6, 15), s = (n - 1) % 2 ? -1 : 1;
+    return T(`Berechne: (${F(1, 2)} − 1) · (${F(1, 3)} − 1) · (${F(1, 4)} − 1) · … · (${F(1, n)} − 1)<br>Gib das Ergebnis als Bruch an.`, [frac(s, n)],
+      `Jede Klammer ist negativ: ${F(1, 2)} − 1 = −${F(1, 2)}; ${F(1, 3)} − 1 = −${F(2, 3)}; ${F(1, 4)} − 1 = −${F(3, 4)}; …; ${F(1, n)} − 1 = −${F(n - 1, n)}.<br>Vorzeichen: ${n - 1} Minuszeichen, ${vz(n - 1)}.<br>Beträge: ${F(1, 2)} · ${F(2, 3)} · ${F(3, 4)} · … · ${F(n - 1, n)}. Jeder Zähler kürzt sich mit dem Nenner davor, übrig bleibt ${F(1, n)}.<br>Ergebnis: <b>${FR(s, n)}</b>`,
+      'Rechne die ersten drei Klammern aus und schau, was beim Multiplizieren passiert.'); },
+  // Teleskop-Summe
+  () => { const n = R(6, 20);
+    return T(`Berechne und gib das Ergebnis als Bruch an:<br>(−1 + ${F(1, 2)}) + (−${F(1, 2)} + ${F(1, 3)}) + (−${F(1, 3)} + ${F(1, 4)}) + … + (−${F(1, n - 1)} + ${F(1, n)})`, [frac(-(n - 1), n)],
+      `Klammern weglassen: −1 + ${F(1, 2)} − ${F(1, 2)} + ${F(1, 3)} − ${F(1, 3)} + … + ${F(1, n - 1)} − ${F(1, n - 1)} + ${F(1, n)}.<br>Alle mittleren Brüche sind Gegenzahlen-Paare.<br>Übrig: −1 + ${F(1, n)} = <b>${FR(-(n - 1), n)}</b>`,
+      'Schreibe alles ohne Klammern hin. Was hebt sich auf?'); },
+  // Potenzen mit Vorzeichen und Rechenvorteil
+  () => { const a = R(2001, 2099), b = R(2001, 2099), c = R(5, 9), d = R(2, c - 2), [x, y] = pick([[0.5, 4], [0.25, 8], [0.2, 10], [2.5, 0.4], [1.5, 2]]), p = x * y;
+    const s1 = a % 2 ? -1 : 1, s2 = b % 2 ? -1 : 1, q = (-2) ** (c - d), v = s1 - s2 + q - p * p;
+    return T(`Berechne: ${sup('(−1)', a)} − ${sup('(−1)', b)} + ${sup('(−2)', c)} : ${sup('(−2)', d)} − ${sup(`(${N(-x)})`, 2)} · ${sup(`(${N(-y)})`, 2)}`, [A.num(v)],
+      `${sup('(−1)', a)} = ${N(s1)}, denn ${a} ist ${s1 < 0 ? 'ungerade' : 'gerade'}. ${sup('(−1)', b)} = ${N(s2)}.<br>${sup('(−2)', c)} : ${sup('(−2)', d)} = ${N((-2) ** c)} : ${P((-2) ** d)} = ${N(q)}. Kürzer: ${d} der ${c} Faktoren (−2) kürzen sich weg, übrig bleibt ${sup('(−2)', c - d)} = ${N(q)}.<br>${sup(`(${N(-x)})`, 2)} · ${sup(`(${N(-y)})`, 2)} = ${sup(`(${N(x)} · ${N(y)})`, 2)} = ${sup(N(p), 2)} = ${N(p * p)}.<br>${N(s1)} − ${P(s2)} + ${P(q)} − ${N(p * p)} = <b>${N(v)}</b>`,
+      '(−1) hoch gerade Zahl ergibt 1, hoch ungerade Zahl ergibt −1. Beim letzten Produkt erst die beiden Zahlen in den Klammern multiplizieren, dann quadrieren.'); },
+  // Gleicher Faktor in drei Schreibweisen
+  () => { const [f, pn, q] = pick([[0.25, 1, 4], [0.75, 3, 4], [0.125, 1, 8], [0.2, 1, 5], [0.4, 2, 5], [1.25, 5, 4]]);
+    let a, b, c, d, k; do { a = R(11, 99); b = R(11, 99); c = R(11, 99); k = nz(-3, 3); d = q * k + a + b - c; } while (d < 5 || d > 150);
+    return T(`Berechne geschickt: ${N(f)} · ${P(-a)} − ${F(pn, q)} · ${b} + ${P(-f)} · ${P(-c)} − ${FP(-pn, q)} · ${d}`, [A.num(pn * k)],
+      `Alle vier Produkte haben denselben Faktor: ${N(f)} = ${F(pn, q)}. Vorzeichen in die Klammer ziehen:<br>${N(f)} · (${N(-a)} − ${b} + ${c} + ${d})<br>In der Klammer: ${N(-a)} − ${b} + ${c} + ${d} = ${N(q * k)}<br>${N(f)} · ${P(q * k)} = <b>${N(pn * k)}</b>`,
+      `${N(f)} und ${F(pn, q)} sind dieselbe Zahl. Achte bei jedem Produkt auf die Vorzeichen.`); },
+  // Lange verschachtelte Kette mit Division und Brüchen
+  () => { const m = R(2, 5), y = -R(2, 9) / 10, x = rd(y * m), h = pick([1, 3]), [q1, q2] = pick([[4, 6], [6, 4], [3, 4], [4, 3]]);
+    let p1, p2; do { p1 = R(1, q1 - 1); p2 = R(1, q2 - 1); } while (p1 * q2 === p2 * q1 || gcd(p1, q1) !== 1 || gcd(p2, q2) !== 1);
+    const r = R(2, 6), An = 4 * m - h * h, Bn = -p1 * q2 + p2 * q1, Bd = q1 * q2, vn = An * Bn * -r, vd = 4 * Bd, [bn, bd] = LP.red(Bn, Bd), Btxt = bd === 1 ? P(bn) : FP(bn, bd);
+    return T(`Berechne und gib das Ergebnis als Bruch an:<br>[${P(x)} : ${P(y)} − ${sup(`(${N(-h / 2)})`, 2)}] · [${FP(-p1, q1)} − ${FP(-p2, q2)}] : ${FP(-1, r)}`, [frac(vn, vd)],
+      `Erste Klammer: ${P(x)} : ${P(y)} = ${m}; ${sup(`(${N(-h / 2)})`, 2)} = ${N(h * h / 4)}; ${m} − ${N(h * h / 4)} = ${N(An / 4)} = ${FR(An, 4)}.<br>Zweite Klammer: ${FP(-p1, q1)} + ${F(p2, q2)} = ${FR(Bn, Bd)} (Hauptnenner ${Bd / gcd(q1, q2)}).<br>Durch ${FP(-1, r)} teilen heißt mit ${N(-r)} multiplizieren.<br>${FR(An, 4)} · ${Btxt} · ${P(-r)} = <b>${FR(vn, vd)}</b>`,
+      'Erst jede eckige Klammer einzeln ausrechnen. Durch einen Bruch teilen = mit dem Kehrbruch malnehmen.'); },
+];
+
+// Zu leichte Knobel-Aufgaben eine Stufe tiefer einordnen (Rückmeldung: ★★★ war bei Rationalen Zahlen teils zu einfach)
+const RZ = mod('rationale-zahlen'), leicht = ['kleinsten Zahlenbereich gehört ${html', 'auf der Zahlengeraden auseinander', '∛${n ** 3}', 'Rechne vorteilhaft: (−25)', 'Berechne geschickt: (−${a}) · ${c}'];
+RZ.gens[3] = RZ.gens[3].filter(g => { const s = String(g); if (leicht.some(k => s.includes(k))) { RZ.gens[2].push(g); return false; } return true; });
+RZ.gens[3].push(
+  // Mehrere Klammerebenen, Brüche und Dezimalzahlen gemischt
+  () => { const [t, tt] = pick([[0.75, '0,75'], [0.25, '0,25'], [0.5, '0,5'], [0.2, '0,2'], [0.8, '0,8']]), n = R(1, 5), d1 = -(n + t), d2 = -t, q = pick([3, 4, 6]);
+    let p; do p = R(1, q - 1); while (gcd(p, q) !== 1); const d3 = R(1, 9) + .5, v = rd(-n + 1 - d3);
+    return T(`Rechne geschickt: (${N(d1)} + ${F(p, q)}) − [${P(d2)} − (${F(q - p, q)} − ${N(d3)})]`, [A.num(v)],
+      `Von innen nach außen auflösen. Minus vor der eckigen Klammer kehrt alle Vorzeichen darin um:<br>${N(d1)} + ${F(p, q)} + ${tt} + ${F(q - p, q)} − ${N(d3)}<br>Partner suchen: (${N(d1)} + ${tt}) + (${F(p, q)} + ${F(q - p, q)}) − ${N(d3)}<br>= ${N(-n)} + 1 − ${N(d3)} = <b>${N(v)}</b>`,
+      'Löse die Klammern von innen nach außen auf und achte auf jedes Minus davor. Dann Partner suchen.'); },
+  // Produkt- und Quotientenkette mit Vorzeichen
+  () => { const [a, b] = pick([[1.25, 0.8], [2.5, 0.4], [0.2, 5], [0.125, 8], [0.25, 4]]); let x; do x = R(11, 99) / 10; while (Number.isInteger(x));
+    const dv = pick([0.25, 0.5, 0.2]), m = pick([2, 3, 4, 5]), s = [1, 2, 3, 4, 5].map(() => pick([1, -1])), neg = s.filter(e => e < 0).length, sg = neg % 2 ? -1 : 1, v = rd(sg * x * m / dv);
+    return T(`Rechne geschickt: ${P(s[0] * a)} · ${P(s[1] * x)} · ${P(s[2] * b)} : ${P(s[3] * dv)} · ${P(s[4] * m)}`, [A.num(v)],
+      `Vorzeichen: ${neg} Minuszeichen, ${vz(neg)}.<br>Durch ${N(dv)} teilen heißt mal ${N(1 / dv)} nehmen.<br>Partner: ${N(a)} · ${N(b)} = 1. Übrig: ${N(x)} · ${N(1 / dv)} · ${m} = ${N(Math.abs(v))}<br>Ergebnis: <b>${N(v)}</b>`,
+      'Erst die Minuszeichen zählen. Teilen durch 0,25 ist dasselbe wie mal 4.'); });
+}
+
 /* ---- Terme ---- */
 neu('terme', null, `<h3>Mit Variablen beschreiben und beweisen</h3>
 <p>Mit Variablen kann man Aussagen für <b>alle</b> Zahlen beschreiben und beweisen – Beispiele mit Zahlen zeigen nur einzelne Fälle.</p>

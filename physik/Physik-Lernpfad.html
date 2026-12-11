@@ -68,6 +68,7 @@ h3{font-size:19px;font-weight:600;margin:26px 0 8px}
 .due li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
 .due span{color:var(--mut);font-size:14px}
 .lvls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.lvls.l4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .lvls b{font-size:17px}
 .lvls p{margin:6px 0 0}
 .crumb{margin:0 0 10px;font-size:14px;opacity:.85}
@@ -95,6 +96,8 @@ h3{font-size:19px;font-weight:600;margin:26px 0 8px}
 .ctl{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
 .ctl2{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg.l4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.seg.l4 button{font-size:14px}
 .seg button{font:inherit;font-size:15px;font-weight:600;border:0;background:var(--bg);color:var(--ink);min-height:48px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;padding:4px}
 .seg button+button{border-left:1.5px solid var(--line)}
 .seg button span{font-size:12px;color:var(--mut)}
@@ -220,6 +223,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .tk-k .tk-h{gap:6px}
 .tk-k .tk-tag{font-size:11px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .tk-work.w3{height:46mm}
+.tk-work.w4{height:62mm}
 .tk-ans{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:14px}
 .tk-opt{display:flex;flex-wrap:wrap;gap:6px 22px}
 .tk-act{border:1.5px dashed #1d3fc4;border-radius:6px;padding:6px 12px;margin-top:12px;break-inside:avoid}
@@ -242,8 +246,8 @@ body{background:#fff}
 .sheet{box-shadow:none;padding:0;max-width:none;font-size:11.5pt}
 .sols{break-before:page;page-break-before:always;border-top:0}
 }
-@media(max-width:960px){.pgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mgrid{grid-template-columns:minmax(0,1fr)}.prac{position:static;max-height:none;overflow:visible}.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.lvls{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:repeat(3,minmax(0,1fr))}.st:nth-child(3n)::before{right:50%}.st:nth-child(3n+1)::before{left:50%}.brand{font-size:16px}.nav a{padding:6px 9px;font-size:14px}.q{font-size:17px}.iw input{width:9em}
+@media(max-width:960px){.lvls.l4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mgrid{grid-template-columns:minmax(0,1fr)}.prac{position:static;max-height:none;overflow:visible}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.lvls,.lvls.l4{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:repeat(3,minmax(0,1fr))}.st:nth-child(3n)::before{right:50%}.st:nth-child(3n+1)::before{left:50%}.brand{font-size:16px}.nav a{padding:6px 9px;font-size:14px}.q{font-size:17px}.iw input{width:9em}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td:last-child{white-space:normal}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mut)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
@@ -1956,7 +1960,10 @@ LP.CFG.lp = {  intro: 'Fachlehrplan Physik für das Gymnasium in Sachsen-Anhalt 
 const L = LP, MODS = L.MODS, byId = Object.fromEntries(MODS.map(m => [m.id, m]));
 const main = document.getElementById('main');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const C = L.CFG, KEY = C.key, CUR = C.rows.find(r => r.cur), rowOf = g => C.rows.find(r => r.g === g), GOAL = 6, LV = ['Grundlagen', 'Anwenden', 'Knobeln'];
+const C = L.CFG, KEY = C.key, CUR = C.rows.find(r => r.cur), rowOf = g => C.rows.find(r => r.g === g), GOAL = 6, LV = ['Grundlagen', 'Anwenden', 'Knobeln', 'Profi'];
+// Stufe 4 „Profi“ gibt es nur in Themen, die dafür Aufgaben haben. Sie zählt nicht für die drei Sterne, sondern ist ein Extra.
+const has4 = m => !!(m && m.gens[4] && m.gens[4].length), lvOf = m => (has4(m) ? [1, 2, 3, 4] : [1, 2, 3]), any4 = MODS.some(has4);
+const LV4TXT = 'Für Profis, nur bei einigen Themen: lange Rechenketten, mehrere Rechengesetze auf einmal, Aufgaben wie im Mathe-Wettbewerb. Zählt nicht für die Sterne, ist ein Extra.';
 let S = {};
 try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; }
 S.p = S.p || {}; S.last = S.last || {}; S.err = S.err || []; S.lv = S.lv || {}; S.done7 = S.done7 || {}; if (S.mix === undefined) S.mix = true;
@@ -1967,7 +1974,8 @@ const prog = id => [1, 2, 3].reduce((s, l) => s + Math.min(stat(id, l).c, GOAL),
 const acc = id => { let c = 0, a = 0; for (const l of [1, 2, 3]) { c += stat(id, l).c; a += stat(id, l).a; } return a ? c / a : null; };
 const days = id => (S.last[id] ? (Date.now() - S.last[id]) / 864e5 : Infinity);
 const record = (id, l, ok) => { const p = S.p[id] = S.p[id] || {}; const s = p[l] = p[l] || { c: 0, a: 0 }; s.a++; if (ok) s.c++; S.last[id] = Date.now(); save(); };
-const starTxt = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+const starTxt = n => '★'.repeat(n) + '☆'.repeat(Math.max(0, 3 - n));
+const profi = id => stat(id, 4).c >= GOAL;
 const due = () => MODS.filter(m => m.grade !== CUR.g).map(m => {
   const d = days(m.id), a = acc(m.id);
   const why = d === Infinity ? 'noch nicht geübt' : a !== null && a < .7 ? `Trefferquote ${Math.round(a * 100)} %` : d < 1 ? 'heute geübt' : `zuletzt vor ${Math.floor(d)} ${Math.floor(d) === 1 ? 'Tag' : 'Tagen'}`;
@@ -1979,6 +1987,7 @@ const k7active = () => MODS.filter(m => m.grade === CUR.g && (S.done7[m.id] || S
 const decks = {};
 const draw = (m, l) => { const k = m.id + l, gs = m.gens[l]; if (!decks[k] || !decks[k].length) { const prev = decks[k + 'p']; let d; do d = L.shuffle(gs.map((_, i) => i)); while (gs.length > 1 && d[0] === prev); decks[k] = d; } const i = decks[k].shift(); decks[k + 'p'] = i; return gs[i]; };
 const gen = (m, l) => {
+  if (l === 4 && !has4(m)) l = 3;
   let t;
   for (let k = 0; k < 5 && !t; k++) { try { t = draw(m, l)(); } catch (e) { console.error(m.id, l, e); } }
   return { ...t, mod: m.id, lvl: l };
@@ -2086,8 +2095,8 @@ function viewStart() {
   <section class="band tint">
     <div class="wrap">
       <h2>So funktionieren die Stufen</h2>
-      <div class="lvls">
-${C.lvls.map((t, i) => `
+      <div class="lvls${any4 ? ' l4' : ''}">
+${[...C.lvls, ...(any4 ? [C.lvl4 || LV4TXT] : [])].map((t, i) => `
         <div><b>${'★'.repeat(i + 1)} ${LV[i]}</b><p>${t}</p></div>`).join('')}
       </div>
       <p class="note">Jede 4. Aufgabe in einem Modul mit Vorwissen ist eine Wiederholung aus den Themen, auf denen es aufbaut. Ein Stern gibt es für ${GOAL} richtige Aufgaben einer Stufe. Falsch gelöste Aufgaben landen im Fehlerheft. Der Fortschritt wird nur in diesem Browser gespeichert.</p>
@@ -2102,7 +2111,7 @@ function viewMod(m) {
     <div class="wrap">
       <p class="crumb"><a href="#start">Lernpfad</a> · ${rowOf(m.grade).crumb} · ${m.area}</p>
       <h1>${m.title}</h1>
-      <p class="ks">Lehrplan: ${m.ks} · ${starTxt(stars(m.id))}</p>
+      <p class="ks">Lehrplan: ${m.ks} · ${starTxt(stars(m.id))}${profi(m.id) ? ' · Profi geschafft' : ''}</p>
       ${m.needs.length ? `<p class="needs">Baut auf: ${m.needs.map(n => `<a href="#${n}">${byId[n].short}</a>`).join('')}</p>` : ''}
       <div class="jump"><a href="#" data-j="sum">Merkwissen</a><a href="#" data-j="card">Aufgaben</a>
       ${m.grade === CUR.g ? `<label class="chk"><input type="checkbox" id="done7" ${S.done7[m.id] ? 'checked' : ''}> Im Unterricht schon behandelt</label>` : ''}</div>
@@ -2117,10 +2126,10 @@ function viewMod(m) {
   main.querySelectorAll('[data-j]').forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById(a.dataset.j).scrollIntoView({ behavior: 'smooth' }); });
   main.querySelector('#tosheet').onclick = () => { S.print = { ...(S.print || PDEF), mods: [m.id] }; save(); };
   const d7 = main.querySelector('#done7'); if (d7) d7.onchange = () => { S.done7[m.id] = d7.checked; save(); };
-  const st = { n: 0, right: 0, lvl: S.lv[m.id] || 1 };
+  const st = { n: 0, right: 0, lvl: Math.min(S.lv[m.id] || 1, lvOf(m).length) };
   card(document.getElementById('card'), {
     kind: 'mod',
-    head: () => `<div class="ctl"><div class="seg" role="group" aria-label="Stufe">${[1, 2, 3].map(l => `<button data-l="${l}" class="${l === st.lvl ? 'on' : ''}" aria-pressed="${l === st.lvl}">${LV[l - 1]}<span>${'★'.repeat(l)}</span></button>`).join('')}</div>
+    head: () => `<div class="ctl"><div class="seg${has4(m) ? ' l4' : ''}" role="group" aria-label="Stufe">${lvOf(m).map(l => `<button data-l="${l}" class="${l === st.lvl ? 'on' : ''}" aria-pressed="${l === st.lvl}">${LV[l - 1]}<span>${'★'.repeat(l)}</span></button>`).join('')}</div>
       <div class="ctl2">${m.needs.length ? `<label class="chk"><input type="checkbox" id="mixchk" ${S.mix ? 'checked' : ''}> Wiederholung einmischen</label>` : '<span></span>'}<span class="cnt">${st.right} von ${st.n} richtig</span></div></div>`,
     num: () => st.n + 1,
     count: () => `${st.right} von ${st.n} richtig`,
@@ -2192,7 +2201,7 @@ function viewPrint() {
     <p class="ks">Themen und Stufen wählen, Blatt erstellen, ausdrucken. Rechenaufgaben haben ein Karofeld, kurze Aufgaben (Ankreuzen, kurze Grundaufgaben) stehen platzsparend in zwei Spalten. Jede Aufgabe hat ein Kästchen zum Abhaken. Das Lösungsblatt kommt auf eine eigene Seite – zum Selbstkorrigieren mit Rotstift.</p></div></section>
   <div class="wrap pform noprint">
     <div class="pgrid">${C.rows.map(r => grp(r.g, r.short)).join('')}
-      <div class="pg"><b>Stufen</b>${[1, 2, 3].map(l => `<label class="chk"><input type="checkbox" name="pl" value="${l}" ${P.lv.includes(l) ? 'checked' : ''}> ${'★'.repeat(l)} ${LV[l - 1]}</label>`).join('')}
+      <div class="pg"><b>Stufen</b>${(any4 ? [1, 2, 3, 4] : [1, 2, 3]).map(l => `<label class="chk"><input type="checkbox" name="pl" value="${l}" ${P.lv.includes(l) ? 'checked' : ''}> ${'★'.repeat(l)} ${LV[l - 1]}${l === 4 ? ' (nur einige Themen, sonst ★★★)' : ''}</label>`).join('')}
         <b class="mt">Umfang</b><label class="chk">Aufgaben <select id="pn">${[6, 10, 15, 20, 30, 40, 50, 60].map(n => `<option ${n === P.n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
         <label class="chk"><input type="checkbox" id="pmix" ${P.mix ? 'checked' : ''}> Wiederholung einmischen</label>
         <label class="chk"><input type="checkbox" id="pact" ${P.act ? 'checked' : ''}> „Zum Anfassen“-Übung</label>

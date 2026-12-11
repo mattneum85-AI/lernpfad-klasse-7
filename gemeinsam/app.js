@@ -3,7 +3,10 @@
 const L = LP, MODS = L.MODS, byId = Object.fromEntries(MODS.map(m => [m.id, m]));
 const main = document.getElementById('main');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const C = L.CFG, KEY = C.key, CUR = C.rows.find(r => r.cur), rowOf = g => C.rows.find(r => r.g === g), GOAL = 6, LV = ['Grundlagen', 'Anwenden', 'Knobeln'];
+const C = L.CFG, KEY = C.key, CUR = C.rows.find(r => r.cur), rowOf = g => C.rows.find(r => r.g === g), GOAL = 6, LV = ['Grundlagen', 'Anwenden', 'Knobeln', 'Profi'];
+// Stufe 4 „Profi“ gibt es nur in Themen, die dafür Aufgaben haben. Sie zählt nicht für die drei Sterne, sondern ist ein Extra.
+const has4 = m => !!(m && m.gens[4] && m.gens[4].length), lvOf = m => (has4(m) ? [1, 2, 3, 4] : [1, 2, 3]), any4 = MODS.some(has4);
+const LV4TXT = 'Für Profis, nur bei einigen Themen: lange Rechenketten, mehrere Rechengesetze auf einmal, Aufgaben wie im Mathe-Wettbewerb. Zählt nicht für die Sterne, ist ein Extra.';
 let S = {};
 try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; }
 S.p = S.p || {}; S.last = S.last || {}; S.err = S.err || []; S.lv = S.lv || {}; S.done7 = S.done7 || {}; if (S.mix === undefined) S.mix = true;
@@ -14,7 +17,8 @@ const prog = id => [1, 2, 3].reduce((s, l) => s + Math.min(stat(id, l).c, GOAL),
 const acc = id => { let c = 0, a = 0; for (const l of [1, 2, 3]) { c += stat(id, l).c; a += stat(id, l).a; } return a ? c / a : null; };
 const days = id => (S.last[id] ? (Date.now() - S.last[id]) / 864e5 : Infinity);
 const record = (id, l, ok) => { const p = S.p[id] = S.p[id] || {}; const s = p[l] = p[l] || { c: 0, a: 0 }; s.a++; if (ok) s.c++; S.last[id] = Date.now(); save(); };
-const starTxt = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+const starTxt = n => '★'.repeat(n) + '☆'.repeat(Math.max(0, 3 - n));
+const profi = id => stat(id, 4).c >= GOAL;
 const due = () => MODS.filter(m => m.grade !== CUR.g).map(m => {
   const d = days(m.id), a = acc(m.id);
   const why = d === Infinity ? 'noch nicht geübt' : a !== null && a < .7 ? `Trefferquote ${Math.round(a * 100)} %` : d < 1 ? 'heute geübt' : `zuletzt vor ${Math.floor(d)} ${Math.floor(d) === 1 ? 'Tag' : 'Tagen'}`;
@@ -26,6 +30,7 @@ const k7active = () => MODS.filter(m => m.grade === CUR.g && (S.done7[m.id] || S
 const decks = {};
 const draw = (m, l) => { const k = m.id + l, gs = m.gens[l]; if (!decks[k] || !decks[k].length) { const prev = decks[k + 'p']; let d; do d = L.shuffle(gs.map((_, i) => i)); while (gs.length > 1 && d[0] === prev); decks[k] = d; } const i = decks[k].shift(); decks[k + 'p'] = i; return gs[i]; };
 const gen = (m, l) => {
+  if (l === 4 && !has4(m)) l = 3;
   let t;
   for (let k = 0; k < 5 && !t; k++) { try { t = draw(m, l)(); } catch (e) { console.error(m.id, l, e); } }
   return { ...t, mod: m.id, lvl: l };
@@ -133,8 +138,8 @@ function viewStart() {
   <section class="band tint">
     <div class="wrap">
       <h2>So funktionieren die Stufen</h2>
-      <div class="lvls">
-${C.lvls.map((t, i) => `
+      <div class="lvls${any4 ? ' l4' : ''}">
+${[...C.lvls, ...(any4 ? [C.lvl4 || LV4TXT] : [])].map((t, i) => `
         <div><b>${'★'.repeat(i + 1)} ${LV[i]}</b><p>${t}</p></div>`).join('')}
       </div>
       <p class="note">Jede 4. Aufgabe in einem Modul mit Vorwissen ist eine Wiederholung aus den Themen, auf denen es aufbaut. Ein Stern gibt es für ${GOAL} richtige Aufgaben einer Stufe. Falsch gelöste Aufgaben landen im Fehlerheft. Der Fortschritt wird nur in diesem Browser gespeichert.</p>
@@ -149,7 +154,7 @@ function viewMod(m) {
     <div class="wrap">
       <p class="crumb"><a href="#start">Lernpfad</a> · ${rowOf(m.grade).crumb} · ${m.area}</p>
       <h1>${m.title}</h1>
-      <p class="ks">Lehrplan: ${m.ks} · ${starTxt(stars(m.id))}</p>
+      <p class="ks">Lehrplan: ${m.ks} · ${starTxt(stars(m.id))}${profi(m.id) ? ' · Profi geschafft' : ''}</p>
       ${m.needs.length ? `<p class="needs">Baut auf: ${m.needs.map(n => `<a href="#${n}">${byId[n].short}</a>`).join('')}</p>` : ''}
       <div class="jump"><a href="#" data-j="sum">Merkwissen</a><a href="#" data-j="card">Aufgaben</a>
       ${m.grade === CUR.g ? `<label class="chk"><input type="checkbox" id="done7" ${S.done7[m.id] ? 'checked' : ''}> Im Unterricht schon behandelt</label>` : ''}</div>
@@ -164,10 +169,10 @@ function viewMod(m) {
   main.querySelectorAll('[data-j]').forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById(a.dataset.j).scrollIntoView({ behavior: 'smooth' }); });
   main.querySelector('#tosheet').onclick = () => { S.print = { ...(S.print || PDEF), mods: [m.id] }; save(); };
   const d7 = main.querySelector('#done7'); if (d7) d7.onchange = () => { S.done7[m.id] = d7.checked; save(); };
-  const st = { n: 0, right: 0, lvl: S.lv[m.id] || 1 };
+  const st = { n: 0, right: 0, lvl: Math.min(S.lv[m.id] || 1, lvOf(m).length) };
   card(document.getElementById('card'), {
     kind: 'mod',
-    head: () => `<div class="ctl"><div class="seg" role="group" aria-label="Stufe">${[1, 2, 3].map(l => `<button data-l="${l}" class="${l === st.lvl ? 'on' : ''}" aria-pressed="${l === st.lvl}">${LV[l - 1]}<span>${'★'.repeat(l)}</span></button>`).join('')}</div>
+    head: () => `<div class="ctl"><div class="seg${has4(m) ? ' l4' : ''}" role="group" aria-label="Stufe">${lvOf(m).map(l => `<button data-l="${l}" class="${l === st.lvl ? 'on' : ''}" aria-pressed="${l === st.lvl}">${LV[l - 1]}<span>${'★'.repeat(l)}</span></button>`).join('')}</div>
       <div class="ctl2">${m.needs.length ? `<label class="chk"><input type="checkbox" id="mixchk" ${S.mix ? 'checked' : ''}> Wiederholung einmischen</label>` : '<span></span>'}<span class="cnt">${st.right} von ${st.n} richtig</span></div></div>`,
     num: () => st.n + 1,
     count: () => `${st.right} von ${st.n} richtig`,
@@ -239,7 +244,7 @@ function viewPrint() {
     <p class="ks">Themen und Stufen wählen, Blatt erstellen, ausdrucken. Rechenaufgaben haben ein Karofeld, kurze Aufgaben (Ankreuzen, kurze Grundaufgaben) stehen platzsparend in zwei Spalten. Jede Aufgabe hat ein Kästchen zum Abhaken. Das Lösungsblatt kommt auf eine eigene Seite – zum Selbstkorrigieren mit Rotstift.</p></div></section>
   <div class="wrap pform noprint">
     <div class="pgrid">${C.rows.map(r => grp(r.g, r.short)).join('')}
-      <div class="pg"><b>Stufen</b>${[1, 2, 3].map(l => `<label class="chk"><input type="checkbox" name="pl" value="${l}" ${P.lv.includes(l) ? 'checked' : ''}> ${'★'.repeat(l)} ${LV[l - 1]}</label>`).join('')}
+      <div class="pg"><b>Stufen</b>${(any4 ? [1, 2, 3, 4] : [1, 2, 3]).map(l => `<label class="chk"><input type="checkbox" name="pl" value="${l}" ${P.lv.includes(l) ? 'checked' : ''}> ${'★'.repeat(l)} ${LV[l - 1]}${l === 4 ? ' (nur einige Themen, sonst ★★★)' : ''}</label>`).join('')}
         <b class="mt">Umfang</b><label class="chk">Aufgaben <select id="pn">${[6, 10, 15, 20, 30, 40, 50, 60].map(n => `<option ${n === P.n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
         <label class="chk"><input type="checkbox" id="pmix" ${P.mix ? 'checked' : ''}> Wiederholung einmischen</label>
         <label class="chk"><input type="checkbox" id="pact" ${P.act ? 'checked' : ''}> „Zum Anfassen“-Übung</label>

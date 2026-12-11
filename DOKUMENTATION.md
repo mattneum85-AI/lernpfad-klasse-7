@@ -67,7 +67,7 @@ Neue Skizzen dafür: Zahlenmauer, Rechendreieck, Karogitter mit Kästchenfiguren
 
 | Modul | Lehrplan-Kompetenzschwerpunkt | Baut auf | Aufgabentypen | Zum Anfassen |
 |---|---|---|---|---|
-| Rationale Zahlen und Wurzeln | Rationale Zahlen und Wurzeln | Brüche, Teilbarkeit, Daten | 10 / 13 / 11 | 3 |
+| Rationale Zahlen und Wurzeln | Rationale Zahlen und Wurzeln | Brüche, Teilbarkeit, Daten | 10 / 18 / 8 / ★★★★ 7 | 3 |
 | Terme und Variablen | Arbeiten mit Variablen | Rationale Zahlen, Teilbarkeit, Gleichungen 5/6 | 5 / 7 / 7 | 2 |
 | Gleichungen und Ungleichungen | Gleichungen und Ungleichungen | Terme, Gleichungen 5/6, Rationale Zahlen, Brüche | 4 / 8 / 9 | 2 |
 | Prozent- und Zinsrechnung | Prozentrechnung | Brüche, Zuordnungen, Gleichungen 5/6 | 6 / 8 / 8 | 3 |
@@ -75,7 +75,7 @@ Neue Skizzen dafür: Zahlenmauer, Rechendreieck, Karogitter mit Kästchenfiguren
 | Kreise | Kreise | Fläche & Volumen, Winkel, Dreiecke, Größen | 4 / 7 / 6 | 3 |
 | Körperdarstellung | Körperdarstellung | Fläche & Volumen, Kreise | 5 / 5 / 5 | 4 |
 
-**Insgesamt:** 370 Aufgabentypen und 63 Übungen zum Anfassen.
+**Insgesamt:** 379 Aufgabentypen und 63 Übungen zum Anfassen.
 
 **Abgleich mit dem Schulbuch** (Fundamente der Mathematik 7, Cornelsen, ISBN 978-3-06-009189-8): Verglichen wurden nur die Überschriften im Inhaltsverzeichnis, Texte wurden nicht übernommen. Prozente, rationale Zahlen, Terme, Gleichungen, Kreise (mit Thales, Sektor, Ring) und Zufall (mit Simulation) waren schon abgedeckt. Es fehlte das Buchkapitel „Körper“. Dafür gibt es jetzt das Modul **Körperdarstellung** (`mathe/js/koerper7.js`): Körper und ihre Eigenschaften, Netze, Schrägbilder (45°, Tiefe halbiert), Zweitafelbilder (Grund- und Aufriss), zusammengesetzte Körper, Streifzug Zentralprojektion. Dazu 4 eigene Bilder, 15 Aufgabentypen und 4 Bastelübungen (Netze falten, Papprolle, Taschenlampe, Würfelbauten).
 
@@ -88,6 +88,7 @@ Körperberechnung (Prisma, Zylinder), Ähnlichkeit, Satzgruppe des Pythagoras, l
 - **★ Grundlagen:** eine Regel direkt anwenden (Bruch kürzen, Winkel berechnen, Prozentwert bestimmen).
 - **★★ Anwenden:** mehrere Schritte verbinden, Formeln umstellen, typische Sachaufgaben.
 - **★★★ Knobeln:** Textaufgaben, Begründen, Rückwärtsrechnen, Themen verknüpfen.
+- **★★★★ Profi (nur in einigen Themen, bisher Rationale Zahlen):** lange Rechenketten, mehrere Rechengesetze auf einmal, Aufgaben wie im Mathe-Wettbewerb, z. B. Summe aller ganzen Zahlen von −54 bis 57, (½ − 1) · (⅓ − 1) · … · (1/n − 1), ein Faktor in drei Schreibweisen (0,75 = ¾). Die Stufe ist ein Extra und zählt nicht für die drei Sterne; nach 6 richtigen steht „Profi geschafft“ im Modulkopf. Sie erscheint als vierter Knopf im Modul und im Arbeitsblatt; Themen ohne Profi-Aufgaben nehmen dort ★★★. Technisch: `gens[4]` im Modul, die Oberfläche blendet die Stufe nur ein, wenn es Aufgaben dafür gibt.
 
 ---
 
@@ -343,6 +344,7 @@ Ein neues Fach oder Modul folgt demselben Muster. Neue Module erscheinen automat
 | 14 | Mathe und Physik mit den Schulbuch-Inhaltsverzeichnissen abgeglichen. Mathe: neues Modul Körperdarstellung (Körper, Netze, Schrägbilder, Zweitafelbilder, zusammengesetzte Körper), jetzt 362 Aufgabentypen. Physik: `buch.js` mit Trägheit, Energieformen, Sicherungen, Luftdruck und Wetter, U-Boot, Gasgesetz, Sensoren und Hausinstallation, jetzt 250 Aufgabentypen. Test: 0 Fehler. Offline-Speicher `lernpfad7-v12`. |
 | 15 | Arbeitsblatt: bis zu 60 Aufgaben statt 20, kurze Aufgaben platzsparend in zwei Spalten, keine doppelten Aufgaben. Test mit 60 Aufgaben aus allen Stufen in allen drei Fächern: 0 Fehler. Offline-Speicher `lernpfad7-v13`. |
 | 16 | Rationale Zahlen: neuer Abschnitt „Verkettete Aufgaben geschickt lösen“ mit 6 Rechenvorteilen (Minusklammer, Gegenzahlen, Partner zu runden Zahlen, Faktor-Paare, Ausklammern, Vorzeichen zuerst) und 2 Beispielen. 8 neue Aufgabentypen mit mehreren und verschachtelten Klammern, auch mit Brüchen und Dezimalzahlen gemischt. Mathe jetzt 370 Aufgabentypen, 0 Fehler. Offline-Speicher `lernpfad7-v14`. |
+| 17 | Vierte Stufe ★★★★ „Profi“ (gemeinsamer Code, alle Fächer vorbereitet), zuerst für Rationale Zahlen mit 7 Aufgabentypen. ★★★ bei Rationalen Zahlen nachgeschärft: 5 zu leichte Knobel-Aufgaben (Zahlbereich, Abstand, Kubikwurzel, einfache Faktor-Paare) nach ★★ verschoben, 2 schwerere Ketten neu. Mathe jetzt 379 Aufgabentypen, 0 Fehler. Offline-Speicher `lernpfad7-v15`. |
 
 ## 9. Mögliche nächste Schritte
 - Themen 7/8 ergänzen: lineare Funktionen, Pythagoras, Körperberechnung, Ähnlichkeit, Baumdiagramme.
