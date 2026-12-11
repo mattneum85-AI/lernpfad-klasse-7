@@ -147,7 +147,28 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .done .btns{justify-content:center}
 .big{font-size:52px;font-weight:700;margin:6px 0;line-height:1.05}
 .narrow{max-width:760px;padding:clamp(24px,4vw,48px) max(5vw,16px)}
-.lpw{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+/* Anschauliche Skizzen im Merkwissen (Physik) */
+.ill{margin:14px 0 20px;padding:10px 12px 8px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
+.ill figcaption{font-size:14px;color:var(--mut);margin-top:6px;line-height:1.45}
+.il{width:100%;height:auto;display:block;color:var(--ink)}
+.il line,.il path,.il rect,.il circle,.il ellipse,.il polygon,.il polyline{stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.il text{fill:currentColor;stroke:var(--bg);stroke-width:3.5px;paint-order:stroke;font:600 14px Lexend,system-ui,sans-serif}
+.il text.sm{font-size:12px;font-weight:400}
+.il .ah{fill:currentColor;stroke:none}
+.il .thin{stroke-width:1.2}.il .thick{stroke-width:3.2}.il .dash{stroke-dasharray:6 5;stroke-width:1.5}.il .nos{stroke:none}
+.il .c-red{color:var(--red)}.il .c-blue{color:var(--blue)}.il .c-mut{color:var(--mut)}.il .c-grid{color:var(--grid)}
+.il .c-ray{color:light-dark(#d97706,#fbbf24)}.il .c-field{color:light-dark(#2563eb,#93c5fd)}.il .c-heat{color:light-dark(#dc2626,#fca5a5)}.il .c-cold{color:light-dark(#0284c7,#7dd3fc)}
+.il .c-copper{color:light-dark(#b45309,#fdba74)}.il .c-rope{color:light-dark(#7c5a2e,#d6b98c)}
+.il .f-wood{fill:light-dark(#ecd2a8,#7a5a2e)}.il .f-metal{fill:light-dark(#dbe2ea,#4b5563)}.il .f-iron{fill:light-dark(#a3afbf,#334155)}
+.il .f-water{fill:light-dark(#cfe8fb,#16405e)}.il .f-glass{fill:light-dark(#eef6fc,#1e2a44)}.il .f-sun{fill:light-dark(#fde047,#facc15)}
+.il .f-ink{fill:currentColor}.il .f-bg{fill:var(--bg)}.il .f-tint{fill:var(--tint)}.il .f-red{fill:var(--red)}
+.il .f-n{fill:light-dark(#f7b4bc,#9f2d3d)}.il .f-s{fill:light-dark(#b4c6f7,#33509f)}
+.il .f-hot{fill:light-dark(#fecaca,#7f1d1d)}.il .f-cold{fill:light-dark(#bae6fd,#0c4a6e)}.il .f-sand{fill:light-dark(#f3dfb5,#6b5a33)}
+.il .f-earth{fill:light-dark(#bbf7d0,#166534)}.il .f-part{fill:light-dark(#60a5fa,#93c5fd)}.il .f-flame{fill:light-dark(#fb923c,#f97316)}
+.il .f-shade{fill:currentColor;fill-opacity:.15;stroke:none}.il .f-shadow{fill:light-dark(#334155,#020617)}.il .f-half{fill:light-dark(#a3afbf,#334155)}
+.il .f-gas{fill:light-dark(#fef3c7,#4a3f12)}.il .f-gas2{fill:light-dark(#fde68a,#6b5a12)}.il .f-exh{fill:light-dark(#d1d5db,#374151)}
+.il .f-oil{fill:light-dark(#fde9b0,#5c4a12)}.il .f-brick{fill:light-dark(#f2a07b,#9a4a2a)}
+.il .f-epot{fill:var(--blue)}.il .f-ekin{fill:var(--red)}.lpw{padding:clamp(24px,4vw,48px) max(5vw,16px)}
 .lpw h2{margin-top:28px}
 .lpw .src{font-size:15px;margin:-4px 0 12px}
 .quellen{list-style:none;padding:0;margin:8px 0 18px;max-width:80ch}.quellen li{padding:8px 0;border-bottom:1px solid var(--line)}.quellen small{display:block;color:var(--mut);font-size:14px}
@@ -197,6 +218,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .sols ol{padding-left:22px;margin:0;columns:2;column-gap:10mm}
 .sols li{break-inside:avoid;margin-bottom:6px}
 @media print{
+.ill{break-inside:avoid}
 .quellen a::after,.lpw .src a::after{content:' (' attr(href) ')';font-size:11px;word-break:break-all;color:#444}
 :root{color-scheme:light!important}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}

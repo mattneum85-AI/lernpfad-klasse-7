@@ -109,7 +109,7 @@ Körperdarstellung, Körperberechnung, Ähnlichkeit, Satzgruppe des Pythagoras, 
 | Gase & Motoren | Gasgesetze (Kelvin!), 1. Hauptsatz, Viertaktmotor, Kühlschrank, Wärmepumpe | Druck, Wärmeenergie |
 | Stromkreise | Ohm'sches Gesetz, Reihe und parallel, Widerstand eines Drahts, Leistung, Energiekosten, Elektromagnet, Motor | Strom |
 
-Insgesamt 11 Module mit 168 Aufgabentypen und Skizzen: Spiegel, Diagramme, Linse, Hebel, Schaltpläne, Magnete. Zu jedem Modul gibt es drei **Versuche zum Selbermachen** mit Dingen aus dem Haushalt. Versuche mit Hitze oder Strom nur mit einem Erwachsenen und nur mit Batterien bis 9 V.
+Insgesamt 11 Module mit 168 Aufgabentypen und Skizzen: Spiegel, Diagramme, Linse, Hebel, Schaltpläne, Magnete. Im Merkwissen stehen **42 anschauliche Bilder**, 2–6 pro Thema. Beispiele: Teilchenmodell, Strahlengang an der Linse, Feldlinien, Kraftpfeile, Hebel und Flaschenzug, Stromkreis mit Messgeräten, Erwärmungskurve, Hydraulik, Auftrieb, Viertaktmotor und Elektromagnet. Alle sind selbst gezeichnet (SVG), funktionieren offline, drucken scharf und passen sich dem dunklen Modus an. Zu jedem Modul gibt es drei **Versuche zum Selbermachen** mit Dingen aus dem Haushalt. Versuche mit Hitze oder Strom nur mit einem Erwachsenen und nur mit Batterien bis 9 V.
 
 **Abgleich mit frustfrei-lernen.de** ([Physik-Übersicht](https://www.frustfrei-lernen.de/physik/physik-uebersicht.html), [Klasse 6](https://www.frustfrei-lernen.de/physik/physik-klasse-6.html), [7](https://www.frustfrei-lernen.de/physik/physik-klasse-7.html), [8](https://www.frustfrei-lernen.de/physik/physik-klasse-8.html)):
 - Die Themen passen zum Lehrplan. Die Reihenfolge ist dort anders, weil die Seite keinem Bundesland folgt.
@@ -227,7 +227,7 @@ learning course/
 └── physik/
     ├── Physik-Lernpfad.html   fertige Einzeldatei (wird gebaut)
     ├── index.html
-    └── js/  p6.js (Klasse 6 + Skizzen), p78.js (Klasse 7/8), praxis.js (Versuche), fach.js
+    └── js/  p6.js (Klasse 6 + Aufgabenskizzen), p78.js (Klasse 7/8), bilder.js (Bilder im Merkwissen), praxis.js (Versuche), fach.js
 ```
 
 Jedes Fach legt in `fach.js` fest:
@@ -282,6 +282,7 @@ Ein neues Fach oder Modul folgt demselben Muster. Neue Module erscheinen automat
 | 4 | Fundament Klasse 1–4 nach dem Grundschul-Lehrplan (Stand 01.08.2026): 6 Module, 105 neue Aufgabentypen, 19 Übungen zum Anfassen, neue Skizzen. Die 5/6-Module mischen jetzt passende Grundschul-Wiederholung ein. |
 | 5 | Physik nach dem Fachlehrplan 2022: 5 Module Klasse 6, 6 Module Klasse 7/8, 168 Aufgabentypen, 33 Versuche zum Selbermachen, Skizzen. Gemeinsamer Kern für alle Fächer (`gemeinsam/`), Zugangsseite `index.html`. Test: 168 Physik- und 302 Mathe-Aufgabentypen je 300-mal erzeugt, 0 Fehler. |
 | 6 | Quellenübersicht mit geprüften Links (Zugangsseite, Lehrplan-Seiten, Abschnitt 10). Projekt auf GitHub, Website über GitHub Pages für Rechner und Tablet. |
+| 7 | Physik: 42 selbst gezeichnete Bilder im Merkwissen aller 11 Themen (`physik/js/bilder.js`). Jedes Bild wird automatisch an das Ende des passenden Abschnitts gesetzt. Fehlt eine Überschrift, steht sie in `LP.ILLMISS`. |
 
 ## 9. Mögliche nächste Schritte
 - Themen 7/8 ergänzen: lineare Funktionen, Pythagoras, Körper, Ähnlichkeit, Baumdiagramme.
