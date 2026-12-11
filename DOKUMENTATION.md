@@ -102,14 +102,14 @@ Körperdarstellung, Körperberechnung, Ähnlichkeit, Satzgruppe des Pythagoras, 
 ### Klasse 7/8
 | Modul | Inhalte | baut auf |
 |---|---|---|
-| Kräfte & Energie | Gewichtskraft, Kräfte addieren, Hooke, Hebel, Flaschenzug, schiefe Ebene, Arbeit, Energieerhaltung, Wirkungsgrad | Dichte & Bewegung, Messen |
+| Kräfte & Energie | Gewichtskraft, Kräfte addieren, Wechselwirkung, Hooke, ein- und zweiseitiger Hebel, feste und lose Rolle, Flaschenzug, schiefe Ebene mit Kräftezerlegung, Rollstuhlrampe, Reibung (Haft-, Gleit-, Rollreibung, F_R = μ · F_N; Vorgriff auf Klasse 9), Arbeit, Energieerhaltung, Wirkungsgrad | Dichte & Bewegung, Messen |
 | Strom | Ladung, Leiter, Wirkungen des Stroms, Stromstärke, Spannung, Messgeräte, Sicherheit | Magnetismus |
 | Wärmeenergie | Q = c · m · ΔT, Mischtemperatur, Schmelzen und Sieden, Sonnenkollektor | Temperatur, Dichte |
 | Druck & Auftrieb | Auflagedruck, Hydraulik, Schweredruck, Archimedes, Schwimmen und Sinken, Ballon | Kräfte, Dichte |
 | Gase & Motoren | Gasgesetze (Kelvin!), 1. Hauptsatz, Viertaktmotor, Kühlschrank, Wärmepumpe | Druck, Wärmeenergie |
 | Stromkreise | Ohm'sches Gesetz, Reihe und parallel, Widerstand eines Drahts, Leistung, Energiekosten, Elektromagnet, Motor | Strom |
 
-Insgesamt 11 Module mit 168 Aufgabentypen und Skizzen: Spiegel, Diagramme, Linse, Hebel, Schaltpläne, Magnete. Im Merkwissen stehen **42 anschauliche Bilder**, 2–6 pro Thema. Beispiele: Teilchenmodell, Strahlengang an der Linse, Feldlinien, Kraftpfeile, Hebel und Flaschenzug, Stromkreis mit Messgeräten, Erwärmungskurve, Hydraulik, Auftrieb, Viertaktmotor und Elektromagnet. Alle sind selbst gezeichnet (SVG), funktionieren offline, drucken scharf und passen sich dem dunklen Modus an. Zu jedem Modul gibt es drei **Versuche zum Selbermachen** mit Dingen aus dem Haushalt. Versuche mit Hitze oder Strom nur mit einem Erwachsenen und nur mit Batterien bis 9 V.
+Insgesamt 11 Module mit 226 Aufgabentypen und Skizzen: Spiegel, Diagramme, Linse, Hebel, Schaltpläne, Magnete. Im Merkwissen stehen **46 anschauliche Bilder**, 2–9 pro Thema. Beispiele: Teilchenmodell, Strahlengang an der Linse, Feldlinien, Kraftpfeile, Hebel und Flaschenzug, schiefe Ebene mit Kräftezerlegung, Reibungsarten, Tragfläche, Stromkreis mit Messgeräten, Erwärmungskurve, Hydraulik, Auftrieb, Viertaktmotor und Elektromagnet. Alle sind selbst gezeichnet (SVG), funktionieren offline, drucken scharf und passen sich dem dunklen Modus an. Zu jedem Modul gibt es drei **Versuche zum Selbermachen** mit Dingen aus dem Haushalt. Versuche mit Hitze oder Strom nur mit einem Erwachsenen und nur mit Batterien bis 9 V.
 
 **Abgleich mit frustfrei-lernen.de** ([Physik-Übersicht](https://www.frustfrei-lernen.de/physik/physik-uebersicht.html), [Klasse 6](https://www.frustfrei-lernen.de/physik/physik-klasse-6.html), [7](https://www.frustfrei-lernen.de/physik/physik-klasse-7.html), [8](https://www.frustfrei-lernen.de/physik/physik-klasse-8.html)):
 - Die Themen passen zum Lehrplan. Die Reihenfolge ist dort anders, weil die Seite keinem Bundesland folgt.
@@ -283,6 +283,7 @@ Ein neues Fach oder Modul folgt demselben Muster. Neue Module erscheinen automat
 | 5 | Physik nach dem Fachlehrplan 2022: 5 Module Klasse 6, 6 Module Klasse 7/8, 168 Aufgabentypen, 33 Versuche zum Selbermachen, Skizzen. Gemeinsamer Kern für alle Fächer (`gemeinsam/`), Zugangsseite `index.html`. Test: 168 Physik- und 302 Mathe-Aufgabentypen je 300-mal erzeugt, 0 Fehler. |
 | 6 | Quellenübersicht mit geprüften Links (Zugangsseite, Lehrplan-Seiten, Abschnitt 10). Projekt auf GitHub, Website über GitHub Pages für Rechner und Tablet. |
 | 7 | Physik: 42 selbst gezeichnete Bilder im Merkwissen aller 11 Themen (`physik/js/bilder.js`). Jedes Bild wird automatisch an das Ende des passenden Abschnitts gesetzt. Fehlt eine Überschrift, steht sie in `LP.ILLMISS`. |
+| 8 | Physik-Abgleich mit dem Fachlehrplan: Lücken in allen 11 Themen geschlossen (`physik/js/ergaenzung.js`): Merkwissen ergänzt und 58 neue Aufgabentypen (jetzt 226). Neu u. a.: schiefe Ebene mit Kräftezerlegung, Reibung als Vorgriff auf Klasse 9, einseitiger Hebel, feste/lose Rolle, ebener Spiegel und Hohlspiegel, Reinstoff/Stoffgemisch, Bewegungsformen und Reaktionsweg, Thermometer, Schaltzeichen, thermodynamische Systeme, Wetter, Luftdruck, dynamischer Auftrieb, Volumenarbeit, Dieselmotor, Potenziometer und Kommutator. 4 neue Bilder. Test: 226 Aufgabentypen, 0 Fehler. |
 
 ## 9. Mögliche nächste Schritte
 - Themen 7/8 ergänzen: lineare Funktionen, Pythagoras, Körper, Ähnlichkeit, Baumdiagramme.

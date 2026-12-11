@@ -370,6 +370,49 @@ const spule = () => {
   return fig(400, 196, 'Elektromagnet', 'Eine stromdurchflossene Spule wirkt wie ein Stabmagnet. Ein Eisenkern, mehr Windungen oder mehr Strom machen den Elektromagneten stärker. Ohne Strom ist er nicht mehr magnetisch.', s);
 };
 
+/* ===================== Ergänzungen ===================== */
+const schiefeEbene = () => {
+  const B = [30, 190], E = [290, 40], len = Math.hypot(E[0] - B[0], E[1] - B[1]), u = [(E[0] - B[0]) / len, (E[1] - B[1]) / len], n = [u[1], -u[0]];
+  const P0 = [B[0] + (E[0] - B[0]) * .5, B[1] + (E[1] - B[1]) * .5], at = (p, v, k) => [p[0] + v[0] * k, p[1] + v[1] * k];
+  const c1 = at(P0, u, -28), c2 = at(P0, u, 28), Cc = at(P0, n, 18), FG = 90, sa = (B[1] - E[1]) / len, ca = (E[0] - B[0]) / len;
+  const H = at(Cc, u, -FG * sa), Nn = at(Cc, n, -FG * ca), Gp = [Cc[0], Cc[1] + FG];
+  let s = PG([B, [E[0], B[1]], E], 'f-tint') + L(10, B[1], 330, B[1], 'thick') + hatch(10, 330, B[1], false);
+  s += PG([c1, c2, at(c2, n, 36), at(c1, n, 36)], 'f-wood');
+  s += G('c-mut', L(H[0], H[1], Gp[0], Gp[1], 'dash thin'), L(Nn[0], Nn[1], Gp[0], Gp[1], 'dash thin'));
+  s += A(Cc[0], Cc[1], Gp[0], Gp[1], 'c-red thick', 11) + A(Cc[0], Cc[1], H[0], H[1], 'c-blue thick', 11) + A(Cc[0], Cc[1], Nn[0], Nn[1], 'c-blue thick', 11) + C(Cc[0], Cc[1], 3, 'f-ink nos');
+  s += T(Gp[0] - 7, Cc[1] + FG * .62, 'F<tspan baseline-shift="sub" font-size="70%">G</tspan>', 'c-red', 'end');
+  s += T(H[0] - 6, H[1] - 8, 'F<tspan baseline-shift="sub" font-size="70%">H</tspan>', 'c-blue', 'end') + T(Nn[0] + 8, Nn[1] + 2, 'F<tspan baseline-shift="sub" font-size="70%">N</tspan>', 'c-blue', 'start');
+  s += G('c-mut', L(E[0] + 14, E[1], E[0] + 14, B[1]), L(E[0] + 9, E[1], E[0] + 19, E[1]), L(E[0] + 9, B[1], E[0] + 19, B[1])) + T(E[0] + 20, (E[1] + B[1]) / 2 + 5, 'h', '', 'start');
+  const lp = at(at(B, u, len * .2), n, 16); s += T(lp[0], lp[1], 'l');
+  return fig(340, 204, 'Kräftezerlegung an der schiefen Ebene', 'Die Gewichtskraft F<sub>G</sub> wird zerlegt: Die Hangabtriebskraft F<sub>H</sub> zieht die Kiste die Ebene hinunter, die Normalkraft F<sub>N</sub> drückt sie auf die Unterlage. Es gilt F<sub>H</sub> = F<sub>G</sub> · h : l.', s);
+};
+const reibungsarten = () => {
+  let s = '';
+  [['Haftreibung', 'Kiste ruht noch', 210], ['Gleitreibung', 'Kiste rutscht', 150], ['Rollreibung', 'Wagen rollt', 34]].forEach(([n, d, l], i) => {
+    const y = 58 + i * 62;
+    s += L(14, y, 106, y, 'thick') + hatch(14, 106, y, false);
+    if (i < 2) s += R(34, y - 28, 52, 28, 'f-wood', 2); else s += R(30, y - 36, 60, 16, 'f-wood', 2) + C(44, y - 10, 10, 'f-metal') + C(76, y - 10, 10, 'f-metal');
+    if (i === 1) s += G('c-mut', L(16, y - 20, 28, y - 20, 'thin'), L(16, y - 10, 28, y - 10, 'thin'));
+    s += T(122, y - 26, n, '', 'start') + T(122 + l + 8, y - 4, d, 'sm', 'start') + R(122, y - 16, l, 12, 'f-red nos', 2);
+  });
+  return fig(470, 196, 'Haft-, Gleit- und Rollreibung', 'Bei gleicher Last ist die Haftreibung am größten, die Gleitreibung etwas kleiner und die Rollreibung viel kleiner. Die Balken zeigen die Reibungskraft F<sub>R</sub> = μ · F<sub>N</sub>.', s);
+};
+const einseitig = () => {
+  let s = L(20, 180, 360, 180, 'thick') + hatch(20, 360, 180, false) + C(60, 160, 20, 'f-metal') + C(60, 160, 4, 'f-ink nos');
+  s += L(60, 160, 320, 104, 'thick') + PG([[120, 147], [180, 134], [176, 104], [124, 116]], 'f-wood');
+  s += A(150, 128, 150, 172, 'c-blue thick', 11) + T(156, 166, 'Last', 'sm c-blue', 'start') + A(320, 104, 320, 54, 'c-red thick', 11) + T(326, 64, 'Kraft', 'sm c-red', 'start');
+  s += G('c-mut', L(60, 196, 150, 196), L(60, 191, 60, 201), L(150, 191, 150, 201), L(150, 196, 320, 196, 'dash'), L(320, 191, 320, 201)) + T(105, 214, 'a(Last)', 'sm') + T(235, 214, 'a(Kraft)', 'sm');
+  s += T(60, 132, 'Drehachse', 'sm');
+  return fig(380, 222, 'Einseitiger Hebel: Schubkarre', 'Einseitiger Hebel: Last und Kraft greifen auf derselben Seite der Drehachse (Radachse) an. Weil der Kraftarm länger ist als der Lastarm, braucht man weniger Kraft als die Gewichtskraft der Last.', s);
+};
+const tragflaeche = () => {
+  let s = P('M90,110 C110,78 190,70 300,106 C200,104 130,112 90,110 Z', 'f-metal');
+  s += G('c-field thin', P('M10,82 C80,82 120,48 200,56 C260,62 300,92 370,104'), P('M10,62 C90,62 130,30 200,36 C260,42 300,70 370,80'), P('M10,128 C80,128 140,122 200,120 C260,120 300,128 370,148'), P('M10,150 C90,150 150,146 210,146 C270,146 310,156 370,172'));
+  s += A(14, 104, 74, 104, 'c-mut', 9) + T(14, 96, 'Luftstrom', 'sm', 'start');
+  s += A(195, 92, 195, 20, 'c-red thick', 12) + T(203, 26, 'Auftrieb', 'c-red', 'start') + T(300, 20, 'kleinerer Druck', 'sm') + T(150, 170, 'größerer Druck', 'sm');
+  return fig(380, 180, 'Dynamischer Auftrieb an einer Tragfläche', 'Die gewölbte, leicht schräg angeströmte Tragfläche lenkt die Luft nach unten. Oben ist der Luftdruck kleiner als unten – es entsteht dynamischer Auftrieb. Ohne Luftstrom gibt es ihn nicht.', s);
+};
+
 /* ===================== Einfügen ===================== */
 const ADD = {
   messen: [['Physikalische Größen', messgeraete], ['Gut messen', ablesen]],
@@ -377,10 +420,10 @@ const ADD = {
   koerper: [['Körper, Stoffe, Teilchen', teilchen], ['Dichte', dichte], ['Bewegung und Geschwindigkeit', stDiagramm]],
   waerme6: [['Temperatur', temperaturSkala], ['Wärmeübertragung', waermeuebertragung], ['Wirkungen der Temperaturänderung', zustaende], ['Wirkungen der Temperaturänderung', anomalie]],
   magnetismus: [['Magnete und magnetische Stoffe', pole], ['Magnetfeld', feldlinien], ['Magnetisieren', elementar], ['Erdmagnetfeld und Kompass', erde]],
-  kraefte: [['Kraft', kraftpfeil], ['Kraft', kraefteAddieren], ['Gewichtskraft und Masse', hooke], ['Hebel und Goldene Regel', hebel], ['Hebel und Goldene Regel', flaschenzug], ['Arbeit, Energie, Wirkungsgrad', energie]],
+  kraefte: [['Kraft', kraftpfeil], ['Kraft', kraefteAddieren], ['Gewichtskraft und Masse', hooke], ['Hebel und Goldene Regel', hebel], ['Hebel und Goldene Regel', einseitig], ['Hebel und Goldene Regel', flaschenzug], ['Schiefe Ebene', schiefeEbene], ['Reibung', reibungsarten], ['Arbeit, Energie, Wirkungsgrad', energie]],
   strom: [['Ladung', ladungen], ['Stromkreis, Stromstärke, Spannung', stromkreis], ['Wirkungen des Stroms', wirkungen]],
   waerme78: [['Wärme ist Energie', waermekapazitaet], ['Mischen', mischen], ['Aggregatzustände ändern', erwaermungskurve]],
-  druck: [['Druck', auflagedruck], ['Druck in Flüssigkeiten und Gasen', hydraulik], ['Druck in Flüssigkeiten und Gasen', schweredruck], ['Auftrieb', auftrieb], ['Auftrieb', schwimmen]],
+  druck: [['Druck', auflagedruck], ['Druck in Flüssigkeiten und Gasen', hydraulik], ['Druck in Flüssigkeiten und Gasen', schweredruck], ['Auftrieb', auftrieb], ['Auftrieb', schwimmen], ['Auftrieb', tragflaeche]],
   gase: [['Zustandsgrößen', boyle], ['Technik', viertakt]],
   stromkreise: [["Widerstand und Ohm'sches Gesetz", ohm], ['Reihen- und Parallelschaltung', reiheParallel], ['Leistung und Energie', kwh], ['Elektromagnetismus', spule]],
 };
