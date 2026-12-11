@@ -23,7 +23,7 @@ const LPL = {
     ['Magnetismus', 'magnetische Stoffe, Nord- und Südpol, Magnetfeld und Feldlinien, Erdmagnetfeld, Kompass', 'magnetismus'],
   ],
   '7/8': [
-    ['Kräfte und ihre Wirkungen', 'Kraft als Pfeil, Gewichtskraft und Ortsfaktor, Kräfte addieren, Hooke\'sches Gesetz, Hebelgesetz, Goldene Regel, Arbeit, mechanische Energie, Energieerhaltung, Wirkungsgrad', 'kraefte'],
+    ['Kräfte und ihre Wirkungen', 'Kraft als Pfeil, Gewichtskraft und Ortsfaktor, Kräfte addieren, Hooke\'sches Gesetz, Hebelgesetz mit ein- und zweiseitigem Hebel, feste und lose Rolle, Flaschenzug, schiefe Ebene mit Kräftezerlegung, Goldene Regel, Reibung (Vorgriff auf Klasse 9, ohne Formel), Arbeit, mechanische Energie, Energieerhaltung, Wirkungsgrad', 'kraefte'],
     ['Elektrischer Strom und seine Wirkungen', 'Ladung und Ladungstrennung, elektrisches Feld, Plattenkondensator, Stromkreis, Stromstärke und Spannung messen, Wirkungen des Stroms, Sicherheit', 'strom'],
     ['Wärme und Aggregatzustände', 'Wärme als Energie, spezifische Wärmekapazität, Grundgleichung der Wärmelehre, Mischungen, Schmelzen und Verdampfen, Sonnenkollektor, Treibhaus', 'waerme78'],
     ['Druck und Auftrieb', 'Druck und Auflagedruck, Hydraulik, Schweredruck, Archimedisches Gesetz, Sinken, Schweben, Schwimmen, Ballon, dynamischer Auftrieb', 'druck'],

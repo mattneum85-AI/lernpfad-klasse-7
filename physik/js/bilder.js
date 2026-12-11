@@ -216,7 +216,7 @@ const hebel = () => {
   s += L(70, 80, 70, 88) + R(56, 88, 28, 22, 'f-iron', 2) + L(250, 80, 250, 88) + R(236, 88, 28, 22, 'f-iron', 2) + R(236, 110, 28, 22, 'f-iron', 2);
   s += G('c-blue', L(70, 60, 190, 60), L(70, 54, 70, 66), L(190, 54, 190, 66), T(130, 52, 'a₁ = 40 cm', 'sm'), L(190, 60, 250, 60), L(250, 54, 250, 66), T(220, 44, 'a₂ = 20 cm', 'sm'));
   s += T(70, 128, 'F₁ = 1 N', 'sm') + T(292, 116, 'F₂ = 2 N', 'sm', 'start') + T(190, 170, '1 N · 40 cm = 2 N · 20 cm', 'c-red');
-  return fig(380, 180, 'Hebelgesetz', 'Gleichgewicht, wenn Kraft mal Abstand zur Drehachse auf beiden Seiten gleich ist: F₁ · a₁ = F₂ · a₂.', s);
+  return fig(380, 180, 'Zweiseitiger Hebel im Gleichgewicht', 'Zweiseitiger Hebel: Die Drehachse liegt zwischen den beiden Kräften. Gleichgewicht, wenn Kraft mal Arm auf beiden Seiten gleich ist: F₁ · a₁ = F₂ · a₂. Die doppelte Last braucht nur den halben Abstand.', s);
 };
 const flaschenzug = () => {
   let s = L(40, 14, 260, 14, 'thick') + hatch(40, 260, 14) + L(110, 14, 110, 30);
@@ -395,15 +395,28 @@ const reibungsarten = () => {
     if (i === 1) s += G('c-mut', L(16, y - 20, 28, y - 20, 'thin'), L(16, y - 10, 28, y - 10, 'thin'));
     s += T(122, y - 26, n, '', 'start') + T(122 + l + 8, y - 4, d, 'sm', 'start') + R(122, y - 16, l, 12, 'f-red nos', 2);
   });
-  return fig(470, 196, 'Haft-, Gleit- und Rollreibung', 'Bei gleicher Last ist die Haftreibung am größten, die Gleitreibung etwas kleiner und die Rollreibung viel kleiner. Die Balken zeigen die Reibungskraft F<sub>R</sub> = μ · F<sub>N</sub>.', s);
+  return fig(470, 196, 'Haft-, Gleit- und Rollreibung', 'Bei gleicher Last ist die Haftreibung am größten, die Gleitreibung etwas kleiner und die Rollreibung viel kleiner. Die Balken zeigen, wie groß die Reibungskraft jeweils ist – gemessen mit dem Kraftmesser beim gleichmäßigen Ziehen.', s);
+};
+const hebelarten = () => {
+  let s = '';
+  const piv = x => PG([[x, 72], [x - 9, 90], [x + 9, 90]], 'f-tint');
+  const pan = (x0, title, ex, pv, last, kraft, up) => {
+    s += L(x0, 70, x0 + 120, 70, 'thick') + piv(pv) + C(pv, 70, 3, 'f-ink nos') + A(last, 70, last, 108, 'c-blue thick', 10) + (up ? A(kraft, 70, kraft, 32, 'c-red thick', 10) : A(kraft, 70, kraft, 108, 'c-red thick', 10));
+    s += T(x0 + 60, 16, title, 'sm') + T(x0 + 60, 134, ex, 'sm c-mut');
+  };
+  pan(14, 'zweiseitig', 'Wippe, Schere, Zange', 59, 20, 132, false);
+  pan(164, 'einseitig, Kraftarm lang', 'Schubkarre, Nussknacker', 164, 200, 282, true);
+  pan(314, 'einseitig, Lastarm lang', 'Unterarm, Pinzette', 314, 432, 346, true);
+  s += G('c-blue', A(150, 154, 150, 172, '', 8), T(160, 168, 'Last', 'sm', 'start')) + G('c-red', A(250, 172, 250, 154, '', 8), T(260, 168, 'Kraft', 'sm', 'start')) + T(340, 168, '▲ Drehachse', 'sm', 'start');
+  return fig(450, 180, 'Hebelarten im Vergleich', 'Zweiseitiger Hebel: Drehachse zwischen Kraft und Last, beide wirken in dieselbe Richtung. Einseitiger Hebel: Drehachse am Ende, Kraft und Last auf derselben Seite, entgegengesetzt gerichtet. Ist der Kraftarm länger, spart man Kraft; ist der Lastarm länger, braucht man mehr Kraft, gewinnt aber Weg.', s);
 };
 const einseitig = () => {
   let s = L(20, 180, 360, 180, 'thick') + hatch(20, 360, 180, false) + C(60, 160, 20, 'f-metal') + C(60, 160, 4, 'f-ink nos');
   s += L(60, 160, 320, 104, 'thick') + PG([[120, 147], [180, 134], [176, 104], [124, 116]], 'f-wood');
   s += A(150, 128, 150, 172, 'c-blue thick', 11) + T(156, 166, 'Last', 'sm c-blue', 'start') + A(320, 104, 320, 54, 'c-red thick', 11) + T(326, 64, 'Kraft', 'sm c-red', 'start');
-  s += G('c-mut', L(60, 196, 150, 196), L(60, 191, 60, 201), L(150, 191, 150, 201), L(150, 196, 320, 196, 'dash'), L(320, 191, 320, 201)) + T(105, 214, 'a(Last)', 'sm') + T(235, 214, 'a(Kraft)', 'sm');
+  s += G('c-mut', L(60, 196, 150, 196), L(60, 191, 60, 201), L(150, 191, 150, 201), L(60, 226, 320, 226, 'dash'), L(60, 221, 60, 231), L(320, 221, 320, 231)) + T(105, 213, 'Lastarm', 'sm') + T(190, 243, 'Kraftarm', 'sm');
   s += T(60, 132, 'Drehachse', 'sm');
-  return fig(380, 222, 'Einseitiger Hebel: Schubkarre', 'Einseitiger Hebel: Last und Kraft greifen auf derselben Seite der Drehachse (Radachse) an. Weil der Kraftarm länger ist als der Lastarm, braucht man weniger Kraft als die Gewichtskraft der Last.', s);
+  return fig(380, 250, 'Einseitiger Hebel: Schubkarre', 'Einseitiger Hebel: Last und Kraft greifen auf derselben Seite der Drehachse (Radachse) an. Weil der Kraftarm länger ist als der Lastarm, braucht man weniger Kraft als die Gewichtskraft der Last.', s);
 };
 const tragflaeche = () => {
   let s = P('M90,110 C110,78 190,70 300,106 C200,104 130,112 90,110 Z', 'f-metal');
@@ -420,7 +433,7 @@ const ADD = {
   koerper: [['Körper, Stoffe, Teilchen', teilchen], ['Dichte', dichte], ['Bewegung und Geschwindigkeit', stDiagramm]],
   waerme6: [['Temperatur', temperaturSkala], ['Wärmeübertragung', waermeuebertragung], ['Wirkungen der Temperaturänderung', zustaende], ['Wirkungen der Temperaturänderung', anomalie]],
   magnetismus: [['Magnete und magnetische Stoffe', pole], ['Magnetfeld', feldlinien], ['Magnetisieren', elementar], ['Erdmagnetfeld und Kompass', erde]],
-  kraefte: [['Kraft', kraftpfeil], ['Kraft', kraefteAddieren], ['Gewichtskraft und Masse', hooke], ['Hebel und Goldene Regel', hebel], ['Hebel und Goldene Regel', einseitig], ['Hebel und Goldene Regel', flaschenzug], ['Schiefe Ebene', schiefeEbene], ['Reibung', reibungsarten], ['Arbeit, Energie, Wirkungsgrad', energie]],
+  kraefte: [['Kraft', kraftpfeil], ['Kraft', kraefteAddieren], ['Gewichtskraft und Masse', hooke], ['Hebel: Drehachse, Kraftarm, Lastarm', hebelarten], ['Zweiseitiger Hebel', hebel], ['Einseitiger Hebel', einseitig], ['Feste Rolle, lose Rolle, Flaschenzug', flaschenzug], ['Schiefe Ebene', schiefeEbene], ['Reibung', reibungsarten], ['Arbeit, Energie, Wirkungsgrad', energie]],
   strom: [['Ladung', ladungen], ['Stromkreis, Stromstärke, Spannung', stromkreis], ['Wirkungen des Stroms', wirkungen]],
   waerme78: [['Wärme ist Energie', waermekapazitaet], ['Mischen', mischen], ['Aggregatzustände ändern', erwaermungskurve]],
   druck: [['Druck', auflagedruck], ['Druck in Flüssigkeiten und Gasen', hydraulik], ['Druck in Flüssigkeiten und Gasen', schweredruck], ['Auftrieb', auftrieb], ['Auftrieb', schwimmen], ['Auftrieb', tragflaeche]],
