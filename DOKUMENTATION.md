@@ -25,6 +25,7 @@ Alle Quellen mit Links stehen gesammelt in Abschnitt 10.
 
 - **Quelle:** [Fachlehrplan Mathematik Gymnasium, LISA Sachsen-Anhalt (Stand 01.07.2019)](https://www.bildung-lsa.de/files/b45de329c361a40a2f0a7211902d5815/Mathematik_FLP_Gym_01_07_2019.pdf). Inzwischen gibt es die [angepasste Fassung vom 01.08.2022](https://lisa.sachsen-anhalt.de/fileadmin/Bibliothek/Politik_und_Verwaltung/MK/LISA/Unterricht/Lehrplaene/Gym/Anpassung_2022/FLP_Mathe_Gym_010822_swd.pdf); sie wurde noch nicht Punkt für Punkt mit der Fassung von 2019 verglichen.
 - **Grundschule (Klasse 1–4):** [Fachlehrplan Grundschule Mathematik Sachsen-Anhalt, Stand 01.08.2026](https://www.bildung-lsa.de/files/7c5f6ff122fa27b7eb9822ab54ee6396/FLP_GS_Mathe_LT_01082026.pdf) (gilt ab 01.08.2026). Wer die Grundschule vorher besucht hat, lernte nach der Fassung von 2019; die Inhalte sind sehr ähnlich. Kompetenzbereiche: Zahl und Operation, Raum und Form, Muster und Strukturen, Größen und Messen, Daten und Zufall.
+- **Andere Fächer:** Physik, Chemie und Biologie folgen den Fachlehrplänen Gymnasium von 2022; Einzelheiten in den Abschnitten 3a bis 3c.
 - **Doppeljahrgang:** Der Lehrplan fasst die Klassen 7 und 8 zusammen. Welche Themen in Klasse 7 drankommen, legt jede Schule in ihrem schulinternen Plan fest. Deshalb gibt es in jedem Klasse-7-Modul das Häkchen „Im Unterricht schon behandelt“.
 - **Abgleich mit frustfrei-lernen.de:** Die Themen stimmen weitgehend überein. Die Seite folgt aber keinem Bundesland: Prozente und Wahrscheinlichkeit stehen dort schon in Klasse 6, in Sachsen-Anhalt gehören sie zu 7/8. Maßgeblich ist der Lehrplan von Sachsen-Anhalt. Aus dem Abgleich kamen eigene, neu formulierte Aufgabentypen dazu, zum Beispiel römische Zahlen, schriftliches Rechnen und Bruchgleichungen. Texte von der Seite wurden nicht übernommen (Urheberrecht).
 
@@ -88,7 +89,7 @@ Körperberechnung (Prisma, Zylinder), Ähnlichkeit, Satzgruppe des Pythagoras, l
 - **★ Grundlagen:** eine Regel direkt anwenden (Bruch kürzen, Winkel berechnen, Prozentwert bestimmen).
 - **★★ Anwenden:** mehrere Schritte verbinden, Formeln umstellen, typische Sachaufgaben.
 - **★★★ Knobeln:** Textaufgaben, Begründen, Rückwärtsrechnen, Themen verknüpfen.
-- **★★★★ Profi (alle Themen in allen drei Fächern):** deutlich schwerer als ★★★. Lange Rechenketten, mehrere Rechengesetze auf einmal, Aufgaben wie im Mathe-Wettbewerb. Vorausgesetzt wird nur Stoff bis zum jeweiligen Thema, nichts aus späteren Klassen. Jedes Thema hat 4 Profi-Aufgabentypen, Rationale Zahlen 7; Physik und Chemie haben je 4 pro Thema (mehrschrittige Rechnungen über mehrere Formeln, Stöchiometrie, knifflige Begründungsfragen). Beispiele aus Mathe: z. B. Summe aller ganzen Zahlen von −54 bis 57, (½ − 1) · (⅓ − 1) · … · (1/n − 1), ein Faktor in drei Schreibweisen (0,75 = ¾). Die Stufe ist ein Extra und zählt nicht für die drei Sterne; nach 6 richtigen steht „Profi geschafft“ im Modulkopf. Sie erscheint als vierter Knopf im Modul und im Arbeitsblatt; Hätte ein Thema keine Profi-Aufgaben, nähme das Arbeitsblatt dort ★★★. Technisch: `gens[4]` im Modul, die Oberfläche blendet die Stufe nur ein, wenn es Aufgaben dafür gibt.
+- **★★★★ Profi (alle Themen in allen vier Fächern):** deutlich schwerer als ★★★. Lange Rechenketten, mehrere Rechengesetze auf einmal, Aufgaben wie im Mathe-Wettbewerb. Vorausgesetzt wird nur Stoff bis zum jeweiligen Thema, nichts aus späteren Klassen. Jedes Thema hat 4 Profi-Aufgabentypen, Rationale Zahlen 7; Physik, Chemie und Biologie haben je 4 pro Thema (mehrschrittige Rechnungen über mehrere Formeln, Stöchiometrie, knifflige Begründungsfragen, in Biologie Versuche und Daten auswerten). Beispiele aus Mathe: z. B. Summe aller ganzen Zahlen von −54 bis 57, (½ − 1) · (⅓ − 1) · … · (1/n − 1), ein Faktor in drei Schreibweisen (0,75 = ¾). Die Stufe ist ein Extra und zählt nicht für die drei Sterne; nach 6 richtigen steht „Profi geschafft“ im Modulkopf. Sie erscheint als vierter Knopf im Modul und im Arbeitsblatt; Hätte ein Thema keine Profi-Aufgaben, nähme das Arbeitsblatt dort ★★★. Technisch: `gens[4]` im Modul, die Oberfläche blendet die Stufe nur ein, wenn es Aufgaben dafür gibt.
 
 ---
 
@@ -234,6 +235,8 @@ Zu jedem Modul gibt es zwei bis drei Übungen mit Material und Bewegung, zum Bei
 - eine Reißzwecke werfen, um Häufigkeiten zu sammeln
 - π mit Schnur und Dosen messen
 
+In Physik, Chemie und Biologie heißen sie „Versuche“ und nutzen Dinge aus Haushalt und Küche. Beispiele aus Biologie: Hefe-Ballon (Gärung bei verschiedenen Temperaturen), Iodprobe auf Stärke, Puls und Atmung vor und nach Kniebeugen, Sellerie in Tinte (Wassertransport), Kartoffelstreifen in Salzwasser (Osmose), Asseln-Wahlversuch, Zellmodell im Gefrierbeutel, Glitzer-Hygiene. Die verbindlichen Schülerexperimente des Lehrplans sind als „Pflichtversuch“ gekennzeichnet.
+
 ### Eingabe von Antworten
 | Art | Beispiele |
 |---|---|
@@ -243,6 +246,7 @@ Zu jedem Modul gibt es zwei bis drei Übungen mit Material und Bewegung, zum Bei
 | Ungleichungen | `x < 3` · `x >= -2` · `x ≤ 2` · auch `-3 > x` |
 | mehrere Lösungen | `2; -6` |
 | Primfaktoren | `2·2·3` · `2^2·3` |
+| Fachbegriffe (Biologie) | `Darmzotten` · `die Darmzotten` · `darmzotten` · `Darmzoten` (bei Wörtern ab 7 Buchstaben zählt ein Tippfehler noch als richtig) · `Haemoglobin` statt `Hämoglobin` |
 
 Eine Antwort, die im Wert stimmt, aber unfertig ist, wird mit Hinweis zurückgegeben: zum Beispiel ein nicht gekürzter Bruch, ein Term, der noch Klammern enthält oder sich weiter zusammenfassen lässt, oder ein fehlendes Ausklammern.
 
@@ -361,6 +365,7 @@ Ein neues Fach oder Modul folgt demselben Muster. Neue Module erscheinen automat
   - Aufgaben gleichen Typs direkt hintereinander
 - **Sichtprüfung:** Startseite, Modulseite und Arbeitsblatt wurden im Browser (Edge) angesehen, ein Probe-Arbeitsblatt wurde als PDF gedruckt: 3 Seiten Aufgaben und 1 Lösungsseite.
 - **Profi-Stufe und Wissensfragen (Schritte 18 und 19):** Jeder Profi-Aufgabentyp wurde 200-mal im Browser (Edge, ohne Fenster) erzeugt, insgesamt 34 200 Aufgaben: keine Programmfehler, kein „NaN/undefined“, jede Auswahlaufgabe mit mindestens 3 verschiedenen Antworten. Gefunden und behoben: Bei 1:1-Salzen (z. B. NaNO₃) hatte die Formel-Auswahl nur 2 Antworten. Alle 42 Module haben mindestens 3 Wissensfragen; das Arbeitsblatt wurde in allen drei Fächern angesehen.
+- **Biologie (Schritt 20):** Jeder Aufgabentyp aller Stufen wurde 200-mal erzeugt, insgesamt 51 600 Aufgaben: keine Programmfehler, kein „NaN/undefined“, jede Auswahlaufgabe mit verschiedenen Antworten und gültiger Lösung. Fachbegriff-Prüfung mit Stichproben (Artikel, Kleinschreibung, Tippfehler, falscher Begriff). Alle 51 Skizzen sind an ihrem Abschnitt eingefügt (keine fehlende Überschrift) und wurden auf Screenshots angesehen; abgeschnittene und überlappende Beschriftungen wurden korrigiert. Vorher behoben: mehrdeutige Aufgaben (z. B. Mimose als Beispiel für Bewegung, Nahrungsketten mit zwei möglichen Antworten). Startseite, Modulseite, Lehrplan und Arbeitsblatt-Seite öffnen ohne Fehler. Ein gedrucktes Biologie-Arbeitsblatt wurde noch nicht angesehen.
 - Die Testskripte lagen im temporären Arbeitsordner der Sitzung und sind nicht Teil des Projekts.
 
 ---
@@ -395,7 +400,8 @@ Ein neues Fach oder Modul folgt demselben Muster. Neue Module erscheinen automat
 - Mit dem Stoffverteilungsplan der Schule abgleichen und die Reihenfolge der Klasse-7-Module anpassen.
 - Die Gymnasial-Fassung von 2022 mit der Grundlage von 2019 vergleichen und Abweichungen einarbeiten.
 - Biologie mit Fotos des Inhaltsverzeichnisses (Biosphäre 7/8) genauer abgleichen.
-- Physik und Chemie mit dem Stoffverteilungsplan der Schule abgleichen: Welche 7/8-Themen kommen in Klasse 7?
+- Physik, Chemie und Biologie mit dem Stoffverteilungsplan der Schule abgleichen: Welche 7/8-Themen kommen in Klasse 7?
+- Ein Biologie-Arbeitsblatt ausdrucken und auf Papier prüfen.
 
 ---
 
