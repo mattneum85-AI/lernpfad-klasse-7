@@ -73,13 +73,16 @@ Neue Skizzen dafür: Zahlenmauer, Rechendreieck, Karogitter mit Kästchenfiguren
 | Prozent- und Zinsrechnung | Prozentrechnung | Brüche, Zuordnungen, Gleichungen 5/6 | 6 / 8 / 8 | 3 |
 | Zufall und Wahrscheinlichkeit | Zufällige Ereignisse, Häufigkeiten, Wahrscheinlichkeiten | Brüche, Daten, Prozente | 5 / 7 / 6 | 3 |
 | Kreise | Kreise | Fläche & Volumen, Winkel, Dreiecke, Größen | 4 / 7 / 6 | 3 |
+| Körperdarstellung | Körperdarstellung | Fläche & Volumen, Kreise | 5 / 5 / 5 | 4 |
 
-**Insgesamt:** 347 Aufgabentypen und 59 Übungen zum Anfassen.
+**Insgesamt:** 362 Aufgabentypen und 63 Übungen zum Anfassen.
+
+**Abgleich mit dem Schulbuch** (Fundamente der Mathematik 7, Cornelsen, ISBN 978-3-06-009189-8): Verglichen wurden nur die Überschriften im Inhaltsverzeichnis, Texte wurden nicht übernommen. Prozente, rationale Zahlen, Terme, Gleichungen, Kreise (mit Thales, Sektor, Ring) und Zufall (mit Simulation) waren schon abgedeckt. Es fehlte das Buchkapitel „Körper“. Dafür gibt es jetzt das Modul **Körperdarstellung** (`mathe/js/koerper7.js`): Körper und ihre Eigenschaften, Netze, Schrägbilder (45°, Tiefe halbiert), Zweitafelbilder (Grund- und Aufriss), zusammengesetzte Körper, Streifzug Zentralprojektion. Dazu 4 eigene Bilder, 15 Aufgabentypen und 4 Bastelübungen (Netze falten, Papprolle, Taschenlampe, Würfelbauten).
 
 **Bilder und vertieftes Merkwissen (Mathe):** Im Merkwissen stehen **60 selbst gezeichnete Bilder** (`mathe/js/bilder.js`), zum Beispiel Faktorbaum, Bruchbilder, Erweitern, Zahlenstrahl mit Brüchen, Stellenwerttafeln, Waagemodell, Winkelarten, Stufen- und Wechselwinkel, Spiegelung/Verschiebung/Drehung, Innenwinkelsumme, Haus der Vierecke, Umkreis/Inkreis, Schrägbild und Würfelnetz, Zuordnungsgraphen, Zahlengerade mit Betrag, Koordinatensystem, Zahlenbereiche als Mengendiagramm, Termbaum, Flächenmodell und binomische Formel, Prozentstreifen, Kreisdiagramm, Zinseszins, Glücksrad, Augensummen-Tabelle, Baumdiagramm, Begriffe am Kreis, Lagebeziehungen, Thales-Beweis sowie Zentri- und Peripheriewinkel. Neue Aufgaben zeigen Skizzen: Koordinaten ablesen, Waage, Glücksrad, Kreisdiagramm, Kreislage, Thaleskreis und Sportplatz. `mathe/js/ergaenzung.js` schließt die Lücken zum Fachlehrplan, zum Beispiel: Fachbegriffe der Rechenarten, Brüche vergleichen und Dichtheit, Mengen, Vorsätze und Repräsentanten, Satz/Voraussetzung/Behauptung, Konstruktionsbeschreibung, Vierecks-Eigenschaften, Darstellungsformen von Zuordnungen, Zahlbereichserweiterung und Ausführbarkeit, Näherungswerte und Genauigkeit, Beweisen mit Variablen, Grundbereich und Lösungsstrategien, Simulation, Lagebeziehungen am Kreis, Tangentenkonstruktion und zusammengesetzte Figuren.
 
 ### Noch nicht umgesetzt (Doppeljahrgang 7/8)
-Körperdarstellung, Körperberechnung, Ähnlichkeit, Satzgruppe des Pythagoras, lineare Funktionen. Mehrstufige Zufallsversuche (Baumdiagramm, Pfadregeln) gibt es bisher nur als Ausblick im Modul „Zufall“.
+Körperberechnung (Prisma, Zylinder), Ähnlichkeit, Satzgruppe des Pythagoras, lineare Funktionen. Mehrstufige Zufallsversuche (Baumdiagramm, Pfadregeln) gibt es bisher nur als Ausblick im Modul „Zufall“.
 
 ### Die drei Stufen
 - **★ Grundlagen:** eine Regel direkt anwenden (Bruch kürzen, Winkel berechnen, Prozentwert bestimmen).
@@ -111,7 +114,17 @@ Körperdarstellung, Körperberechnung, Ähnlichkeit, Satzgruppe des Pythagoras, 
 | Gase & Motoren | Gasgesetze (Kelvin!), 1. Hauptsatz, Viertaktmotor, Kühlschrank, Wärmepumpe | Druck, Wärmeenergie |
 | Stromkreise | Ohm'sches Gesetz, Reihe und parallel, Widerstand eines Drahts, Leistung, Energiekosten, Elektromagnet, Motor | Strom |
 
-Insgesamt 11 Module mit 234 Aufgabentypen und Skizzen: Spiegel, Diagramme, Linse, Hebel, Schaltpläne, Magnete. Im Merkwissen stehen **47 anschauliche Bilder**, 2–10 pro Thema. Beispiele: Teilchenmodell, Strahlengang an der Linse, Feldlinien, Kraftpfeile, Hebel und Flaschenzug, schiefe Ebene mit Kräftezerlegung, Reibungsarten, Tragfläche, Stromkreis mit Messgeräten, Erwärmungskurve, Hydraulik, Auftrieb, Viertaktmotor und Elektromagnet. Alle sind selbst gezeichnet (SVG), funktionieren offline, drucken scharf und passen sich dem dunklen Modus an. Zu jedem Modul gibt es drei **Versuche zum Selbermachen** mit Dingen aus dem Haushalt. Versuche mit Hitze oder Strom nur mit einem Erwachsenen und nur mit Batterien bis 9 V.
+Insgesamt 11 Module mit 250 Aufgabentypen und Skizzen: Spiegel, Diagramme, Linse, Hebel, Schaltpläne, Magnete. Im Merkwissen stehen **47 anschauliche Bilder**, 2–10 pro Thema. Beispiele: Teilchenmodell, Strahlengang an der Linse, Feldlinien, Kraftpfeile, Hebel und Flaschenzug, schiefe Ebene mit Kräftezerlegung, Reibungsarten, Tragfläche, Stromkreis mit Messgeräten, Erwärmungskurve, Hydraulik, Auftrieb, Viertaktmotor und Elektromagnet. Alle sind selbst gezeichnet (SVG), funktionieren offline, drucken scharf und passen sich dem dunklen Modus an. Zu jedem Modul gibt es drei **Versuche zum Selbermachen** mit Dingen aus dem Haushalt. Versuche mit Hitze oder Strom nur mit einem Erwachsenen und nur mit Batterien bis 9 V.
+
+**Abgleich mit dem Schulbuch** (Universum Physik 7/8, Cornelsen, ISBN 978-3-06-420234-4): Verglichen wurden nur die Überschriften im Inhaltsverzeichnis, Texte wurden nicht übernommen. Ergänzt in `physik/js/buch.js`, mit 16 neuen Aufgabentypen:
+- Kräfte & Energie: Trägheit, Schwerelosigkeit (ISS, Mond), Energieformen und Energieerhaltung, LED und Energielabel, von der Hypothese zum Gesetz.
+- Strom: Schmelzsicherung, Bimetall, elektrische Klingel, Sicherungsautomat, FI-Schalter, Schutzleiter.
+- Wärmeenergie: Mayer und Joule („Wärme ist Energie“), Verdunstungskälte.
+- Druck & Auftrieb: Luftdruck und Wetter (etwa 1 hPa weniger pro 8 m Höhe), U-Boot.
+- Gase & Motoren: absoluter Nullpunkt, Kälterekord, Supraleitung, allgemeines Gasgesetz, Wärmekraftmaschinen und Dieselmotor.
+- Stromkreise: LDR, NTC, Potentiometer, Elektroinstallation im Haus (parallel, 16 A).
+
+„Kraft und Bewegung“ (Beschleunigung) gehört laut Lehrplan zu Klasse 9 und steht nur qualitativ (Trägheit) im Lernpfad.
 
 **Abgleich mit frustfrei-lernen.de** ([Physik-Übersicht](https://www.frustfrei-lernen.de/physik/physik-uebersicht.html), [Klasse 6](https://www.frustfrei-lernen.de/physik/physik-klasse-6.html), [7](https://www.frustfrei-lernen.de/physik/physik-klasse-7.html), [8](https://www.frustfrei-lernen.de/physik/physik-klasse-8.html)):
 - Die Themen passen zum Lehrplan. Die Reihenfolge ist dort anders, weil die Seite keinem Bundesland folgt.
@@ -255,11 +268,11 @@ learning course/
 ├── mathe/
 │   ├── Mathe-Lernpfad.html    fertige Einzeldatei (wird gebaut, nicht von Hand ändern)
 │   ├── index.html             Seite für die Ordner-Version
-│   └── js/  m14.js, m56.js, m7.js (Module), ergaenzung.js (Lehrplan-Ergänzungen), bilder.js (Bilder + Aufgabenskizzen LP.MB), praxis.js (Zum Anfassen), fach.js
+│   └── js/  m14.js, m56.js, m7.js (Module), koerper7.js (Körperdarstellung mit eigenen Bildern), ergaenzung.js (Lehrplan-Ergänzungen), bilder.js (Bilder + Aufgabenskizzen LP.MB), praxis.js (Zum Anfassen), fach.js
 ├── physik/
 │   ├── Physik-Lernpfad.html   fertige Einzeldatei (wird gebaut)
 │   ├── index.html
-│   └── js/  p6.js (Klasse 6 + Aufgabenskizzen), p78.js (Klasse 7/8), bilder.js (Bilder im Merkwissen), praxis.js (Versuche), fach.js
+│   └── js/  p6.js (Klasse 6 + Aufgabenskizzen), p78.js (Klasse 7/8), ergaenzung.js (Lehrplan-Ergänzungen), buch.js (Ergänzungen nach dem Schulbuch-Abgleich), bilder.js (Bilder im Merkwissen), praxis.js (Versuche), fach.js
 └── chemie/
     ├── Chemie-Lernpfad.html   fertige Einzeldatei (wird gebaut)
     ├── index.html
@@ -325,9 +338,10 @@ Ein neues Fach oder Modul folgt demselben Muster. Neue Module erscheinen automat
 | 11 | Chemie nach dem Fachlehrplan 2022: Rüstzeug-Modul und 8 Module für die Kompetenzschwerpunkte 7/8, 163 Aufgabentypen, 38 Bilder und 14 Skizzen, Versuche mit Küchenmitteln, Lehrplan-Seite mit allen verbindlichen Schülerexperimenten. Karte auf der Zugangsseite, Offline-Speicher `lernpfad7-v9`. Test: 163 Aufgabentypen je 300-mal, 0 Fehler. Alle 54 Reaktionsgleichungen, 36 Neutralisationen und 90 Salzformeln automatisch auf Ausgleich geprüft. |
 | 12 | Fehler „·“ als Trennzeichen: An über 20 Stellen in allen Fächern stand ein Malpunkt zwischen zwei Gleichungen (z. B. „1 km = 1 000 m · 1 m = …“, „u = 2a + 2b · A = a · b“). Ersetzt durch Zeilenumbruch oder Semikolon; „·“ steht jetzt nur noch für echte Produkte. Außerdem: Fußballfeld ≈ 70 a statt 1 ha (Widerspruch zur Aufgabe), Messgeräte-Bild in Physik verbreitert. |
 | 13 | Chemie mit dem Schulbuch-Inhaltsverzeichnis abgeglichen: Löslichkeit, Entsorgen, Element/Verbindung, Elementfamilien, Trinkwasser und Kläranlage, Vom Erz zum Metall (Vorgriff). Jetzt 182 Aufgabentypen, 0 Fehler. Der Ordner `share/` mit privaten Unterlagen ist von Git ausgeschlossen. |
+| 14 | Mathe und Physik mit den Schulbuch-Inhaltsverzeichnissen abgeglichen. Mathe: neues Modul Körperdarstellung (Körper, Netze, Schrägbilder, Zweitafelbilder, zusammengesetzte Körper), jetzt 362 Aufgabentypen. Physik: `buch.js` mit Trägheit, Energieformen, Sicherungen, Luftdruck und Wetter, U-Boot, Gasgesetz, Sensoren und Hausinstallation, jetzt 250 Aufgabentypen. Test: 0 Fehler. Offline-Speicher `lernpfad7-v12`. |
 
 ## 9. Mögliche nächste Schritte
-- Themen 7/8 ergänzen: lineare Funktionen, Pythagoras, Körper, Ähnlichkeit, Baumdiagramme.
+- Themen 7/8 ergänzen: lineare Funktionen, Pythagoras, Körperberechnung, Ähnlichkeit, Baumdiagramme.
 - Mit dem Stoffverteilungsplan der Schule abgleichen und die Reihenfolge der Klasse-7-Module anpassen.
 - Die Gymnasial-Fassung von 2022 mit der Grundlage von 2019 vergleichen und Abweichungen einarbeiten.
 - Weitere Fächer im selben Aufbau anlegen, zum Beispiel Biologie.

@@ -96,6 +96,12 @@ LP.ACT = {
     'Wirf zwei Würfel 50-mal und führe eine Strichliste der Augensummen 2 bis 12. Vergleiche mit der 6 × 6-Tabelle aller Möglichkeiten: Warum kommt die 7 am häufigsten?',
     'Baue ein Glücksrad aus einem Pappteller und einer Musterklammer (Büroklammer als Zeiger). Teile es in 8 Felder, färbe 3 rot und drehe 40-mal.',
   ],
+  'koerperdarstellung': [
+    'Netze falten: Zeichne auf Karton das Netz eines Dreiecksprismas (Rechtecke 3 cm × 8 cm, gleichseitige Dreiecke mit 3 cm Seite) und einer quadratischen Pyramide. Klebelaschen nicht vergessen! Ausschneiden, falten, kleben. Welche Kanten treffen beim Falten aufeinander?',
+    'Zylinder aus der Papprolle: Schneide eine Küchenpapierrolle der Länge nach auf und rolle sie flach aus. Miss die Länge des Rechtecks und den Durchmesser der Rolle. Rechne nach: Ist die Länge etwa π · d?',
+    'Zweitafelbild mit Taschenlampe: Halte einen Becher, einen Würfel und ein Eis-Hütchen (oder Trichter) unter eine Lampe direkt von oben und dann von vorn vor eine Wand. Zeichne die Schatten ab: Das sind Grundriss und Aufriss. Kann ein Mitspieler am Bild den Körper erraten?',
+    'Würfelbauten: Baue mit 10 Würfeln (Zuckerwürfel oder Bausteine) einen Körper. Zeichne Ansicht von vorn und von oben auf Kästchenpapier. Ein anderer baut nur nach deinen zwei Ansichten nach – kommt derselbe Körper heraus?',
+  ],
   'kreise': [
     'Miss bei 5 runden Dingen (Dose, Teller, Glas, Uhr, Rolle Klebeband) den Umfang mit einer Schnur und den Durchmesser mit dem Lineal. Teile Umfang durch Durchmesser – was fällt dir auf?',
     'Zeichne mit dem Zirkel einen Halbkreis über einer 8 cm langen Strecke. Setze 5 Punkte auf den Bogen, verbinde sie mit den Enden der Strecke und miss jeweils den Winkel (Satz des Thales).',
