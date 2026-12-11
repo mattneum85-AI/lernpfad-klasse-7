@@ -1,0 +1,83 @@
+// Wissensabfrage „Das brauchst du“ für das Arbeitsblatt: kurze Fragen zu dem Wissen, das man für die Aufgaben braucht.
+LP.WISSEN = Object.assign(LP.WISSEN || {}, {
+  lebewesen: [
+    ['Nenne die Kennzeichen des Lebens.', 'Stoffwechsel, Bewegung, Reizbarkeit, Wachstum und Entwicklung, Fortpflanzung; Aufbau aus Zellen'],
+    ['Nenne die Ordnungsstufen von groß nach klein.', 'Reich, Stamm, Klasse, Ordnung, Familie, Gattung, Art'],
+    ['Wovon stammt der Hund ab?', 'vom Wolf'],
+    ['Was bedeutet die Ziffer 0 auf einem Ei?', 'ökologische Erzeugung (Bio)'],
+  ],
+  wirbeltiere: [
+    ['Nenne die fünf Wirbeltierklassen.', 'Fische, Lurche, Kriechtiere, Vögel, Säugetiere'],
+    ['Welche Klassen sind gleichwarm?', 'Vögel und Säugetiere'],
+    ['Womit beginnt eine Nahrungskette, und was bedeutet der Pfeil?', 'mit einer Pflanze (Erzeuger); „wird gefressen von“'],
+    ['Wie atmen Fische?', 'mit Kiemen'],
+    ['Wozu dienen die Hagelschnüre im Ei?', 'Sie halten den Dotter in der Mitte, die Keimscheibe bleibt oben.'],
+  ],
+  pubertaet: [
+    ['Welches Organ bildet die Eizellen, welches die Spermienzellen?', 'Eierstöcke; Hoden'],
+    ['Wie lange dauert ein Menstruationszyklus etwa, und wann ist der Eisprung?', 'etwa 28 Tage; um Tag 14'],
+    ['Wo findet die Befruchtung statt?', 'im Eileiter'],
+    ['Welches Hormon bilden die Hoden?', 'Testosteron'],
+  ],
+  samenpflanzen: [
+    ['Nenne die Grundorgane einer Samenpflanze.', 'Wurzel, Sprossachse, Laubblatt (und Blüte)'],
+    ['Nenne die Blütenteile von außen nach innen.', 'Kelchblätter, Kronblätter, Staubblätter, Fruchtblatt (Stempel)'],
+    ['Was ist der Unterschied zwischen Bestäubung und Befruchtung?', 'Bestäubung: Pollen auf die Narbe; Befruchtung: Verschmelzung der Zellkerne in der Samenanlage'],
+    ['Was braucht ein Samen zum Keimen?', 'Wasser, Wärme und Sauerstoff (kein Licht)'],
+    ['Womit weist man Stärke nach, und wie sieht das Ergebnis aus?', 'Iod-Kaliumiodid-Lösung; blauschwarz'],
+  ],
+  zelle: [
+    ['Wie berechnet man die Gesamtvergrößerung des Mikroskops?', 'Vergrößerung des Okulars · Vergrößerung des Objektivs'],
+    ['Welche Zellbestandteile hat nur die Pflanzenzelle?', 'Zellwand, große Vakuole, Chloroplasten'],
+    ['Was bedeutet autotroph?', 'Das Lebewesen baut seine Nährstoffe selbst auf (Fotosynthese).'],
+    ['Nenne die Systemebenen von klein nach groß.', 'Zelle, Gewebe, Organ, Organsystem, Organismus'],
+  ],
+  mikroorganismen: [
+    ['Was fehlt Bakterien im Vergleich zu Hefezellen?', 'ein echter Zellkern (und Mitochondrien)'],
+    ['Wie vermehren sich Bakterien?', 'durch Zweiteilung'],
+    ['Nenne die Wortgleichung der alkoholischen Gärung.', 'Glucose → Ethanol + Kohlenstoffdioxid'],
+    ['Wie wirken Zersetzer?', 'Sie bauen tote Lebewesen zu Mineralstoffen, Kohlenstoffdioxid und Wasser ab.'],
+    ['Gegen welche Erreger helfen Antibiotika?', 'nur gegen Bakterien'],
+  ],
+  wirbellose: [
+    ['Woran erkennt man ein Insekt?', '3 Körperabschnitte, 6 Beine, 1 Paar Fühler, meist Flügel'],
+    ['Wie viele Beine haben Spinnen?', '8'],
+    ['Was ist der Unterschied zwischen vollständiger und unvollständiger Metamorphose?', 'Nur bei der vollständigen gibt es ein Puppenstadium.'],
+    ['Wie atmet der Regenwurm?', 'durch die feuchte Haut'],
+    ['Was ist bei einem Wahlversuch wichtig?', 'Nur eine Bedingung verändern; mehrere Tiere; mehrmals wiederholen'],
+  ],
+  ernaehrung: [
+    ['Wie viel Energie liefert 1 g Kohlenhydrate, Eiweiß, Fett?', '17 kJ; 17 kJ; 39 kJ'],
+    ['Womit weist man Stärke, Glucose und Fett nach?', 'Iod-Lösung; Glucose-Teststreifen; Fettfleckprobe'],
+    ['Nenne den Weg der Nahrung.', 'Mund, Speiseröhre, Magen, Dünndarm, Dickdarm, Mastdarm und After'],
+    ['Was sind Enzyme?', 'Eiweißstoffe, die Stoffe zerlegen, ohne verbraucht zu werden (Schlüssel-Schloss-Prinzip)'],
+    ['Wo gelangen die Nährstoffbausteine ins Blut?', 'über die Darmzotten im Dünndarm'],
+  ],
+  kreislauf: [
+    ['Wie berechnet man das Herzminutenvolumen?', 'Schlagvolumen · Puls'],
+    ['Nenne den Weg des Lungenkreislaufs.', 'rechte Kammer → Lungenarterie → Lunge → Lungenvene → linker Vorhof'],
+    ['Was ist der Unterschied zwischen Arterie und Vene?', 'Arterien führen vom Herzen weg, Venen zum Herzen hin.'],
+    ['Nenne die Wortgleichung der Zellatmung.', 'Glucose + Sauerstoff → Kohlenstoffdioxid + Wasser (+ Energie)'],
+    ['Wie rechnet man den Puls aus 15 Sekunden auf eine Minute um?', 'mal 4'],
+  ],
+  immunbiologie: [
+    ['Nenne Bestandteile der unspezifischen Abwehr.', 'Haut, Schleimhäute, Magensäure, Fresszellen, Fieber'],
+    ['Was ist ein Antigen, was ein Antikörper?', 'Antigen: Oberflächenmerkmal des Erregers; Antikörper: passender Abwehrstoff'],
+    ['Was ist der Unterschied zwischen aktiver und passiver Immunisierung?', 'aktiv: Erreger(teile), Körper bildet selbst Antikörper, lange Schutz; passiv: fertige Antikörper, sofort, kurz'],
+    ['Welche Zellen sorgen für Immunität?', 'Gedächtniszellen'],
+  ],
+  entwicklung: [
+    ['Was sind Hormone?', 'Botenstoffe aus Hormondrüsen, die über das Blut an Zielorgane gelangen'],
+    ['Was bewirken Östrogen und Progesteron?', 'Östrogen lässt die Schleimhaut wachsen, Progesteron erhält sie.'],
+    ['Wie lange dauert eine Schwangerschaft?', 'etwa 40 Wochen (280 Tage)'],
+    ['Was gibt der Pearl-Index an?', 'Schwangerschaften pro 100 Frauen in einem Jahr trotz Verhütung; je kleiner, desto sicherer'],
+    ['Welches Verhütungsmittel schützt auch vor sexuell übertragbaren Infektionen?', 'das Kondom'],
+  ],
+  pflanzen: [
+    ['Nenne die Wort- und die Bruttogleichung der Fotosynthese.', 'Kohlenstoffdioxid + Wasser → Glucose + Sauerstoff; 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂'],
+    ['Was ist Osmose?', 'Diffusion von Wasser durch eine halbdurchlässige Membran zur Seite mit mehr gelösten Stoffen'],
+    ['Was leiten Holzteil und Siebteil?', 'Holzteil: Wasser und Mineralstoffe nach oben; Siebteil: Zuckerlösung'],
+    ['Welche Faktoren beeinflussen die Fotosynthese?', 'Licht, Kohlenstoffdioxid, Temperatur, Wasser'],
+    ['Was besagt das Gesetz des Minimums?', 'Der knappste Nährstoff begrenzt das Wachstum.'],
+  ],
+});

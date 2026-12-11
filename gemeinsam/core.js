@@ -30,7 +30,12 @@ L.A = {
   frac: (n, d, o = {}) => { const [a, b] = L.red(n, d); return { t: 'frac', n: a, d: b, ...o }; },
   ch: (o, v) => ({ t: 'choice', o, v }),
   term: (e, o = {}) => ({ t: 'term', e, ...o }),
+  // Fachbegriff: Liste erlaubter Schreibweisen (z. B. Einzahl und Mehrzahl)
+  word: (w, o = {}) => ({ t: 'word', w: [].concat(w), ...o }),
 };
+// Wörter vergleichen: Groß/klein egal, ä = ae, ß = ss, Bindestriche und Leerzeichen egal
+L.normW = s => String(s).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]/g, '');
+const lev = (a, b) => { const d = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t; } } return d[b.length]; };
 
 // Zahl lesen: 2,5 · 1.250 · 3/4 · 1 1/2 · −4 · 25 % · x = 3
 L.parseNum = raw => {
@@ -124,6 +129,11 @@ L.check = (sp, raw) => {
     const a = [...new Set(xs.map(v => L.round(v)))].sort((p, q) => p - q), b = sp.v.map(v => L.round(v)).sort((p, q) => p - q);
     if (a.length < b.length && a.every(v => b.includes(v))) return { ok: false, msg: 'Richtig, aber es fehlt noch mindestens eine Lösung.' };
     return { ok: a.length === b.length && a.every((v, i) => v === b[i]) };
+  }
+  if (sp.t === 'word') {
+    const x = L.normW(raw.replace(/^(der|die|das|ein|eine)\s+/i, ''));
+    // ein Tippfehler ist bei langen Wörtern erlaubt
+    return { ok: sp.w.some(w => { const y = L.normW(w); return x === y || (y.length >= 7 && lev(x, y) <= 1); }) };
   }
   return { ok: false };
 };

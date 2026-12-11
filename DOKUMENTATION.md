@@ -1,6 +1,6 @@
 # Lernpfad Klasse 7 – Dokumentation
 
-Stand: 11.12.2026 · Fächer: Mathematik, Physik und Chemie (weitere können im selben Aufbau folgen)
+Stand: 11.12.2026 · Fächer: Mathematik, Physik, Chemie und Biologie (weitere können im selben Aufbau folgen)
 
 Schulbegleitender Lernpfad für die 7. Klasse am Gymnasium in Sachsen-Anhalt. Er fasst den Stoff nach Lehrplan zusammen, bietet Aufgaben in drei Schwierigkeitsstufen plus einer Profi-Stufe und wiederholt dabei laufend den Stoff ab Klasse 5. Grund dafür: Ohne Anwendung werden Regeln und Vorgehensweisen vergessen. Weil Lernen mit den Händen besonders wichtig ist, lassen sich Arbeitsblätter ausdrucken, und zu jedem Thema gibt es Übungen zum Anfassen.
 
@@ -10,10 +10,10 @@ Schulbegleitender Lernpfad für die 7. Klasse am Gymnasium in Sachsen-Anhalt. Er
 
 | Ich möchte … | So geht's |
 |---|---|
-| ein Fach auswählen | `index.html` (Zugangsseite) doppelklicken, dann Mathe, Physik oder Chemie wählen |
-| am Rechner üben, ohne Anmeldung | `mathe/Mathe-Lernpfad.html`, `physik/Physik-Lernpfad.html` oder `chemie/Chemie-Lernpfad.html` doppelklicken (öffnet im Browser, läuft auch offline) |
+| ein Fach auswählen | `index.html` (Zugangsseite) doppelklicken, dann Mathe, Physik, Chemie oder Biologie wählen |
+| am Rechner üben, ohne Anmeldung | `mathe/Mathe-Lernpfad.html`, `physik/Physik-Lernpfad.html`, `chemie/Chemie-Lernpfad.html` oder `biologie/Biologie-Lernpfad.html` doppelklicken (öffnet im Browser, läuft auch offline) |
 | ein Arbeitsblatt drucken | In der Datei oben auf **Arbeitsblatt** → Themen, Stufen, Anzahl wählen → **Drucken**. Im Druckdialog „Hintergrundgrafiken“ einschalten, damit das Karomuster mitgedruckt wird |
-| die Dateien auf einen anderen Rechner bringen | `index.html` sowie die Ordner `mathe/`, `physik/` und `chemie/` kopieren. Nötig sind nur die vier Dateien `index.html`, `mathe/Mathe-Lernpfad.html`, `physik/Physik-Lernpfad.html` und `chemie/Chemie-Lernpfad.html`. Eine einzelne Fachdatei läuft auch allein |
+| die Dateien auf einen anderen Rechner bringen | `index.html` sowie die Ordner `mathe/`, `physik/`, `chemie/` und `biologie/` kopieren. Nötig sind nur die fünf Dateien `index.html`, `mathe/Mathe-Lernpfad.html`, `physik/Physik-Lernpfad.html`, `chemie/Chemie-Lernpfad.html` und `biologie/Biologie-Lernpfad.html`. Eine einzelne Fachdatei läuft auch allein |
 | im Internet oder auf dem Tablet üben | https://mattneum85-ai.github.io/lernpfad-klasse-7/ (öffentlich, ohne Anmeldung, siehe Abschnitt 6) |
 | die Claude-Vorschau ansehen | https://claude.ai/artifact/B35qqgRJx4C6bQh37TVXUX (nur mit Claude-Anmeldung; Drucken ist dort gesperrt) |
 
@@ -165,6 +165,35 @@ Spätere Kapitel des Buchs (Kohlenwasserstoffe, Alkohole, Nährstoffe, Kunststof
 
 ---
 
+## 3c. Biologie
+
+**Grundlage:** [Fachlehrplan Biologie Gymnasium Sachsen-Anhalt, Stand 01.08.2022](https://www.bildung-lsa.de/files/b45de329c361a40a2f0a7211902d5815/FLP_Biologie_Gym_01082022_swd.pdf). Biologie hat in Klasse 5/6 vier und im Doppeljahrgang 7/8 fünf Kompetenzschwerpunkte. Der Schwerpunkt „Mensch“ ist groß und folgt im Lernpfad den drei Mensch-Kapiteln des Schulbuchs; „Stoff- und Energiewechsel“ ist dabei in Ernährung sowie Atmung und Kreislauf geteilt. So entstehen 4 Fundament-Module und 8 Module für 7/8.
+
+| Modul | Kompetenzschwerpunkt | Inhalte |
+|---|---|---|
+| Lebewesen (F) | Biologie als Naturwissenschaft | Kennzeichen des Lebens, Ordnungsstufen, Haus- und Nutztiere, artgerechte Haltung, Lupe, Lebensmittel |
+| Wirbeltiere (F) | Angepasstheit von Wirbeltieren | fünf Klassen, wechsel-/gleichwarm, Angepasstheit, Hühnerei, Nahrungsketten, Stammesgeschichte |
+| Pubertät (F) | Entwicklung des Menschen | Veränderungen, Geschlechtsorgane, Menstruationszyklus, Hygiene, Selbstbestimmung |
+| Samenpflanzen (F) | Samenpflanzen | Grundbauplan, Blüte, Bestäubung, Früchte, Keimung, ungeschlechtliche Vermehrung, Nachweise, Protokoll, Bestimmen |
+| Zelle & Mikroskop | Zelle als System | Mikroskop, Präparate, Zeichnung, Pflanzen-/Tierzelle, autotroph/heterotroph, Einzeller, Zellteilung, Systemebenen |
+| Mikroorganismen | Mikroorganismen | Bakterien, Vermehrung, Hefe, Gärung, Zersetzer, Biotechnologie, Konservieren, Abfall |
+| Wirbellose | Wirbellose in ihrem Lebensraum | Regenwurm, Insekten, Metamorphose, Honigbiene, Populationen, Schädlingsbekämpfung, Neozoen, Wahlversuch |
+| Ernährung | Mensch | Nährstoffe, Energie (17/17/39 kJ pro g), Nachweise, Verdauung, Enzyme, Darmzotten |
+| Atmung & Kreislauf | Mensch | Atmungssystem, Gasaustausch, Herz, doppelter Kreislauf, Blut, Ausscheidung, Zellatmung, Rauchen |
+| Immunbiologie | Mensch | Erreger, Übertragung, Krankheitsverlauf, Abwehr, Impfen, Antibiotika, sexuell übertragbare Infektionen |
+| Entwicklung | Mensch | Hormone, Zyklussteuerung, Befruchtung, Schwangerschaft, Geburt, Verhütung (Pearl-Index), Verantwortung |
+| Stoffwechsel Pflanzen | Samenpflanzen als System | Blattbau, Leitbündel, Diffusion und Osmose, Wasserhaushalt, Fotosynthese, Assimilation/Dissimilation, historische Versuche, Düngung |
+
+Sexualkunde steht sachlich drin: biologische Fakten, schematische Bilder, Aufgaben zu Begriffen, Abläufen und Schutz. Wertfragen (Orientierung, Einvernehmlichkeit, Hilfe wie die Nummer gegen Kummer) stehen nur kurz im Merkwissen.
+
+**Umfang:** 210 Aufgabentypen in den Stufen ★ bis ★★★, dazu 48 Profi-Aufgabentypen (Versuche auswerten, Daten deuten, mehrschrittig rechnen). Außerdem 51 selbst gezeichnete Skizzen (Mikroskop, Zellen, Herz, Kreislauf, Blattquerschnitt, Hormonkurven …), 44 Versuche und Beobachtungen zum Selbermachen und 56 Wissensfragen. Neu ist der Antworttyp „Fachbegriff“: Er erkennt Groß- und Kleinschreibung, Umlaute, einen Artikel davor und bei langen Wörtern einen Tippfehler.
+
+**Abgleich mit frustfrei-lernen.de** ([Biologie-Übersicht](https://www.frustfrei-lernen.de/biologie/biologie-uebersicht.html)): nicht nach Klassen sortiert. Die Grundlagen dort (Zelle, Mikroskop, Fotosynthese, Verdauung, Blutkreislauf, Immunsystem) sind abgedeckt.
+
+**Abgleich mit dem Schulbuch** (Biosphäre Sekundarstufe I 7/8, Gymnasium Sachsen-Anhalt, Cornelsen, ISBN 978-3-06-011705-5): Online gibt es nur die sieben Kapitelüberschriften. Jedes Kapitel hat ein Modul. Für einen genauen Abgleich wie bei Mathe und Physik fehlen noch Fotos des Inhaltsverzeichnisses.
+
+---
+
 ## 4. Funktionen
 
 ### Üben am Bildschirm
@@ -268,7 +297,7 @@ learning course/
 ├── gemeinsam/
 │   ├── core.js                Zahlformat, Brüche, Term-Parser, Antwortprüfung, Skizzen (SVG)
 │   ├── app.js                 Oberfläche: Lernpfad, Übungsheft, Mischtraining, Fehlerheft, Arbeitsblatt, Lehrplan
-│   └── app.css                Gestaltung inkl. Druck-Layout (A4); Physik bekommt Petrol statt Blau
+│   └── app.css                Gestaltung inkl. Druck-Layout (A4); jedes Fach hat eine eigene Farbe (data-fach)
 ├── mathe/
 │   ├── Mathe-Lernpfad.html    fertige Einzeldatei (wird gebaut, nicht von Hand ändern)
 │   ├── index.html             Seite für die Ordner-Version
@@ -281,6 +310,10 @@ learning course/
     ├── Chemie-Lernpfad.html   fertige Einzeldatei (wird gebaut)
     ├── index.html
     └── js/  daten.js (Elemente, Ionen, Salze, Gleichungen, Formel-Helfer LP.CHEM), c7.js (Rüstzeug bis Wasser), c8.js (Säuren bis Systematik), bilder.js (Bilder + Skizzen LP.CF), praxis.js (Versuche), ergaenzung.js (Ergänzungen nach dem Schulbuch-Abgleich), profi.js (Profi-Stufe), wissen.js (Wissensfragen fürs Arbeitsblatt), fach.js
+└── biologie/
+    ├── Biologie-Lernpfad.html fertige Einzeldatei (wird gebaut)
+    ├── index.html
+    └── js/  b56.js (Fundament 5/6, Helfer LP.BIO), b78a.js (Zelle, Mikroorganismen, Wirbellose), b78b.js (Mensch, Stoffwechsel der Pflanzen), bilder.js (Skizzen), praxis.js (Versuche), profi.js (Profi-Stufe), wissen.js (Wissensfragen), fach.js
 ```
 
 Jedes Fach legt in `fach.js` fest:
@@ -295,7 +328,7 @@ Ein neues Fach bekommt einen eigenen Ordner nach diesem Muster, eine Zeile in `b
 ```powershell
 powershell -ExecutionPolicy Bypass -File build.ps1
 ```
-Das Skript bettet CSS und alle Skripte in `Mathe-Lernpfad.html`, `Physik-Lernpfad.html` und `Chemie-Lernpfad.html` ein und bricht mit einer Meldung ab, wenn etwas fehlt.
+Das Skript bettet CSS und alle Skripte in `Mathe-Lernpfad.html`, `Physik-Lernpfad.html`, `Chemie-Lernpfad.html` und `Biologie-Lernpfad.html` ein und bricht mit einer Meldung ab, wenn etwas fehlt.
 ### Aufbau eines Moduls (z. B. in `m7.js` oder `p78.js`)
 ```js
 M.push({ id, grade: '1-4' | '5/6' | '7' | '6' | '7/8', short, title, area, ks /* Lehrplan */, needs: [/* Modul-ids */],
@@ -355,12 +388,13 @@ Ein neues Fach oder Modul folgt demselben Muster. Neue Module erscheinen automat
 | 17 | Vierte Stufe ★★★★ „Profi“ (gemeinsamer Code, alle Fächer vorbereitet), zuerst für Rationale Zahlen mit 7 Aufgabentypen. ★★★ bei Rationalen Zahlen nachgeschärft: 5 zu leichte Knobel-Aufgaben (Zahlbereich, Abstand, Kubikwurzel, einfache Faktor-Paare) nach ★★ verschoben, 2 schwerere Ketten neu. Mathe jetzt 379 Aufgabentypen, 0 Fehler. Offline-Speicher `lernpfad7-v15`. |
 | 18 | Profi-Stufe für alle Themen in allen drei Fächern (`js/profi.js` je Fach): 4 Aufgabentypen je Thema, zusammen 171 (Mathe 91, Physik 44, Chemie 36). Nur Stoff bis zum jeweiligen Thema. Test: 34 200 erzeugte Aufgaben, 0 Fehler; eine Salzformel-Auswahl mit zu wenigen Antworten behoben. |
 | 19 | Arbeitsblatt: Wissensabfrage „Das brauchst du“ vor den Aufgaben. 169 Wissensfragen (Mathe 87, Physik 45, Chemie 37, `js/wissen.js` je Fach) zu Formeln, Regeln und Lösungsschritten; Antworten auf dem Lösungsblatt; per Häkchen abschaltbar. Veraltete Hinweise „Profi nur bei einigen Themen“ in Oberfläche und Texten entfernt. Offline-Speicher `lernpfad7-v16`. |
+| 20 | Biologie nach dem Fachlehrplan 2022: 4 Fundament-Module (5/6) und 8 Module für 7/8, 210 Aufgabentypen plus 48 Profi, 51 Skizzen, 44 Versuche, 56 Wissensfragen, Lehrplan-Seite mit den verbindlichen Schülerexperimenten. Neuer Antworttyp „Fachbegriff“ im gemeinsamen Code. Karte auf der Zugangsseite, Offline-Speicher `lernpfad7-v17`. Test: 51 600 erzeugte Aufgaben, 0 Fehler. |
 
 ## 9. Mögliche nächste Schritte
 - Themen 7/8 ergänzen: lineare Funktionen, Pythagoras, Körperberechnung, Ähnlichkeit, Baumdiagramme.
 - Mit dem Stoffverteilungsplan der Schule abgleichen und die Reihenfolge der Klasse-7-Module anpassen.
 - Die Gymnasial-Fassung von 2022 mit der Grundlage von 2019 vergleichen und Abweichungen einarbeiten.
-- Weitere Fächer im selben Aufbau anlegen, zum Beispiel Biologie.
+- Biologie mit Fotos des Inhaltsverzeichnisses (Biosphäre 7/8) genauer abgleichen.
 - Physik und Chemie mit dem Stoffverteilungsplan der Schule abgleichen: Welche 7/8-Themen kommen in Klasse 7?
 
 ---
@@ -379,6 +413,7 @@ Alle Links wurden am 11.12.2026 geprüft und waren erreichbar. Dieselbe Übersic
 | Chemie | [Fachlehrplan Gymnasium, Stand 01.08.2022 (PDF)](https://www.bildung-lsa.de/files/b45de329c361a40a2f0a7211902d5815/FLP_Chemie_Gym_01082022_swd.pdf) | Doppeljahrgang 7/8, Schülerexperimente |
 | Chemie | [Fachlehrplan Gymnasium, Stand 01.07.2019 (PDF)](https://www.bildung-lsa.de/files/b45de329c361a40a2f0a7211902d5815/Chemie_FLP_Gym_01_07_2019.pdf) | Vergleich |
 | Chemie | [Ergänzende fachspezifische Hinweise 2025 (PDF)](https://www.bildung-lsa.de/files/4c5b6a56e524f226b482155fa029bd4f/Erg_nzende_fachspezifische_Hinweise_2025_Chemie.pdf) | aktuelle Hinweise |
+| Biologie | [Fachlehrplan Gymnasium, Stand 01.08.2022 (PDF)](https://www.bildung-lsa.de/files/b45de329c361a40a2f0a7211902d5815/FLP_Biologie_Gym_01082022_swd.pdf) | Klasse 5/6 und 7/8, Schülerexperimente |
 
 ### Zum Abgleich (keine Texte übernommen)
 | Fach | Seiten |
@@ -386,5 +421,6 @@ Alle Links wurden am 11.12.2026 geprüft und waren erreichbar. Dieselbe Übersic
 | Mathematik | [Übersicht](https://www.frustfrei-lernen.de/mathematik/mathematik-uebersicht.html) · [Klasse 5](https://www.frustfrei-lernen.de/mathematik/mathematik-5-klasse.html) · [Klasse 6](https://www.frustfrei-lernen.de/mathematik/mathematik-6-klasse.html) · [Klasse 7](https://www.frustfrei-lernen.de/mathematik/mathematik-7-klasse.html) · [Aufgaben und Übungen](https://www.frustfrei-lernen.de/mathematik/mathematik-aufgaben-uebungen.html) |
 | Physik | [Übersicht](https://www.frustfrei-lernen.de/physik/physik-uebersicht.html) · [Klasse 6](https://www.frustfrei-lernen.de/physik/physik-klasse-6.html) · [Klasse 7](https://www.frustfrei-lernen.de/physik/physik-klasse-7.html) · [Klasse 8](https://www.frustfrei-lernen.de/physik/physik-klasse-8.html) |
 | Chemie | [Übersicht](https://www.frustfrei-lernen.de/chemie/chemie-uebersicht.html) |
+| Biologie | [Übersicht](https://www.frustfrei-lernen.de/biologie/biologie-uebersicht.html) |
 
-Ändert das Land einen Lehrplan, wechselt meist die Adresse. Dann die Links in `mathe/js/fach.js`, `physik/js/fach.js`, `chemie/js/fach.js`, `index.html` und hier anpassen und neu bauen.
+Ändert das Land einen Lehrplan, wechselt meist die Adresse. Dann die Links in `mathe/js/fach.js`, `physik/js/fach.js`, `chemie/js/fach.js`, `biologie/js/fach.js`, `index.html` und hier anpassen und neu bauen.

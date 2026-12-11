@@ -5,6 +5,7 @@ Schulbegleitender Lernpfad für die 7. Klasse am Gymnasium in Sachsen-Anhalt, au
 - **Mathematik:** Fundament Klasse 1–4 und 5/6, dazu Klasse 7
 - **Physik:** Fundament Klasse 6, dazu Klasse 7/8
 - **Chemie:** Rüstzeug aus Physik und Mathe, dazu Klasse 7/8
+- **Biologie:** Fundament Klasse 5/6, dazu Klasse 7/8
 
 Jedes Fach bietet:
 - Merkwissen
@@ -22,7 +23,7 @@ Alles läuft offline im Browser, ohne Anmeldung. Der Fortschritt bleibt im Brows
 
 ## Ändern
 
-Die Quelltexte liegen in `gemeinsam/`, `mathe/js/`, `physik/js/` und `chemie/js/`. Nach jeder Änderung die Einzeldateien neu bauen:
+Die Quelltexte liegen in `gemeinsam/`, `mathe/js/`, `physik/js/`, `chemie/js/` und `biologie/js/`. Nach jeder Änderung die Einzeldateien neu bauen:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File build.ps1

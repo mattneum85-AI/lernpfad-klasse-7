@@ -4,7 +4,7 @@
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $enc = New-Object System.Text.UTF8Encoding($false)
-$faecher = @(@{ dir = 'mathe'; out = 'Mathe-Lernpfad.html' }, @{ dir = 'physik'; out = 'Physik-Lernpfad.html' }, @{ dir = 'chemie'; out = 'Chemie-Lernpfad.html' })
+$faecher = @(@{ dir = 'mathe'; out = 'Mathe-Lernpfad.html' }, @{ dir = 'physik'; out = 'Physik-Lernpfad.html' }, @{ dir = 'chemie'; out = 'Chemie-Lernpfad.html' }, @{ dir = 'biologie'; out = 'Biologie-Lernpfad.html' })
 foreach ($f in $faecher) {
   $dir = Join-Path $root $f.dir
   if (-not (Test-Path (Join-Path $dir 'index.html'))) { continue }
