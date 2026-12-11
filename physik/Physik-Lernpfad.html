@@ -226,6 +226,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .tk-work.w4{height:62mm}
 .tk-ans{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:14px}
 .tk-opt{display:flex;flex-wrap:wrap;gap:6px 22px}
+.tk-wis{border:1.5px solid #1d3fc4;border-radius:6px;padding:4px 12px 8px;margin:8px 0 10px;break-inside:avoid}
+.tk-wis h3{margin:4px 0;font-size:16px;color:#1d3fc4}
+.tk-wis h3 span{font-weight:400;font-size:13px;color:#333}
+.tk-wis ol{margin:0;padding-left:22px;font-size:14px}
+.tk-wis li{margin-top:6px}
+.wln{border-bottom:1px solid #333;height:7mm}
+.sols h3{font-size:14px;margin:6px 0 2px}
+.sols .wsol{margin-bottom:6px}
 .tk-act{border:1.5px dashed #1d3fc4;border-radius:6px;padding:6px 12px;margin-top:12px;break-inside:avoid}
 .tk-act h3{margin:4px 0;font-size:16px}
 .tk-act p{margin:6px 0}
@@ -1536,6 +1544,80 @@ P4('stromkreise', [
 
 </script>
 <script>
+// Physik – Wissensabfrage für das Arbeitsblatt („Das brauchst du“).
+// Je Modul kurze Fragen nach Gesetz, Formel oder Vorgehen, die man für die Aufgaben braucht. [Frage, Antwort]
+LP.WISSEN = Object.assign(LP.WISSEN || {}, {
+  'messen': [
+    ['Woraus besteht eine physikalische Größe?', 'Aus Zahlenwert und Einheit, z. B. l = 2,5 m.'],
+    ['Wie rechnest du 3,5 km in m und 250 g in kg um?', '3,5 km = 3 500 m; 250 g = 0,25 kg.'],
+    ['Was bedeutet Variablenkontrolle beim Experimentieren?', 'Immer nur eine Bedingung ändern, alle anderen gleich lassen.'],
+    ['Wie gehst du bei einer Rechenaufgabe in Physik vor?', 'Gegeben und gesucht notieren; Einheiten anpassen; Formel aufschreiben; einsetzen; Ergebnis mit Einheit.'],
+  ],
+  'optik': [
+    ['Wie lautet das Reflexionsgesetz? Wovon aus misst du die Winkel?', 'Einfallswinkel = Reflexionswinkel; beide misst man zum Lot.'],
+    ['Wie entsteht ein Schatten?', 'Licht breitet sich geradlinig aus; hinter einem lichtundurchlässigen Körper kommt kein Licht an.'],
+    ['Wie wird Licht beim Übergang von Luft in Glas gebrochen?', 'Zum Lot hin (in Glas ist der Winkel kleiner).'],
+    ['Was ist der Brennpunkt einer Sammellinse?', 'Der Punkt, in dem sich parallel einfallende Strahlen hinter der Linse treffen.'],
+  ],
+  'koerper': [
+    ['Wie berechnest du die Dichte? Wie stellst du nach m und V um?', 'ρ = m : V; m = ρ · V; V = m : ρ.'],
+    ['Wie berechnest du die Geschwindigkeit? Wie stellst du um?', 'v = s : t; s = v · t; t = s : v.'],
+    ['Wie rechnest du m/s in km/h um?', 'Mal 3,6 (1 m/s = 3,6 km/h); umgekehrt durch 3,6.'],
+    ['Wie bestimmst du das Volumen eines unregelmäßigen Körpers?', 'Im Messzylinder eintauchen: Wasserstand danach minus Wasserstand davor.'],
+  ],
+  'waerme6': [
+    ['Nenne die drei Arten der Wärmeübertragung.', 'Wärmeleitung; Wärmeströmung; Wärmestrahlung.'],
+    ['Was passiert mit den meisten Körpern beim Erwärmen?', 'Sie dehnen sich aus (beim Abkühlen ziehen sie sich zusammen).'],
+    ['Was ist die Anomalie des Wassers?', 'Wasser hat bei 4 °C die größte Dichte; Eis schwimmt, Seen frieren von oben zu.'],
+    ['Wie liest du ein Thermometer richtig ab?', 'Auf Augenhöhe, am Ende der Flüssigkeitssäule, mit Einheit °C.'],
+  ],
+  'magnetismus': [
+    ['Welche Pole ziehen sich an, welche stoßen sich ab?', 'Ungleichnamige ziehen sich an, gleichnamige stoßen sich ab.'],
+    ['Welche Stoffe sind magnetisch?', 'Eisen, Nickel und Cobalt (und Legierungen daraus).'],
+    ['Was passiert, wenn man einen Magneten zerbricht?', 'Jedes Stück hat wieder einen Nord- und einen Südpol.'],
+    ['Wohin zeigt der Nordpol einer Kompassnadel und warum?', 'Nach Norden, weil dort der magnetische Südpol der Erde liegt.'],
+  ],
+  'kraefte': [
+    ['Wie berechnest du die Gewichtskraft?', 'F<sub>G</sub> = m · g mit g = 9,81 N/kg auf der Erde.'],
+    ['Wie lautet das Hebelgesetz? Von wo misst du die Arme?', 'Kraft · Kraftarm = Last · Lastarm; beide Arme von der Drehachse aus.'],
+    ['Wie viel Kraft brauchst du am Flaschenzug mit n tragenden Seilstücken?', 'F = F<sub>G</sub> : n; dafür n-mal so viel Seil ziehen.'],
+    ['Was sagt die Goldene Regel der Mechanik?', 'Was man an Kraft spart, muss man an Weg zusetzen; Kraft · Weg bleibt gleich.'],
+    ['Wie berechnest du die Arbeit?', 'W = F · s (Kraft in Wegrichtung mal Weg), Einheit Nm = J.'],
+  ],
+  'strom': [
+    ['Wie verhalten sich elektrische Ladungen zueinander?', 'Gleichnamige stoßen sich ab, ungleichnamige ziehen sich an.'],
+    ['Was braucht ein geschlossener Stromkreis?', 'Eine Quelle, einen Verbraucher und einen geschlossenen Weg aus Leitern.'],
+    ['Wie schaltest du Strommesser und Spannungsmesser?', 'Strommesser in Reihe, Spannungsmesser parallel zum Bauteil.'],
+    ['Nenne drei Wirkungen des elektrischen Stroms.', 'Wärmewirkung; Lichtwirkung; magnetische Wirkung (auch chemische Wirkung).'],
+  ],
+  'waerme78': [
+    ['Wie lautet die Grundgleichung der Wärmelehre?', 'Q = c · m · ΔT.'],
+    ['Welche Einheiten setzt du ein, wenn c in kJ/(kg · K) gegeben ist?', 'm in kg, ΔT in K (ein Unterschied in °C ist gleich groß), Q kommt in kJ heraus.'],
+    ['Was gilt beim Mischen zweier Wassermengen ohne Verluste?', 'Abgegebene Wärme des warmen = aufgenommene Wärme des kalten Wassers.'],
+    ['Warum steigt die Temperatur beim Schmelzen nicht?', 'Die zugeführte Energie wird zum Lösen der Teilchenordnung gebraucht.'],
+  ],
+  'druck': [
+    ['Wie berechnest du den Druck? Welche Einheit?', 'p = F : A; 1 Pa = 1 N/m²; 1 bar = 100 000 Pa.'],
+    ['Wovon hängt der Druck in einer Flüssigkeit ab?', 'Von der Tiefe und der Dichte der Flüssigkeit (nicht von der Gefäßform).'],
+    ['Wie lautet das Archimedische Gesetz?', 'Die Auftriebskraft ist so groß wie die Gewichtskraft der verdrängten Flüssigkeit.'],
+    ['Wann schwimmt, schwebt oder sinkt ein Körper?', 'Auftrieb größer als Gewichtskraft → steigt/schwimmt; gleich → schwebt; kleiner → sinkt.'],
+  ],
+  'gase': [
+    ['Wie rechnest du °C in Kelvin um?', 'T = ϑ + 273.'],
+    ['Was gilt bei gleicher Temperatur für Druck und Volumen eines Gases?', 'p · V bleibt gleich (halbes Volumen → doppelter Druck).'],
+    ['Wie lautet das allgemeine Gasgesetz?', 'p<sub>1</sub> · V<sub>1</sub> : T<sub>1</sub> = p<sub>2</sub> · V<sub>2</sub> : T<sub>2</sub>, T in Kelvin.'],
+    ['Was sagt der erste Hauptsatz?', 'Zugeführte Wärme plus verrichtete Arbeit ändert die innere Energie des Gases.'],
+  ],
+  'stromkreise': [
+    ['Wie lautet das Ohm’sche Gesetz? Wie stellst du um?', 'R = U : I; I = U : R; U = R · I.'],
+    ['Was gilt in der Reihenschaltung?', 'Überall dieselbe Stromstärke; Spannungen und Widerstände addieren sich.'],
+    ['Was gilt in der Parallelschaltung?', 'An allen Zweigen dieselbe Spannung; die Ströme addieren sich.'],
+    ['Wie berechnest du Leistung und Energie?', 'P = U · I; E = P · t (z. B. kW · h = kWh).'],
+  ],
+});
+
+</script>
+<script>
 // Anschauliche Skizzen für das Merkwissen im Fach Physik – selbst gezeichnet (SVG), funktionieren offline und im Druck.
 // Jedes Bild wird am Ende des passenden Abschnitts (<h3>…</h3>) im Merkwissen eingefügt.
 {
@@ -2347,17 +2429,18 @@ main.addEventListener('click', e => {
 });
 
 /* ---------- Arbeitsblatt zum Ausdrucken ---------- */
-const PDEF = { mods: [C.defMod], lv: [1, 2], n: 10, mix: true, act: true, sol: true, kurz: true };
+const PDEF = { mods: [C.defMod], lv: [1, 2], n: 10, mix: true, act: true, sol: true, kurz: true, wis: true };
 const inFrame = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
 function viewPrint() {
   const P = S.print = { ...PDEF, ...(S.print || {}) };
   const grp = (g, t) => `<div class="pg"><b>${t}</b>${MODS.filter(m => m.grade === g).map(m => `<label class="chk"><input type="checkbox" name="pm" value="${m.id}" ${P.mods.includes(m.id) ? 'checked' : ''}> ${m.short}</label>`).join('')}</div>`;
   main.innerHTML = `<section class="band mhead noprint"><div class="wrap"><p class="crumb"><a href="#start">Lernpfad</a></p><h1>Arbeitsblatt zum Ausdrucken</h1>
-    <p class="ks">Themen und Stufen wählen, Blatt erstellen, ausdrucken. Rechenaufgaben haben ein Karofeld, kurze Aufgaben (Ankreuzen, kurze Grundaufgaben) stehen platzsparend in zwei Spalten. Jede Aufgabe hat ein Kästchen zum Abhaken. Das Lösungsblatt kommt auf eine eigene Seite – zum Selbstkorrigieren mit Rotstift.</p></div></section>
+    <p class="ks">Themen und Stufen wählen, Blatt erstellen, ausdrucken. Rechenaufgaben haben ein Karofeld, kurze Aufgaben (Ankreuzen, kurze Grundaufgaben) stehen platzsparend in zwei Spalten. Oben fragt „Das brauchst du“ kurz das nötige Wissen und Vorgehen ab. Jede Aufgabe hat ein Kästchen zum Abhaken. Das Lösungsblatt kommt auf eine eigene Seite – zum Selbstkorrigieren mit Rotstift.</p></div></section>
   <div class="wrap pform noprint">
     <div class="pgrid">${C.rows.map(r => grp(r.g, r.short)).join('')}
       <div class="pg"><b>Stufen</b>${(any4 ? [1, 2, 3, 4] : [1, 2, 3]).map(l => `<label class="chk"><input type="checkbox" name="pl" value="${l}" ${P.lv.includes(l) ? 'checked' : ''}> ${'★'.repeat(l)} ${LV[l - 1]}${l === 4 ? ' (nur einige Themen, sonst ★★★)' : ''}</label>`).join('')}
         <b class="mt">Umfang</b><label class="chk">Aufgaben <select id="pn">${[6, 10, 15, 20, 30, 40, 50, 60].map(n => `<option ${n === P.n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+        <label class="chk"><input type="checkbox" id="pwis" ${P.wis ? 'checked' : ''}> Wissensabfrage vorab („Das brauchst du“)</label>
         <label class="chk"><input type="checkbox" id="pmix" ${P.mix ? 'checked' : ''}> Wiederholung einmischen</label>
         <label class="chk"><input type="checkbox" id="pact" ${P.act ? 'checked' : ''}> „Zum Anfassen“-Übung</label>
         <label class="chk"><input type="checkbox" id="psol" ${P.sol ? 'checked' : ''}> Lösungsblatt anhängen</label>
@@ -2371,7 +2454,7 @@ function viewPrint() {
     P.mods = [...main.querySelectorAll('[name=pm]:checked')].map(i => i.value);
     P.lv = [...main.querySelectorAll('[name=pl]:checked')].map(i => +i.value);
     P.mods = P.mods.filter(id => byId[id]); if (!P.mods.length) P.mods = [C.defMod]; if (!P.lv.length) P.lv = [1];
-    P.n = +main.querySelector('#pn').value; P.mix = main.querySelector('#pmix').checked; P.act = main.querySelector('#pact').checked; P.sol = main.querySelector('#psol').checked; P.kurz = main.querySelector('#pkurz').checked; save();
+    P.n = +main.querySelector('#pn').value; P.mix = main.querySelector('#pmix').checked; P.act = main.querySelector('#pact').checked; P.sol = main.querySelector('#psol').checked; P.kurz = main.querySelector('#pkurz').checked; P.wis = main.querySelector('#pwis').checked; save();
   };
   // Kurz = wenig zu schreiben: Ankreuzaufgaben und kurze ★-Aufgaben ohne Bild und ohne Tabelle
   const plain = s => String(s).replace(/<[^>]+>/g, '');
@@ -2399,14 +2482,18 @@ function viewPrint() {
     const ans = t => Array.isArray(t.a)
       ? `<div class="tk-ans">${t.a.map(f => `<span>${f.l || 'Antwort'}: <i class="ln"></i>${f.u ? ' ' + f.u : ''}</span>`).join('')}</div>`
       : `<div class="tk-opt">${t.a.o.map(o => `<span>☐ ${o}</span>`).join('')}</div>`;
+    // Wissensabfrage: je nach Blattgröße 3 bis 5 Fragen, reihum aus den gewählten Themen
+    const pools = P.wis ? mods.map(m => L.shuffle(((L.WISSEN || {})[m.id] || []).slice())).filter(p => p.length) : [], wis = [];
+    for (let i = 0, nw = P.n <= 10 ? 3 : P.n <= 30 ? 4 : 5; wis.length < nw && pools.some(p => p.length); i++) { const p = pools[i % pools.length]; if (p.length) wis.push(p.shift()); }
     const today = new Date().toLocaleDateString('de-DE');
     document.getElementById('sheet').innerHTML = `<div class="sheet">
       <header class="sh-h"><div><b>${C.sheet}</b><span>${mods.map(m => m.title).join(' · ')}</span></div><div class="sh-n"><span>Name: <i class="ln"></i></span><span>Datum: ${today}</span></div></header>
+      ${wis.length ? `<section class="tk-wis"><h3>Das brauchst du <span>– erst beantworten, dann rechnen</span></h3><ol>${wis.map(w => `<li>${w[0]}<div class="wln"></div></li>`).join('')}</ol></section>` : ''}
       ${kurz.length ? `<h3 class="tk-sec">Kurz und knapp</h3><ol class="tks tks-k">${kurz.map((t, i) => tk(t, i, true)).join('')}</ol>` : ''}
       ${lang.length ? `${kurz.length ? '<h3 class="tk-sec">Mit Rechenweg</h3>' : ''}<ol class="tks">${lang.map((t, i) => tk(t, kurz.length + i, false)).join('')}</ol>` : ''}
       ${acts.length ? `<section class="tk-act"><h3>Zum Anfassen</h3>${acts.map(([s, a]) => `<p><b>${s}:</b> ${a}</p>`).join('')}</section>` : ''}
       <p class="sh-f">Geschafft: ☐☐☐☐☐☐☐☐☐☐ &nbsp; Am schwersten fand ich Aufgabe ____</p>
-      ${P.sol ? `<section class="sols"><h2>Lösungen</h2><ol>${tasks.map(t => `<li>${t.sol}</li>`).join('')}</ol></section>` : ''}
+      ${P.sol ? `<section class="sols"><h2>Lösungen</h2>${wis.length ? `<h3>Das brauchst du</h3><ol class="wsol">${wis.map(w => `<li>${w[1]}</li>`).join('')}</ol><h3>Aufgaben</h3>` : ''}<ol>${tasks.map(t => `<li>${t.sol}</li>`).join('')}</ol></section>` : ''}
     </div>`;
   };
   main.querySelector('#mk').onclick = build;

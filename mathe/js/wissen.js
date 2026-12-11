@@ -1,0 +1,135 @@
+// Mathematik – Wissensabfrage für das Arbeitsblatt („Das brauchst du“).
+// Je Modul kurze Fragen nach Regel, Formel oder Vorgehen, die man für die Aufgaben braucht. [Frage, Antwort]
+LP.WISSEN = Object.assign(LP.WISSEN || {}, {
+  'einmaleins': [
+    ['In welcher Reihenfolge rechnest du 4 + 3 · 5?', 'Punkt vor Strich: erst 3 · 5 = 15, dann 4 + 15 = 19. Klammern immer zuerst.'],
+    ['Wie prüfst du 7 · 8 = 56 mit einer Umkehraufgabe?', '56 : 8 = 7 (oder 56 : 7 = 8).'],
+    ['Wie rechnest du 23 · 99 geschickt im Kopf?', '99 = 100 − 1, also 23 · 100 − 23 = 2 277.'],
+    ['Was bedeutet „17 : 5 = 3 Rest 2“? Wie machst du die Probe?', '5 passt 3-mal in 17, 2 bleiben übrig. Probe: 3 · 5 + 2 = 17.'],
+  ],
+  'zahlenraum': [
+    ['Wie viele Tausender hat eine Million?', '1 000 Tausender (1 Million = 1 000 000).'],
+    ['Wie gliederst du große Zahlen zum Lesen?', 'In Dreiergruppen von rechts: 4 503 020.'],
+    ['Wie vergleichst du zwei große Zahlen?', 'Erst die Stellenzahl; bei gleicher Länge Stelle für Stelle von links vergleichen.'],
+    ['Wie findest du den Wert eines Abschnitts auf dem Zahlenstrahl?', 'Unterschied der beiden Zahlen durch die Zahl der Abschnitte teilen.'],
+  ],
+  'schriftlich': [
+    ['Was machst du vor jeder schriftlichen Rechnung?', 'Einen Überschlag mit gerundeten Zahlen, um das Ergebnis zu prüfen.'],
+    ['Wie schreibst du Zahlen beim schriftlichen Addieren untereinander?', 'Stellengerecht: Einer unter Einer, Zehner unter Zehner. Rechts anfangen, Überträge notieren.'],
+    ['Woran erkennst du schnell die letzte Ziffer eines Produkts?', 'Sie ist die letzte Ziffer des Produkts der beiden letzten Ziffern.'],
+    ['Wie prüfst du eine schriftliche Division?', 'Ergebnis mal Teiler (plus Rest) muss die Ausgangszahl ergeben.'],
+  ],
+  'groessen-gs': [
+    ['Schreibe 3 € 5 ct in Cent und mit Komma.', '305 ct = 3,05 €.'],
+    ['Wie viele Minuten hat eine Dreiviertelstunde?', '45 Minuten.'],
+    ['Wie berechnest du eine Zeitspanne von 8:40 Uhr bis 10:15 Uhr?', 'In Schritten: bis 9:00 sind es 20 min, bis 10:00 eine Stunde, dazu 15 min: 1 h 35 min.'],
+    ['Was musst du tun, bevor du zwei Größen addierst?', 'Beide in dieselbe Einheit umrechnen.'],
+  ],
+  'formen': [
+    ['Was ist der Unterschied zwischen Umfang und Flächeninhalt?', 'Umfang: einmal außen herum (Länge). Flächeninhalt: wie viele Einheitsquadrate hineinpassen.'],
+    ['Wie berechnest du den Umfang eines Rechtecks?', 'U = a + b + a + b = 2 · (a + b).'],
+    ['Wie berechnest du den Flächeninhalt eines Rechtecks?', 'A = a · b.'],
+    ['Woran erkennst du eine Symmetrieachse?', 'Faltet man an ihr, liegen beide Hälften genau aufeinander.'],
+  ],
+  'muster-daten': [
+    ['Wie berechnest du die Anzahl bei Figur Nummer n, wenn immer gleich viel dazukommt?', 'Anzahl = Start + (n − 1) · Zuwachs.'],
+    ['Wie zählst du systematisch alle Möglichkeiten?', 'Ordnen: eine Sache festhalten, die andere durchgehen (Tabelle oder Baum).'],
+    ['Wie viele Paare kann man aus 3 Hosen und 4 T-Shirts bilden?', '3 · 4 = 12 (jede Hose mit jedem T-Shirt).'],
+  ],
+  'teilbarkeit': [
+    ['Wie lautet die Rechenreihenfolge?', 'Klammer → Potenz → Punkt → Strich; Gleichrangiges von links nach rechts.'],
+    ['Nenne die Teilbarkeitsregeln für 3 und 9.', 'Die Quersumme ist durch 3 bzw. durch 9 teilbar.'],
+    ['Wie findest du den ggT und das kgV zweier Zahlen?', 'In Primfaktoren zerlegen. ggT: gemeinsame Faktoren; kgV: alle Faktoren in der höchsten vorkommenden Anzahl.'],
+    ['Was ist eine Primzahl? Ist 1 eine Primzahl?', 'Eine Zahl mit genau zwei Teilern (1 und sich selbst). 1 ist keine Primzahl.'],
+  ],
+  'brueche': [
+    ['Was bedeutet Erweitern und Kürzen?', 'Zähler und Nenner mit derselben Zahl multiplizieren bzw. durch dieselbe Zahl teilen; der Wert bleibt gleich.'],
+    ['Wie addierst du zwei Brüche mit verschiedenen Nennern?', 'Auf den Hauptnenner erweitern, dann die Zähler addieren, Nenner behalten, kürzen.'],
+    ['Wie multiplizierst und dividierst du Brüche?', 'Mal: Zähler mal Zähler, Nenner mal Nenner. Geteilt: mit dem Kehrwert multiplizieren.'],
+    ['Wie vergleichst du zwei Brüche?', 'Gleichnamig machen (oder in Dezimalbrüche umwandeln) und dann die Zähler vergleichen.'],
+  ],
+  'groessen': [
+    ['Wie rechnest du Einheiten um?', 'Von groß nach klein multiplizieren, von klein nach groß dividieren (mit der Umrechnungszahl).'],
+    ['Wie viel ist 1 l in dm³ und 1 ml in cm³?', '1 l = 1 dm³; 1 ml = 1 cm³.'],
+    ['Welche Umrechnungszahl gilt bei Flächen (cm², dm², m²) und bei Volumen (cm³, dm³, m³)?', 'Flächen: 100; Volumen: 1 000.'],
+    ['Was bedeutet der Maßstab 1 : 50 000?', '1 cm auf der Karte sind 50 000 cm = 500 m in Wirklichkeit.'],
+  ],
+  'gleichungen-56': [
+    ['Wie löst du x · 4 + 7 = 31 durch Rückwärtsrechnen?', 'Umkehroperationen von hinten: 31 − 7 = 24, dann 24 : 4 = 6.'],
+    ['Welche Umkehroperation gehört zu +, −, · und :?', '+ ↔ −; · ↔ :.'],
+    ['Wie kontrollierst du eine Lösung?', 'Probe: die Lösung in die Gleichung einsetzen und prüfen, ob beide Seiten gleich sind.'],
+  ],
+  'winkel': [
+    ['Was gilt für Nebenwinkel und für Scheitelwinkel?', 'Nebenwinkel ergänzen sich zu 180°; Scheitelwinkel sind gleich groß.'],
+    ['Welche Winkel sind an geschnittenen Parallelen gleich groß?', 'Stufenwinkel (gleiche Lage) und Wechselwinkel (über Kreuz).'],
+    ['Nenne die Winkelarten nach ihrer Größe.', 'spitz (< 90°); recht (90°); stumpf (90° bis 180°); gestreckt (180°); überstumpf (> 180°); Vollwinkel (360°).'],
+    ['Wie gehst du vor, wenn ein Winkel in einer Figur gesucht ist?', 'Bekannte Winkel eintragen, dann Schritt für Schritt Nebenwinkel, Scheitelwinkel oder Winkelsumme nutzen.'],
+  ],
+  'dreiecke': [
+    ['Wie groß ist die Winkelsumme im Dreieck und im Viereck?', 'Dreieck 180°; Viereck 360°.'],
+    ['Wie berechnest du den Flächeninhalt eines Dreiecks?', 'A = g · h : 2 (Grundseite mal zugehörige Höhe, halbiert).'],
+    ['Nenne die vier Kongruenzsätze.', 'sss; sws; wsw (bzw. sww); SsW (der größeren Seite gegenüber liegt der Winkel).'],
+    ['Wie berechnest du Parallelogramm und Trapez?', 'Parallelogramm A = g · h; Trapez A = (a + c) · h : 2.'],
+  ],
+  'flaechen': [
+    ['Was musst du tun, bevor du Umfang oder Fläche berechnest?', 'Alle Längen in dieselbe Einheit umrechnen.'],
+    ['Wie berechnest du das Volumen eines Quaders?', 'V = a · b · c (Länge mal Breite mal Höhe).'],
+    ['Wie berechnest du die Oberfläche eines Quaders?', 'O = 2 · (ab + ac + bc): die drei verschiedenen Rechtecke je zweimal.'],
+    ['Wie berechnest du eine zusammengesetzte Fläche?', 'In Rechtecke zerlegen (oder ergänzen und abziehen) und die Teilflächen addieren.'],
+  ],
+  'zuordnungen': [
+    ['Woran erkennst du eine proportionale Zuordnung?', 'Doppelt so viel → doppelt so teuer; der Quotient y : x ist immer gleich.'],
+    ['Woran erkennst du eine antiproportionale Zuordnung?', 'Doppelt so viele → halb so lange; das Produkt x · y ist immer gleich.'],
+    ['Nenne die drei Schritte des Dreisatzes.', '1. bekannte Angabe; 2. auf eine Einheit schließen; 3. auf die gesuchte Menge schließen.'],
+    ['Was bedeutet „eindeutig“ bei einer Zuordnung?', 'Zu jedem x gehört genau ein y.'],
+  ],
+  'daten': [
+    ['Wie berechnest du das arithmetische Mittel?', 'Alle Werte addieren und durch die Anzahl der Werte teilen.'],
+    ['Wie bestimmst du den Median?', 'Werte der Größe nach ordnen; der mittlere Wert (bei gerader Anzahl: Mittel der beiden mittleren).'],
+    ['Was ist die Spannweite?', 'Größter Wert minus kleinster Wert.'],
+    ['Was bewirkt ein Ausreißer?', 'Er verschiebt das arithmetische Mittel stark, den Median kaum.'],
+  ],
+  'rationale-zahlen': [
+    ['Wie addierst du zwei Zahlen mit verschiedenen Vorzeichen?', 'Kleineren Betrag vom größeren abziehen; Vorzeichen der Zahl mit dem größeren Betrag.'],
+    ['Was bedeutet „Subtrahieren“ bei rationalen Zahlen?', 'Die Gegenzahl addieren: 3 − (−5) = 3 + 5.'],
+    ['Welches Vorzeichen hat ein Produkt?', 'Gerade Anzahl Minuszeichen → positiv; ungerade Anzahl → negativ.'],
+    ['Was ist der Unterschied zwischen (−3)² und −3²?', '(−3)² = 9, aber −3² = −(3 · 3) = −9.'],
+    ['Wie gehst du bei einer langen Kette vor?', 'Erst das Vorzeichen bestimmen bzw. Minusklammern auflösen, dann Partner suchen, die runde Zahlen ergeben.'],
+  ],
+  'terme': [
+    ['Welche Glieder darfst du zusammenfassen?', 'Nur gleichartige: gleiche Variable mit gleichem Exponenten (3x + 2x = 5x, aber nicht 3x² + 2x).'],
+    ['Wie löst du eine Minusklammer auf?', 'Klammer weglassen und alle Vorzeichen in der Klammer umdrehen.'],
+    ['Wie multiplizierst du zwei Klammern aus?', 'Jedes Glied der ersten Klammer mit jedem Glied der zweiten multiplizieren, dann zusammenfassen.'],
+    ['Nenne die erste binomische Formel.', '(a + b)² = a² + 2ab + b².'],
+  ],
+  'gleichungen': [
+    ['Welche Umformungen ändern die Lösung einer Gleichung nicht?', 'Auf beiden Seiten dasselbe addieren oder subtrahieren, mit derselben Zahl (≠ 0) multiplizieren oder dividieren.'],
+    ['Nenne den Lösungsplan für eine lineare Gleichung.', 'Klammern auflösen; zusammenfassen; Variable auf eine Seite bringen; durch den Faktor teilen; Probe.'],
+    ['Was ist bei Ungleichungen anders?', 'Beim Multiplizieren oder Dividieren mit einer negativen Zahl dreht sich das Zeichen um.'],
+    ['Wie gehst du bei einer Textaufgabe vor?', 'Variable festlegen; Gleichung aufstellen; lösen; Probe am Text; Antwortsatz.'],
+  ],
+  'prozente': [
+    ['Nenne die Grundgleichung der Prozentrechnung.', 'W = G · p : 100 (Prozentwert = Grundwert mal Prozentsatz durch 100).'],
+    ['Wie berechnest du einen um 15 % erhöhten Preis in einem Schritt?', 'Mit dem Wachstumsfaktor: G · 1,15.'],
+    ['Wie findest du den ursprünglichen Preis, wenn 80 € schon 20 % Rabatt enthält?', '80 € sind 80 % des Grundwerts: 80 € : 0,8 = 100 €.'],
+    ['Wie berechnest du Jahreszinsen?', 'Z = K · p : 100 (Kapital mal Zinssatz durch 100).'],
+  ],
+  'zufall': [
+    ['Wann darfst du die Laplace-Formel nutzen? Wie lautet sie?', 'Wenn alle Ergebnisse gleich wahrscheinlich sind: P = günstige Ergebnisse : alle Ergebnisse.'],
+    ['Was ist die relative Häufigkeit?', 'Absolute Häufigkeit geteilt durch die Zahl aller Versuche.'],
+    ['Wie berechnest du die Wahrscheinlichkeit des Gegenereignisses?', '1 minus die Wahrscheinlichkeit des Ereignisses.'],
+    ['Wie bestimmst du die Wahrscheinlichkeit auf einem Pfad im Baumdiagramm?', 'Die Wahrscheinlichkeiten entlang des Pfades multiplizieren.'],
+  ],
+  'kreise': [
+    ['Wie berechnest du Umfang und Flächeninhalt eines Kreises?', 'u = 2πr = πd; A = πr².'],
+    ['Was musst du prüfen, wenn der Durchmesser gegeben ist?', 'Für die Fläche zuerst den Radius bestimmen: r = d : 2.'],
+    ['Was sagt der Satz des Thales?', 'Liegt C auf dem Halbkreis über AB, ist der Winkel bei C ein rechter Winkel.'],
+    ['Wie steht eine Tangente zum Berührungsradius?', 'Senkrecht (90°).'],
+  ],
+  'koerperdarstellung': [
+    ['Wie viele Ecken, Kanten und Flächen hat ein Prisma mit n-Eck als Grundfläche?', '2n Ecken; 3n Kanten; n + 2 Flächen.'],
+    ['Wie zeichnest du ein Schrägbild?', 'Vorderkanten in wahrer Länge; nach hinten laufende Kanten unter 45° und halb so lang; verdeckte Kanten gestrichelt.'],
+    ['Was zeigt ein Zweitafelbild?', 'Den Körper von vorn (Aufriss) und von oben (Grundriss), sauber untereinander.'],
+    ['Wie prüfst du, ob ein Netz einen Würfel ergibt?', 'Gedanklich falten: Gegenüberliegende Flächen dürfen sich nicht überlappen, keine Fläche darf fehlen.'],
+  ],
+});

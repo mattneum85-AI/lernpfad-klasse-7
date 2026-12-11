@@ -215,6 +215,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .tk-work.w4{height:62mm}
 .tk-ans{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:14px}
 .tk-opt{display:flex;flex-wrap:wrap;gap:6px 22px}
+.tk-wis{border:1.5px solid #1d3fc4;border-radius:6px;padding:4px 12px 8px;margin:8px 0 10px;break-inside:avoid}
+.tk-wis h3{margin:4px 0;font-size:16px;color:#1d3fc4}
+.tk-wis h3 span{font-weight:400;font-size:13px;color:#333}
+.tk-wis ol{margin:0;padding-left:22px;font-size:14px}
+.tk-wis li{margin-top:6px}
+.wln{border-bottom:1px solid #333;height:7mm}
+.sols h3{font-size:14px;margin:6px 0 2px}
+.sols .wsol{margin-bottom:6px}
 .tk-act{border:1.5px dashed #1d3fc4;border-radius:6px;padding:6px 12px;margin-top:12px;break-inside:avoid}
 .tk-act h3{margin:4px 0;font-size:16px}
 .tk-act p{margin:6px 0}
