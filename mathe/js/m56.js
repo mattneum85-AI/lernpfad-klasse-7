@@ -157,8 +157,8 @@ sum: `
 <tr><td>Zeit</td><td>1 d = 24 h, 1 h = 60 min, 1 min = 60 s</td></tr>
 <tr><td>Fläche</td><td>km² —100→ ha —100→ a —100→ m² —100→ dm² —100→ cm² —100→ mm²</td></tr>
 <tr><td>Volumen</td><td>m³ —1000→ dm³ —1000→ cm³ —1000→ mm³</td></tr></table>
-<div class="merk"><b>1 l = 1 dm³ · 1 ml = 1 cm³ · 1 m³ = 1000 l.</b> Von groß nach klein multiplizieren, von klein nach groß dividieren.</div>
-<div class="bsp">3,5 km = 3500 m · 2,5 h = 150 min · 4 ha = 40 000 m² · 0,75 l = 750 ml</div>
+<div class="merk"><b>1 l = 1 dm³; 1 ml = 1 cm³; 1 m³ = 1000 l.</b> Von groß nach klein multiplizieren, von klein nach groß dividieren.</div>
+<div class="bsp">3,5 km = 3500 m; 2,5 h = 150 min; 4 ha = 40 000 m²; 0,75 l = 750 ml</div>
 <h3>Maßstab</h3>
 <p>Maßstab 1 : 25 000 heißt: 1 cm auf der Karte sind 25 000 cm = 250 m in Wirklichkeit.</p>
 <div class="bsp">4,2 cm auf der Karte · 25 000 = 105 000 cm = 1,05 km</div>
@@ -295,10 +295,10 @@ gens: {
 M.push({ id: 'flaechen', grade: '5/6', short: 'Fläche & Volumen', title: 'Umfang, Flächeninhalt und Volumen', area: 'Raum und Form', ks: 'Umfang, Flächeninhalt und Volumen', needs: ['groessen', 'formen'],
 sum: `
 <h3>Rechteck und Quadrat</h3>
-<table class="t"><tr><td>Rechteck</td><td>u = 2a + 2b · A = a · b</td></tr><tr><td>Quadrat</td><td>u = 4a · A = a²</td></tr></table>
+<table class="t"><tr><td>Rechteck</td><td>u = 2a + 2b<br>A = a · b</td></tr><tr><td>Quadrat</td><td>u = 4a<br>A = a²</td></tr></table>
 <div class="merk">Der <b>Umfang</b> ist die Länge des Randes (cm), der <b>Flächeninhalt</b> die Größe der Fläche (cm²). Vor dem Rechnen alle Längen in dieselbe Einheit umrechnen!</div>
 <h3>Quader und Würfel</h3>
-<table class="t"><tr><td>Quader</td><td>V = a · b · c · A<sub>O</sub> = 2 · (ab + ac + bc)</td></tr><tr><td>Würfel</td><td>V = a³ · A<sub>O</sub> = 6a²</td></tr></table>
+<table class="t"><tr><td>Quader</td><td>V = a · b · c<br>A<sub>O</sub> = 2 · (ab + ac + bc)</td></tr><tr><td>Würfel</td><td>V = a³<br>A<sub>O</sub> = 6a²</td></tr></table>
 <div class="bsp">Quader 5 cm × 3 cm × 2 cm: V = 30 cm³, A<sub>O</sub> = 2 · (15 + 10 + 6) = 62 cm²</div>
 <p>Ein Quader hat 6 Flächen, 12 Kanten und 8 Ecken. Das <b>Netz</b> ist die aufgeklappte Oberfläche, das <b>Schrägbild</b> zeichnet nach hinten laufende Kanten unter 45° und halb so lang.</p>
 <div class="fehl"><b>Typische Fehler:</b> Umfang und Fläche verwechseln · bei Liter an 1 dm³ = 1 l denken, nicht 1 m³ = 1 l.</div>`,

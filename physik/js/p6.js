@@ -83,7 +83,7 @@ sum: `
 <div class="merk">Eine Größe besteht aus <b>Zahlenwert und Einheit</b>: l = 2,5 m heißt 2,5 · 1 m. Ohne Einheit ist eine Angabe wertlos.</div>
 <table class="t"><tr><td><b>Größe</b></td><td><b>Zeichen</b></td><td><b>Einheit</b></td><td><b>Messgerät</b></td></tr>${GROESSEN.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>
 <h3>Umrechnen</h3>
-<table class="t"><tr><td>Länge</td><td>1 km = 1 000 m · 1 m = 10 dm = 100 cm = 1 000 mm</td></tr><tr><td>Masse</td><td>1 t = 1 000 kg · 1 kg = 1 000 g · 1 g = 1 000 mg</td></tr><tr><td>Volumen</td><td>1 m³ = 1 000 dm³ = 1 000 l · 1 dm³ = 1 l = 1 000 cm³ · 1 cm³ = 1 ml</td></tr><tr><td>Zeit</td><td>1 h = 60 min = 3 600 s</td></tr></table>
+<table class="t"><tr><td>Länge</td><td>1 km = 1 000 m<br>1 m = 10 dm = 100 cm = 1 000 mm</td></tr><tr><td>Masse</td><td>1 t = 1 000 kg<br>1 kg = 1 000 g<br>1 g = 1 000 mg</td></tr><tr><td>Volumen</td><td>1 m³ = 1 000 dm³ = 1 000 l<br>1 dm³ = 1 l = 1 000 cm³<br>1 cm³ = 1 ml</td></tr><tr><td>Zeit</td><td>1 h = 60 min = 3 600 s</td></tr></table>
 <p>Vorsilben: k = kilo (· 1 000), d = dezi (: 10), c = zenti (: 100), m = milli (: 1 000).</p>
 <h3>Gut messen</h3>
 <p>Mehrmals messen und den <b>Mittelwert</b> bilden. Sehr kleine oder sehr kurze Dinge vielfach messen: 10 Pendelschwingungen stoppen und durch 10 teilen, einen Stapel aus 200 Blättern messen und durch 200 teilen. Ein Wert, der weit von den anderen abweicht, ist oft ein Messfehler.</p>

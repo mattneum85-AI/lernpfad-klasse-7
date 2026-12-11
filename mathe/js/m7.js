@@ -73,7 +73,7 @@ sum: `
 <div class="merk">Nur <b>gleichartige</b> Glieder (gleiche Variable, gleicher Exponent) darf man addieren: 3x + 5 + 2x − 1 = 5x + 4. Aber 3x<sup>2</sup> + 2x lässt sich nicht zusammenfassen.</div>
 <p>Produkte: Zahlen multiplizieren, Variablen dahinter: 3x · 4y = 12xy, 2a · 5a = 10a<sup>2</sup>.</p>
 <h3>Klammern auflösen</h3>
-<table class="t"><tr><td>Ausmultiplizieren</td><td>a(b + c) = ab + ac · −3(2x − 5) = −6x + 15</td></tr><tr><td>Minus vor der Klammer</td><td>−(b − c) = −b + c: alle Vorzeichen in der Klammer drehen sich um</td></tr><tr><td>Ausklammern</td><td>6x + 9 = 3(2x + 3) – den größten gemeinsamen Faktor nach vorn</td></tr><tr><td>Summe mal Summe</td><td>(a + b)(c + d) = ac + ad + bc + bd</td></tr></table>
+<table class="t"><tr><td>Ausmultiplizieren</td><td>a(b + c) = ab + ac<br>Beispiel: −3(2x − 5) = −6x + 15</td></tr><tr><td>Minus vor der Klammer</td><td>−(b − c) = −b + c: alle Vorzeichen in der Klammer drehen sich um</td></tr><tr><td>Ausklammern</td><td>6x + 9 = 3(2x + 3) – den größten gemeinsamen Faktor nach vorn</td></tr><tr><td>Summe mal Summe</td><td>(a + b)(c + d) = ac + ad + bc + bd</td></tr></table>
 <p><b>Bruchterme:</b> Der Nenner darf nicht 0 werden. ${F(5, 'x − 4')} ist für x = 4 nicht definiert, der Variablengrundbereich ist ℚ ohne 4.</p>
 <h3>Binomische Formeln</h3>
 <table class="t"><tr><td>1.</td><td>(a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup></td></tr><tr><td>2.</td><td>(a − b)<sup>2</sup> = a<sup>2</sup> − 2ab + b<sup>2</sup></td></tr><tr><td>3.</td><td>(a + b)(a − b) = a<sup>2</sup> − b<sup>2</sup></td></tr></table>
@@ -174,7 +174,7 @@ sum: `
 <h3>Grundbegriffe</h3>
 <table class="t"><tr><td>Grundwert G</td><td>das Ganze (100 %)</td></tr><tr><td>Prozentwert W</td><td>der Anteil davon</td></tr><tr><td>Prozentsatz p %</td><td>der Anteil in Hundertsteln</td></tr></table>
 <div class="merk"><b>W = G · ${F('p', 100)}</b> &nbsp;·&nbsp; <b>G = W · ${F(100, 'p')}</b> &nbsp;·&nbsp; <b>p % = ${F('W', 'G')}</b><br>Alternative: Dreisatz über 1 %.</div>
-<div class="bsp">35 % = ${F(35, 100)} = 0,35 · 18 % von 250 € = 250 € · 0,18 = 45 €<br>12 € sind 15 % → 1 % = 0,80 € → 100 % = 80 €</div>
+<div class="bsp">35 % = ${F(35, 100)} = 0,35<br>18 % von 250 € = 250 € · 0,18 = 45 €<br>12 € sind 15 % → 1 % = 0,80 € → 100 % = 80 €</div>
 <h3>Vermehrter und verminderter Grundwert</h3>
 <p>Erhöhung <b>um</b> p %: neuer Wert = G · (1 + ${F('p', 100)}). Senkung um p %: G · (1 − ${F('p', 100)}). „Um 20 % gesenkt“ heißt „<b>auf</b> 80 % gesenkt“.</p>
 <p>Alltag: <b>Rabatt</b> (Preisnachlass), <b>Skonto</b> (Nachlass bei schneller Zahlung, meist 2 bis 3 %), <b>Brutto</b> = Netto + Mehrwertsteuer (19 %, bei Lebensmitteln 7 %).</p>

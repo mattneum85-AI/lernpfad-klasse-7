@@ -37,13 +37,13 @@ const fig = (w, h, alt, cap, inner) => `<figure class="ill" style="max-width:${M
 const messgeraete = () => {
   let s = '';
   [['Länge l', 'Meter (m)'], ['Zeit t', 'Sekunde (s)'], ['Masse m', 'Kilogramm (kg)'], ['Volumen V', 'Liter (l), m³'], ['Temperatur ϑ', 'Grad Celsius (°C)']]
-    .forEach(([a, b], i) => { s += T(44 + i * 88, 124, a) + T(44 + i * 88, 142, b, 'sm'); });
-  let x = 44; s += R(x - 38, 46, 76, 22, 'f-wood', 2); for (let i = 0; i <= 10; i++) s += L(x - 34 + i * 6.8, 46, x - 34 + i * 6.8, 46 + (i % 5 ? 7 : 12), 'thin');
-  x = 132; s += R(x - 5, 22, 10, 8, 'f-ink nos', 2) + C(x, 60, 28, 'f-bg'); for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6; s += L(x + 21 * Math.sin(a), 60 - 21 * Math.cos(a), x + 26 * Math.sin(a), 60 - 26 * Math.cos(a), 'thin'); } s += L(x, 60, x + 13, 45, 'c-red thick') + C(x, 60, 3, 'f-ink nos');
-  x = 220; s += R(x - 36, 74, 72, 22, 'f-metal', 4) + R(x - 14, 80, 28, 10, 'f-bg', 2) + L(x - 30, 66, x + 30, 66, 'thick') + L(x, 66, x, 74) + R(x - 15, 38, 30, 28, 'f-iron', 3) + T(x, 57, '1 kg', 'sm');
-  x = 308; s += P(`M${x - 15},52 h30 v42 h-30 z`, 'f-water nos') + R(x - 15, 16, 30, 78, '', 3) + R(x - 24, 92, 48, 7, 'f-metal', 2); for (let y = 28; y <= 84; y += 8) s += L(x + 15, y, x + 7, y, 'thin');
-  x = 396; s += R(x - 7, 14, 14, 70, 'f-bg', 7) + R(x - 2.5, 44, 5, 40, 'f-red nos') + C(x, 90, 11, 'f-red'); for (let y = 22; y <= 78; y += 8) s += L(x + 7, y, x + 12, y, 'thin');
-  return fig(440, 150, 'Messgeräte', 'Jede Größe hat ein Formelzeichen, eine Einheit und ein Messgerät: Lineal, Stoppuhr, Waage, Messzylinder, Thermometer.', s);
+    .forEach(([a, b], i) => { s += T(52 + i * 100, 124, a) + T(52 + i * 100, 142, b, 'sm'); });
+  let x = 52; s += R(x - 38, 46, 76, 22, 'f-wood', 2); for (let i = 0; i <= 10; i++) s += L(x - 34 + i * 6.8, 46, x - 34 + i * 6.8, 46 + (i % 5 ? 7 : 12), 'thin');
+  x = 152; s += R(x - 5, 22, 10, 8, 'f-ink nos', 2) + C(x, 60, 28, 'f-bg'); for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6; s += L(x + 21 * Math.sin(a), 60 - 21 * Math.cos(a), x + 26 * Math.sin(a), 60 - 26 * Math.cos(a), 'thin'); } s += L(x, 60, x + 13, 45, 'c-red thick') + C(x, 60, 3, 'f-ink nos');
+  x = 252; s += R(x - 36, 74, 72, 22, 'f-metal', 4) + R(x - 14, 80, 28, 10, 'f-bg', 2) + L(x - 30, 66, x + 30, 66, 'thick') + L(x, 66, x, 74) + R(x - 15, 38, 30, 28, 'f-iron', 3) + T(x, 57, '1 kg', 'sm');
+  x = 352; s += P(`M${x - 15},52 h30 v42 h-30 z`, 'f-water nos') + R(x - 15, 16, 30, 78, '', 3) + R(x - 24, 92, 48, 7, 'f-metal', 2); for (let y = 28; y <= 84; y += 8) s += L(x + 15, y, x + 7, y, 'thin');
+  x = 452; s += R(x - 7, 14, 14, 70, 'f-bg', 7) + R(x - 2.5, 44, 5, 40, 'f-red nos') + C(x, 90, 11, 'f-red'); for (let y = 22; y <= 78; y += 8) s += L(x + 7, y, x + 12, y, 'thin');
+  return fig(504, 150, 'Messgeräte', 'Jede Größe hat ein Formelzeichen, eine Einheit und ein Messgerät: Lineal, Stoppuhr, Waage, Messzylinder, Thermometer.', s);
 };
 const ablesen = () => {
   let s = P('M150,90 Q180,110 210,90 L210,180 L150,180 Z', 'f-water nos') + R(150, 20, 60, 160, '', 3) + R(132, 180, 96, 8, 'f-metal', 2);

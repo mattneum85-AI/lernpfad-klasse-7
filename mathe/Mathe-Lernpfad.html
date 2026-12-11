@@ -590,8 +590,8 @@ sum: `
 <tr><td>Zeit</td><td>1 d = 24 h, 1 h = 60 min, 1 min = 60 s</td></tr>
 <tr><td>Fläche</td><td>km² —100→ ha —100→ a —100→ m² —100→ dm² —100→ cm² —100→ mm²</td></tr>
 <tr><td>Volumen</td><td>m³ —1000→ dm³ —1000→ cm³ —1000→ mm³</td></tr></table>
-<div class="merk"><b>1 l = 1 dm³ · 1 ml = 1 cm³ · 1 m³ = 1000 l.</b> Von groß nach klein multiplizieren, von klein nach groß dividieren.</div>
-<div class="bsp">3,5 km = 3500 m · 2,5 h = 150 min · 4 ha = 40 000 m² · 0,75 l = 750 ml</div>
+<div class="merk"><b>1 l = 1 dm³; 1 ml = 1 cm³; 1 m³ = 1000 l.</b> Von groß nach klein multiplizieren, von klein nach groß dividieren.</div>
+<div class="bsp">3,5 km = 3500 m; 2,5 h = 150 min; 4 ha = 40 000 m²; 0,75 l = 750 ml</div>
 <h3>Maßstab</h3>
 <p>Maßstab 1 : 25 000 heißt: 1 cm auf der Karte sind 25 000 cm = 250 m in Wirklichkeit.</p>
 <div class="bsp">4,2 cm auf der Karte · 25 000 = 105 000 cm = 1,05 km</div>
@@ -728,10 +728,10 @@ gens: {
 M.push({ id: 'flaechen', grade: '5/6', short: 'Fläche & Volumen', title: 'Umfang, Flächeninhalt und Volumen', area: 'Raum und Form', ks: 'Umfang, Flächeninhalt und Volumen', needs: ['groessen', 'formen'],
 sum: `
 <h3>Rechteck und Quadrat</h3>
-<table class="t"><tr><td>Rechteck</td><td>u = 2a + 2b · A = a · b</td></tr><tr><td>Quadrat</td><td>u = 4a · A = a²</td></tr></table>
+<table class="t"><tr><td>Rechteck</td><td>u = 2a + 2b<br>A = a · b</td></tr><tr><td>Quadrat</td><td>u = 4a<br>A = a²</td></tr></table>
 <div class="merk">Der <b>Umfang</b> ist die Länge des Randes (cm), der <b>Flächeninhalt</b> die Größe der Fläche (cm²). Vor dem Rechnen alle Längen in dieselbe Einheit umrechnen!</div>
 <h3>Quader und Würfel</h3>
-<table class="t"><tr><td>Quader</td><td>V = a · b · c · A<sub>O</sub> = 2 · (ab + ac + bc)</td></tr><tr><td>Würfel</td><td>V = a³ · A<sub>O</sub> = 6a²</td></tr></table>
+<table class="t"><tr><td>Quader</td><td>V = a · b · c<br>A<sub>O</sub> = 2 · (ab + ac + bc)</td></tr><tr><td>Würfel</td><td>V = a³<br>A<sub>O</sub> = 6a²</td></tr></table>
 <div class="bsp">Quader 5 cm × 3 cm × 2 cm: V = 30 cm³, A<sub>O</sub> = 2 · (15 + 10 + 6) = 62 cm²</div>
 <p>Ein Quader hat 6 Flächen, 12 Kanten und 8 Ecken. Das <b>Netz</b> ist die aufgeklappte Oberfläche, das <b>Schrägbild</b> zeichnet nach hinten laufende Kanten unter 45° und halb so lang.</p>
 <div class="fehl"><b>Typische Fehler:</b> Umfang und Fläche verwechseln · bei Liter an 1 dm³ = 1 l denken, nicht 1 m³ = 1 l.</div>`,
@@ -893,7 +893,7 @@ sum: `
 <div class="merk">Nur <b>gleichartige</b> Glieder (gleiche Variable, gleicher Exponent) darf man addieren: 3x + 5 + 2x − 1 = 5x + 4. Aber 3x<sup>2</sup> + 2x lässt sich nicht zusammenfassen.</div>
 <p>Produkte: Zahlen multiplizieren, Variablen dahinter: 3x · 4y = 12xy, 2a · 5a = 10a<sup>2</sup>.</p>
 <h3>Klammern auflösen</h3>
-<table class="t"><tr><td>Ausmultiplizieren</td><td>a(b + c) = ab + ac · −3(2x − 5) = −6x + 15</td></tr><tr><td>Minus vor der Klammer</td><td>−(b − c) = −b + c: alle Vorzeichen in der Klammer drehen sich um</td></tr><tr><td>Ausklammern</td><td>6x + 9 = 3(2x + 3) – den größten gemeinsamen Faktor nach vorn</td></tr><tr><td>Summe mal Summe</td><td>(a + b)(c + d) = ac + ad + bc + bd</td></tr></table>
+<table class="t"><tr><td>Ausmultiplizieren</td><td>a(b + c) = ab + ac<br>Beispiel: −3(2x − 5) = −6x + 15</td></tr><tr><td>Minus vor der Klammer</td><td>−(b − c) = −b + c: alle Vorzeichen in der Klammer drehen sich um</td></tr><tr><td>Ausklammern</td><td>6x + 9 = 3(2x + 3) – den größten gemeinsamen Faktor nach vorn</td></tr><tr><td>Summe mal Summe</td><td>(a + b)(c + d) = ac + ad + bc + bd</td></tr></table>
 <p><b>Bruchterme:</b> Der Nenner darf nicht 0 werden. ${F(5, 'x − 4')} ist für x = 4 nicht definiert, der Variablengrundbereich ist ℚ ohne 4.</p>
 <h3>Binomische Formeln</h3>
 <table class="t"><tr><td>1.</td><td>(a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup></td></tr><tr><td>2.</td><td>(a − b)<sup>2</sup> = a<sup>2</sup> − 2ab + b<sup>2</sup></td></tr><tr><td>3.</td><td>(a + b)(a − b) = a<sup>2</sup> − b<sup>2</sup></td></tr></table>
@@ -994,7 +994,7 @@ sum: `
 <h3>Grundbegriffe</h3>
 <table class="t"><tr><td>Grundwert G</td><td>das Ganze (100 %)</td></tr><tr><td>Prozentwert W</td><td>der Anteil davon</td></tr><tr><td>Prozentsatz p %</td><td>der Anteil in Hundertsteln</td></tr></table>
 <div class="merk"><b>W = G · ${F('p', 100)}</b> &nbsp;·&nbsp; <b>G = W · ${F(100, 'p')}</b> &nbsp;·&nbsp; <b>p % = ${F('W', 'G')}</b><br>Alternative: Dreisatz über 1 %.</div>
-<div class="bsp">35 % = ${F(35, 100)} = 0,35 · 18 % von 250 € = 250 € · 0,18 = 45 €<br>12 € sind 15 % → 1 % = 0,80 € → 100 % = 80 €</div>
+<div class="bsp">35 % = ${F(35, 100)} = 0,35<br>18 % von 250 € = 250 € · 0,18 = 45 €<br>12 € sind 15 % → 1 % = 0,80 € → 100 % = 80 €</div>
 <h3>Vermehrter und verminderter Grundwert</h3>
 <p>Erhöhung <b>um</b> p %: neuer Wert = G · (1 + ${F('p', 100)}). Senkung um p %: G · (1 − ${F('p', 100)}). „Um 20 % gesenkt“ heißt „<b>auf</b> 80 % gesenkt“.</p>
 <p>Alltag: <b>Rabatt</b> (Preisnachlass), <b>Skonto</b> (Nachlass bei schneller Zahlung, meist 2 bis 3 %), <b>Brutto</b> = Netto + Mehrwertsteuer (19 %, bei Lebensmitteln 7 %).</p>
@@ -1364,20 +1364,20 @@ sum: `
 <h3>Die wichtigsten Einheiten</h3>
 <table class="t">
 <tr><td>Geld</td><td>1 € = 100 ct</td></tr>
-<tr><td>Länge</td><td>1 km = 1 000 m · 1 m = 10 dm = 100 cm · 1 cm = 10 mm</td></tr>
-<tr><td>Masse (Gewicht)</td><td>1 t = 1 000 kg · 1 kg = 1 000 g</td></tr>
+<tr><td>Länge</td><td>1 km = 1 000 m<br>1 m = 10 dm = 100 cm<br>1 cm = 10 mm</td></tr>
+<tr><td>Masse (Gewicht)</td><td>1 t = 1 000 kg<br>1 kg = 1 000 g</td></tr>
 <tr><td>Hohlmaß</td><td>1 l = 1 000 ml</td></tr>
-<tr><td>Zeit</td><td>1 Tag = 24 h · 1 h = 60 min · 1 min = 60 s · 1 Woche = 7 Tage · 1 Jahr = 12 Monate = 365 Tage (Monat ≈ 30 Tage)</td></tr>
+<tr><td>Zeit</td><td>1 Tag = 24 h<br>1 h = 60 min<br>1 min = 60 s<br>1 Woche = 7 Tage<br>1 Jahr = 12 Monate = 365 Tage (Monat ≈ 30 Tage)</td></tr>
 </table>
 <h3>Halbe, Viertel, Dreiviertel</h3>
-<p>¼ l = 250 ml · ½ l = 500 ml · ¾ l = 750 ml · ¼ h = 15 min · ½ h = 30 min · ¾ h = 45 min · ½ kg = 500 g · ¼ km = 250 m</p>
+<p>¼ l = 250 ml; ½ l = 500 ml; ¾ l = 750 ml<br>¼ h = 15 min; ½ h = 30 min; ¾ h = 45 min<br>½ kg = 500 g; ¼ km = 250 m</p>
 <h3>Drei Schreibweisen</h3>
-<div class="merk">2 km 500 m = 2 500 m = 2,5 km · 3 € 5 ct = 305 ct = 3,05 € · 1 m 5 cm = 105 cm = 1,05 m. Das Komma trennt die ganze Einheit vom Rest.</div>
+<div class="merk">2 km 500 m = 2 500 m = 2,5 km<br>3 € 5 ct = 305 ct = 3,05 €<br>1 m 5 cm = 105 cm = 1,05 m<br>Das Komma trennt die ganze Einheit vom Rest.</div>
 <h3>Zeitpunkt und Zeitspanne</h3>
 <p>Ein <b>Zeitpunkt</b> ist eine Uhrzeit (8:45 Uhr). Eine <b>Zeitspanne</b> ist eine Dauer (35 min). Zeitspannen bestimmt man in Schritten bis zur vollen Stunde: 8:45 → 9:00 sind 15 min, 9:00 → 9:20 sind 20 min, zusammen 35 min.</p>
 <h3>Rückgeld</h3>
 <p>Rückgeld durch Ergänzen bestimmen, wie an der Kasse: 3,45 € bis 3,50 € sind 5 ct, bis 4 € 50 ct, bis 5 € 1 € → 1,55 €.</p>
-<div class="fehl"><b>Typische Fehler:</b> 1 h = 100 min rechnen · 1 m 5 cm = 15 cm · 3,5 € als 3 € 5 ct lesen · beim Umrechnen die falsche Richtung (große Einheit → kleine Einheit: die Zahl wird größer).</div>`,
+<div class="fehl"><b>Typische Fehler:</b> 1 h = 100 min rechnen; 1 m 5 cm = 15 cm rechnen; 3,5 € als 3 € 5 ct lesen; beim Umrechnen die falsche Richtung (große Einheit → kleine Einheit: die Zahl wird größer).</div>`,
 gens: {
 1: [
 () => { const p = R(51, 995) / 100, z = [5, 10, 20, 50].find(x => x > p + .2), rg = Math.round((z - p) * 100) / 100;
@@ -1594,8 +1594,8 @@ auf('brueche', {
 });
 
 /* ---- Größen ---- */
-dazu('groessen', 'Einheiten und Umrechnungszahlen', `<table class="t"><tr><td><b>Vorsatz</b></td><td>kilo (k)</td><td>hekto (h)</td><td>dezi (d)</td><td>zenti (c)</td><td>milli (m)</td></tr><tr><td><b>bedeutet</b></td><td>· 1 000</td><td>· 100</td><td>: 10</td><td>: 100</td><td>: 1 000</td></tr><tr><td><b>Beispiel</b></td><td>1 km = 1 000 m</td><td>1 hl = 100 l</td><td>1 dl = 0,1 l</td><td>1 cl = 0,01 l</td><td>1 ml = 0,001 l</td></tr></table>
-<p><b>Schätzen mit Repräsentanten:</b> Merke dir Vergleichsgrößen. Türhöhe ≈ 2 m · Daumenbreite ≈ 2 cm · Tafel Schokolade 100 g · 1 l Milch ≈ 1 kg · Fußballfeld ≈ 1 ha · Klassenzimmer ≈ 60 m² · Schulweg 1 km zu Fuß ≈ 15 min.</p>`);
+dazu('groessen', 'Einheiten und Umrechnungszahlen', `<table class="t"><tr><td><b>Vorsatz</b></td><td>kilo (k)</td><td>hekto (h)</td><td>dezi (d)</td><td>zenti (c)</td><td>milli (m)</td></tr><tr><td><b>bedeutet</b></td><td>· 1 000</td><td>· 100</td><td>: 10</td><td>: 100</td><td>: 1 000</td></tr><tr><td><b>Beispiel</b></td><td>1 km =<br>1&nbsp;000 m</td><td>1 hl =<br>100 l</td><td>1 dl =<br>0,1 l</td><td>1 cl =<br>0,01 l</td><td>1 ml =<br>0,001 l</td></tr></table>
+<p><b>Schätzen mit Repräsentanten:</b> Merke dir Vergleichsgrößen.</p><ul><li>Türhöhe ≈ 2 m; Daumenbreite ≈ 2 cm</li><li>Tafel Schokolade ≈ 100 g; 1 l Milch ≈ 1 kg</li><li>Fußballfeld ≈ 70 a (gut ½ ha); Klassenzimmer ≈ 60 m²</li><li>1 km zu Fuß ≈ 15 min</li></ul>`);
 const REP = [['eine Tafel Schokolade', '100 g', ['10 g', '1 kg', '10 kg']], ['eine Zimmertür (Höhe)', '2 m', ['20 cm', '5 m', '20 m']], ['ein Klassenzimmer (Fläche)', '60 m²', ['6 m²', '600 m²', '6 a']], ['eine Getränkedose (Volumen)', '330 ml', ['33 ml', '3,3 l', '33 l']], ['ein Fußballfeld (Fläche)', '70 a', ['70 m²', '70 ha', '7 km²']], ['ein erwachsener Mensch (Masse)', '70 kg', ['7 kg', '700 kg', '7 t']]];
 const VS = [['kilo', 'das Tausendfache (· 1 000)'], ['milli', 'ein Tausendstel (: 1 000)'], ['zenti', 'ein Hundertstel (: 100)'], ['dezi', 'ein Zehntel (: 10)'], ['hekto', 'das Hundertfache (· 100)']];
 auf('groessen', {

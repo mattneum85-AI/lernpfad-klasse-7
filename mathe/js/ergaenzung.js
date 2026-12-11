@@ -51,8 +51,8 @@ auf('brueche', {
 });
 
 /* ---- Größen ---- */
-dazu('groessen', 'Einheiten und Umrechnungszahlen', `<table class="t"><tr><td><b>Vorsatz</b></td><td>kilo (k)</td><td>hekto (h)</td><td>dezi (d)</td><td>zenti (c)</td><td>milli (m)</td></tr><tr><td><b>bedeutet</b></td><td>· 1 000</td><td>· 100</td><td>: 10</td><td>: 100</td><td>: 1 000</td></tr><tr><td><b>Beispiel</b></td><td>1 km = 1 000 m</td><td>1 hl = 100 l</td><td>1 dl = 0,1 l</td><td>1 cl = 0,01 l</td><td>1 ml = 0,001 l</td></tr></table>
-<p><b>Schätzen mit Repräsentanten:</b> Merke dir Vergleichsgrößen. Türhöhe ≈ 2 m · Daumenbreite ≈ 2 cm · Tafel Schokolade 100 g · 1 l Milch ≈ 1 kg · Fußballfeld ≈ 1 ha · Klassenzimmer ≈ 60 m² · Schulweg 1 km zu Fuß ≈ 15 min.</p>`);
+dazu('groessen', 'Einheiten und Umrechnungszahlen', `<table class="t"><tr><td><b>Vorsatz</b></td><td>kilo (k)</td><td>hekto (h)</td><td>dezi (d)</td><td>zenti (c)</td><td>milli (m)</td></tr><tr><td><b>bedeutet</b></td><td>· 1 000</td><td>· 100</td><td>: 10</td><td>: 100</td><td>: 1 000</td></tr><tr><td><b>Beispiel</b></td><td>1 km =<br>1&nbsp;000 m</td><td>1 hl =<br>100 l</td><td>1 dl =<br>0,1 l</td><td>1 cl =<br>0,01 l</td><td>1 ml =<br>0,001 l</td></tr></table>
+<p><b>Schätzen mit Repräsentanten:</b> Merke dir Vergleichsgrößen.</p><ul><li>Türhöhe ≈ 2 m; Daumenbreite ≈ 2 cm</li><li>Tafel Schokolade ≈ 100 g; 1 l Milch ≈ 1 kg</li><li>Fußballfeld ≈ 70 a (gut ½ ha); Klassenzimmer ≈ 60 m²</li><li>1 km zu Fuß ≈ 15 min</li></ul>`);
 const REP = [['eine Tafel Schokolade', '100 g', ['10 g', '1 kg', '10 kg']], ['eine Zimmertür (Höhe)', '2 m', ['20 cm', '5 m', '20 m']], ['ein Klassenzimmer (Fläche)', '60 m²', ['6 m²', '600 m²', '6 a']], ['eine Getränkedose (Volumen)', '330 ml', ['33 ml', '3,3 l', '33 l']], ['ein Fußballfeld (Fläche)', '70 a', ['70 m²', '70 ha', '7 km²']], ['ein erwachsener Mensch (Masse)', '70 kg', ['7 kg', '700 kg', '7 t']]];
 const VS = [['kilo', 'das Tausendfache (· 1 000)'], ['milli', 'ein Tausendstel (: 1 000)'], ['zenti', 'ein Hundertstel (: 100)'], ['dezi', 'ein Zehntel (: 10)'], ['hekto', 'das Hundertfache (· 100)']];
 auf('groessen', {

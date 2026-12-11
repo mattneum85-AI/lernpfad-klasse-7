@@ -253,20 +253,20 @@ sum: `
 <h3>Die wichtigsten Einheiten</h3>
 <table class="t">
 <tr><td>Geld</td><td>1 € = 100 ct</td></tr>
-<tr><td>Länge</td><td>1 km = 1 000 m · 1 m = 10 dm = 100 cm · 1 cm = 10 mm</td></tr>
-<tr><td>Masse (Gewicht)</td><td>1 t = 1 000 kg · 1 kg = 1 000 g</td></tr>
+<tr><td>Länge</td><td>1 km = 1 000 m<br>1 m = 10 dm = 100 cm<br>1 cm = 10 mm</td></tr>
+<tr><td>Masse (Gewicht)</td><td>1 t = 1 000 kg<br>1 kg = 1 000 g</td></tr>
 <tr><td>Hohlmaß</td><td>1 l = 1 000 ml</td></tr>
-<tr><td>Zeit</td><td>1 Tag = 24 h · 1 h = 60 min · 1 min = 60 s · 1 Woche = 7 Tage · 1 Jahr = 12 Monate = 365 Tage (Monat ≈ 30 Tage)</td></tr>
+<tr><td>Zeit</td><td>1 Tag = 24 h<br>1 h = 60 min<br>1 min = 60 s<br>1 Woche = 7 Tage<br>1 Jahr = 12 Monate = 365 Tage (Monat ≈ 30 Tage)</td></tr>
 </table>
 <h3>Halbe, Viertel, Dreiviertel</h3>
-<p>¼ l = 250 ml · ½ l = 500 ml · ¾ l = 750 ml · ¼ h = 15 min · ½ h = 30 min · ¾ h = 45 min · ½ kg = 500 g · ¼ km = 250 m</p>
+<p>¼ l = 250 ml; ½ l = 500 ml; ¾ l = 750 ml<br>¼ h = 15 min; ½ h = 30 min; ¾ h = 45 min<br>½ kg = 500 g; ¼ km = 250 m</p>
 <h3>Drei Schreibweisen</h3>
-<div class="merk">2 km 500 m = 2 500 m = 2,5 km · 3 € 5 ct = 305 ct = 3,05 € · 1 m 5 cm = 105 cm = 1,05 m. Das Komma trennt die ganze Einheit vom Rest.</div>
+<div class="merk">2 km 500 m = 2 500 m = 2,5 km<br>3 € 5 ct = 305 ct = 3,05 €<br>1 m 5 cm = 105 cm = 1,05 m<br>Das Komma trennt die ganze Einheit vom Rest.</div>
 <h3>Zeitpunkt und Zeitspanne</h3>
 <p>Ein <b>Zeitpunkt</b> ist eine Uhrzeit (8:45 Uhr). Eine <b>Zeitspanne</b> ist eine Dauer (35 min). Zeitspannen bestimmt man in Schritten bis zur vollen Stunde: 8:45 → 9:00 sind 15 min, 9:00 → 9:20 sind 20 min, zusammen 35 min.</p>
 <h3>Rückgeld</h3>
 <p>Rückgeld durch Ergänzen bestimmen, wie an der Kasse: 3,45 € bis 3,50 € sind 5 ct, bis 4 € 50 ct, bis 5 € 1 € → 1,55 €.</p>
-<div class="fehl"><b>Typische Fehler:</b> 1 h = 100 min rechnen · 1 m 5 cm = 15 cm · 3,5 € als 3 € 5 ct lesen · beim Umrechnen die falsche Richtung (große Einheit → kleine Einheit: die Zahl wird größer).</div>`,
+<div class="fehl"><b>Typische Fehler:</b> 1 h = 100 min rechnen; 1 m 5 cm = 15 cm rechnen; 3,5 € als 3 € 5 ct lesen; beim Umrechnen die falsche Richtung (große Einheit → kleine Einheit: die Zahl wird größer).</div>`,
 gens: {
 1: [
 () => { const p = R(51, 995) / 100, z = [5, 10, 20, 50].find(x => x > p + .2), rg = Math.round((z - p) * 100) / 100;
