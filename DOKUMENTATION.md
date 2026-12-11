@@ -14,7 +14,8 @@ Schulbegleitender Lernpfad für die 7. Klasse am Gymnasium in Sachsen-Anhalt. Er
 | am Rechner üben, ohne Anmeldung | `mathe/Mathe-Lernpfad.html` oder `physik/Physik-Lernpfad.html` doppelklicken (öffnet im Browser, läuft auch offline) |
 | ein Arbeitsblatt drucken | In der Datei oben auf **Arbeitsblatt** → Themen, Stufen, Anzahl wählen → **Drucken**. Im Druckdialog „Hintergrundgrafiken“ einschalten, damit das Karomuster mitgedruckt wird |
 | die Dateien auf einen anderen Rechner bringen | `index.html` sowie die Ordner `mathe/` und `physik/` kopieren. Nötig sind nur die drei Dateien `index.html`, `mathe/Mathe-Lernpfad.html` und `physik/Physik-Lernpfad.html`. Eine einzelne Fachdatei läuft auch allein |
-| die Online-Version ansehen | https://claude.ai/artifact/B35qqgRJx4C6bQh37TVXUX (nur mit Claude-Anmeldung; Drucken ist dort gesperrt) |
+| im Internet oder auf dem Tablet üben | https://mattneum85-ai.github.io/lernpfad-klasse-7/ (öffentlich, ohne Anmeldung, siehe Abschnitt 6) |
+| die Claude-Vorschau ansehen | https://claude.ai/artifact/B35qqgRJx4C6bQh37TVXUX (nur mit Claude-Anmeldung; Drucken ist dort gesperrt) |
 
 ---
 
@@ -177,16 +178,33 @@ Eine Antwort, die im Wert stimmt, aber unfertig ist, wird mit Hinweis zurückgeg
 
 ---
 
-## 6. Tablet (vorbereitet, noch nicht umgesetzt)
+## 6. Website und Tablet (GitHub Pages)
 
-Eine eigene App für iOS oder Android wird **nicht** empfohlen: Sie bräuchte Entwicklerkonten bei Apple und Google, verursacht Kosten und laufenden Pflegeaufwand und bringt keinen Vorteil. Die Seite ist stattdessen als **Web-App** vorbereitet (`manifest.webmanifest`, `sw.js`, App-Symbole in `icons/`).
+Der Lernpfad liegt öffentlich auf GitHub und ist als Website erreichbar, ohne Anmeldung:
 
-**Offener Schritt:** den ganzen Projektordner (Zugangsseite und beide Fächer) bei einem kostenlosen Anbieter hochladen, etwa GitHub Pages oder Netlify. Dann auf dem Tablet die Adresse öffnen und „Zum Home-Bildschirm“ wählen. Die Seite startet dann wie eine App und funktioniert nach dem ersten Laden auch offline.
-- Die Seite ist dann für jeden mit dem Link erreichbar. Sie enthält keine persönlichen Daten.
-- Dafür ist ein eigenes Konto bei dem Anbieter nötig. Die Entscheidung liegt noch bei Ihnen.
+- **Website:** https://mattneum85-ai.github.io/lernpfad-klasse-7/
+- **Repository (Quelltext und Versionsverlauf):** https://github.com/mattneum85-AI/lernpfad-klasse-7
+
+**Auf dem Tablet:** Die Website im Browser öffnen (Safari auf dem iPad, Chrome unter Android). Dann „Teilen → Zum Home-Bildschirm“ bzw. „App installieren“ wählen. Der Lernpfad startet dann wie eine App und funktioniert nach dem ersten Laden auch offline.
+
+Eine eigene App für iOS oder Android ist nicht nötig. Sie bräuchte Entwicklerkonten bei Apple und Google und würde Kosten und Pflegeaufwand verursachen.
+
+Zum Datenschutz:
+- Die Seiten enthalten keine persönlichen Daten.
+- Der Fortschritt bleibt im Browser des jeweiligen Geräts, Rechner und Tablet haben getrennte Stände.
+- Die Commits laufen über die anonyme GitHub-Adresse (`…@users.noreply.github.com`), nicht über eine private E-Mail-Adresse.
+
+### Änderungen veröffentlichen
+Nach jeder Änderung erst die Einzeldateien bauen, dann hochladen. Die Website aktualisiert sich nach etwa einer Minute.
+```powershell
+powershell -ExecutionPolicy Bypass -File build.ps1
+git add -A
+git commit -m "Kurze Beschreibung der Änderung"
+git push
+```
+Git und GitHub CLI (`gh`) sind auf dem Rechner systemweit installiert. Sie gelten für alle Projekte unter `c:\projects`.
 
 ---
-
 ## 7. Technik (für spätere Änderungen)
 
 ### Dateien
@@ -263,12 +281,12 @@ Ein neues Fach oder Modul folgt demselben Muster. Neue Module erscheinen automat
 | 3 | Offline-Einzeldatei ohne Anmeldung, Arbeitsblatt-Generator mit Lösungsblatt, Übungen „Zum Anfassen“, Vorbereitung als Tablet-App. |
 | 4 | Fundament Klasse 1–4 nach dem Grundschul-Lehrplan (Stand 01.08.2026): 6 Module, 105 neue Aufgabentypen, 19 Übungen zum Anfassen, neue Skizzen. Die 5/6-Module mischen jetzt passende Grundschul-Wiederholung ein. |
 | 5 | Physik nach dem Fachlehrplan 2022: 5 Module Klasse 6, 6 Module Klasse 7/8, 168 Aufgabentypen, 33 Versuche zum Selbermachen, Skizzen. Gemeinsamer Kern für alle Fächer (`gemeinsam/`), Zugangsseite `index.html`. Test: 168 Physik- und 302 Mathe-Aufgabentypen je 300-mal erzeugt, 0 Fehler. |
+| 6 | Quellenübersicht mit geprüften Links (Zugangsseite, Lehrplan-Seiten, Abschnitt 10). Projekt auf GitHub, Website über GitHub Pages für Rechner und Tablet. |
 
 ## 9. Mögliche nächste Schritte
 - Themen 7/8 ergänzen: lineare Funktionen, Pythagoras, Körper, Ähnlichkeit, Baumdiagramme.
 - Mit dem Stoffverteilungsplan der Schule abgleichen und die Reihenfolge der Klasse-7-Module anpassen.
 - Die Gymnasial-Fassung von 2022 mit der Grundlage von 2019 vergleichen und Abweichungen einarbeiten.
-- Tablet-Version hosten (siehe Abschnitt 6).
 - Weitere Fächer im selben Aufbau anlegen, zum Beispiel Biologie oder Chemie.
 - Physik mit dem Stoffverteilungsplan der Schule abgleichen: Welche 7/8-Themen kommen in Klasse 7?
 
