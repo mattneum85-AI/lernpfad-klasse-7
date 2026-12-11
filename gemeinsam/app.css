@@ -196,7 +196,18 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .tk-fig .fg text{stroke:#fff}
 .tk-fig .fg line,.tk-fig .fg polygon{stroke:#111}
 .tk-work{height:22mm;border:1px solid var(--k);background-color:#fff;background-image:linear-gradient(var(--k) .5px,transparent .5px),linear-gradient(90deg,var(--k) .5px,transparent .5px);background-size:5mm 5mm;margin:4px 0 6px}
-.tk-work.w2{height:32mm}
+.tk-work.w0{height:10mm;margin:3px 0 4px}
+.tk-work.w2{height:28mm}
+.tk-k .tk-work.w0.wl2{height:16mm}
+.tk-sec{font-size:15px;margin:10px 0 2px;color:#1d3fc4}
+.tks-k{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:8mm}
+.tk-k{padding:5px 0 6px;font-size:.93em}
+.tk-k .tk-q{margin:2px 0 4px}
+.tk-k .tk-ans{gap:4px 14px;font-size:13px}
+.tk-k .tk-opt{gap:3px 14px}
+.tk-k .ln{min-width:22mm}
+.tk-k .tk-h{gap:6px}
+.tk-k .tk-tag{font-size:11px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .tk-work.w3{height:46mm}
 .tk-ans{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:14px}
 .tk-opt{display:flex;flex-wrap:wrap;gap:6px 22px}
@@ -207,7 +218,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .sols{margin-top:18px;border-top:2px solid #1d3fc4;padding-top:6px;font-size:13px}
 .sols h2{font-size:18px;margin:6px 0}
 .sols ol{padding-left:22px;margin:0;columns:2;column-gap:10mm}
-.sols li{break-inside:avoid;margin-bottom:6px}
+.sols li{break-inside:avoid;margin-bottom:4px}
 @media print{
 .ill{break-inside:avoid}
 .quellen a::after,.lpw .src a::after{content:' (' attr(href) ')';font-size:11px;word-break:break-all;color:#444}

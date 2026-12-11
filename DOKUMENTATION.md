@@ -183,9 +183,11 @@ Spätere Kapitel des Buchs (Kohlenwasserstoffe, Alkohole, Nährstoffe, Kunststof
 - **Auswahl:** Themen (mehrere möglich), Stufen, Anzahl (6 bis 20), Wiederholung einmischen, Übung zum Anfassen, Lösungsblatt.
 - **Je Aufgabe:**
   - Nummer und Stufe
-  - Karo-Rechenfeld mit 5-mm-Kästchen, je nach Stufe 22, 32 oder 46 mm hoch
+  - Karo-Rechenfeld mit 5-mm-Kästchen, je nach Stufe 22, 28 oder 46 mm hoch
   - Antwortzeile mit Einheit, bei Auswahlaufgaben Ankreuzkästchen
   - Kästchen „☐ richtig“ zum Selbstabhaken
+- **Umfang:** 6 bis 60 Aufgaben. Gleiche Aufgaben werden nach Möglichkeit nicht doppelt gestellt.
+- **Platzsparend (Häkchen, voreingestellt):** Kurze Aufgaben stehen zuerst unter „Kurz und knapp“ in zwei Spalten. Ankreuzaufgaben haben dort kein Rechenfeld, kurze Rechenaufgaben ein kleines (10 mm, bei ★★ 16 mm). Kurz sind Ankreuzaufgaben, ★-Aufgaben mit höchstens zwei Antworten und ★★-Aufgaben mit einer Antwort und sehr kurzem Text, jeweils ohne Bild und ohne Tabelle. Danach folgen „Mit Rechenweg“ die übrigen Aufgaben; die Nummern laufen durch.
 - **Kopf des Blatts:** Name und Datum.
 - **Fuß des Blatts:** „Geschafft“-Kästchen und „Am schwersten fand ich Aufgabe ___“.
 - **Lösungsblatt:** Es steht auf einer eigenen Seite, zweispaltig, mit vollständigen Lösungswegen zum Korrigieren mit dem Rotstift.
@@ -339,6 +341,7 @@ Ein neues Fach oder Modul folgt demselben Muster. Neue Module erscheinen automat
 | 12 | Fehler „·“ als Trennzeichen: An über 20 Stellen in allen Fächern stand ein Malpunkt zwischen zwei Gleichungen (z. B. „1 km = 1 000 m · 1 m = …“, „u = 2a + 2b · A = a · b“). Ersetzt durch Zeilenumbruch oder Semikolon; „·“ steht jetzt nur noch für echte Produkte. Außerdem: Fußballfeld ≈ 70 a statt 1 ha (Widerspruch zur Aufgabe), Messgeräte-Bild in Physik verbreitert. |
 | 13 | Chemie mit dem Schulbuch-Inhaltsverzeichnis abgeglichen: Löslichkeit, Entsorgen, Element/Verbindung, Elementfamilien, Trinkwasser und Kläranlage, Vom Erz zum Metall (Vorgriff). Jetzt 182 Aufgabentypen, 0 Fehler. Der Ordner `share/` mit privaten Unterlagen ist von Git ausgeschlossen. |
 | 14 | Mathe und Physik mit den Schulbuch-Inhaltsverzeichnissen abgeglichen. Mathe: neues Modul Körperdarstellung (Körper, Netze, Schrägbilder, Zweitafelbilder, zusammengesetzte Körper), jetzt 362 Aufgabentypen. Physik: `buch.js` mit Trägheit, Energieformen, Sicherungen, Luftdruck und Wetter, U-Boot, Gasgesetz, Sensoren und Hausinstallation, jetzt 250 Aufgabentypen. Test: 0 Fehler. Offline-Speicher `lernpfad7-v12`. |
+| 15 | Arbeitsblatt: bis zu 60 Aufgaben statt 20, kurze Aufgaben platzsparend in zwei Spalten, keine doppelten Aufgaben. Test mit 60 Aufgaben aus allen Stufen in allen drei Fächern: 0 Fehler. Offline-Speicher `lernpfad7-v13`. |
 
 ## 9. Mögliche nächste Schritte
 - Themen 7/8 ergänzen: lineare Funktionen, Pythagoras, Körperberechnung, Ähnlichkeit, Baumdiagramme.
