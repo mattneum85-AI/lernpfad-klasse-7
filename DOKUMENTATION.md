@@ -67,7 +67,7 @@ Neue Skizzen dafür: Zahlenmauer, Rechendreieck, Karogitter mit Kästchenfiguren
 
 | Modul | Lehrplan-Kompetenzschwerpunkt | Baut auf | Aufgabentypen | Zum Anfassen |
 |---|---|---|---|---|
-| Rationale Zahlen und Wurzeln | Rationale Zahlen und Wurzeln | Brüche, Teilbarkeit, Daten | 9 / 9 / 8 | 3 |
+| Rationale Zahlen und Wurzeln | Rationale Zahlen und Wurzeln | Brüche, Teilbarkeit, Daten | 10 / 13 / 11 | 3 |
 | Terme und Variablen | Arbeiten mit Variablen | Rationale Zahlen, Teilbarkeit, Gleichungen 5/6 | 5 / 7 / 7 | 2 |
 | Gleichungen und Ungleichungen | Gleichungen und Ungleichungen | Terme, Gleichungen 5/6, Rationale Zahlen, Brüche | 4 / 8 / 9 | 2 |
 | Prozent- und Zinsrechnung | Prozentrechnung | Brüche, Zuordnungen, Gleichungen 5/6 | 6 / 8 / 8 | 3 |
@@ -75,7 +75,7 @@ Neue Skizzen dafür: Zahlenmauer, Rechendreieck, Karogitter mit Kästchenfiguren
 | Kreise | Kreise | Fläche & Volumen, Winkel, Dreiecke, Größen | 4 / 7 / 6 | 3 |
 | Körperdarstellung | Körperdarstellung | Fläche & Volumen, Kreise | 5 / 5 / 5 | 4 |
 
-**Insgesamt:** 362 Aufgabentypen und 63 Übungen zum Anfassen.
+**Insgesamt:** 370 Aufgabentypen und 63 Übungen zum Anfassen.
 
 **Abgleich mit dem Schulbuch** (Fundamente der Mathematik 7, Cornelsen, ISBN 978-3-06-009189-8): Verglichen wurden nur die Überschriften im Inhaltsverzeichnis, Texte wurden nicht übernommen. Prozente, rationale Zahlen, Terme, Gleichungen, Kreise (mit Thales, Sektor, Ring) und Zufall (mit Simulation) waren schon abgedeckt. Es fehlte das Buchkapitel „Körper“. Dafür gibt es jetzt das Modul **Körperdarstellung** (`mathe/js/koerper7.js`): Körper und ihre Eigenschaften, Netze, Schrägbilder (45°, Tiefe halbiert), Zweitafelbilder (Grund- und Aufriss), zusammengesetzte Körper, Streifzug Zentralprojektion. Dazu 4 eigene Bilder, 15 Aufgabentypen und 4 Bastelübungen (Netze falten, Papprolle, Taschenlampe, Würfelbauten).
 
@@ -342,6 +342,7 @@ Ein neues Fach oder Modul folgt demselben Muster. Neue Module erscheinen automat
 | 13 | Chemie mit dem Schulbuch-Inhaltsverzeichnis abgeglichen: Löslichkeit, Entsorgen, Element/Verbindung, Elementfamilien, Trinkwasser und Kläranlage, Vom Erz zum Metall (Vorgriff). Jetzt 182 Aufgabentypen, 0 Fehler. Der Ordner `share/` mit privaten Unterlagen ist von Git ausgeschlossen. |
 | 14 | Mathe und Physik mit den Schulbuch-Inhaltsverzeichnissen abgeglichen. Mathe: neues Modul Körperdarstellung (Körper, Netze, Schrägbilder, Zweitafelbilder, zusammengesetzte Körper), jetzt 362 Aufgabentypen. Physik: `buch.js` mit Trägheit, Energieformen, Sicherungen, Luftdruck und Wetter, U-Boot, Gasgesetz, Sensoren und Hausinstallation, jetzt 250 Aufgabentypen. Test: 0 Fehler. Offline-Speicher `lernpfad7-v12`. |
 | 15 | Arbeitsblatt: bis zu 60 Aufgaben statt 20, kurze Aufgaben platzsparend in zwei Spalten, keine doppelten Aufgaben. Test mit 60 Aufgaben aus allen Stufen in allen drei Fächern: 0 Fehler. Offline-Speicher `lernpfad7-v13`. |
+| 16 | Rationale Zahlen: neuer Abschnitt „Verkettete Aufgaben geschickt lösen“ mit 6 Rechenvorteilen (Minusklammer, Gegenzahlen, Partner zu runden Zahlen, Faktor-Paare, Ausklammern, Vorzeichen zuerst) und 2 Beispielen. 8 neue Aufgabentypen mit mehreren und verschachtelten Klammern, auch mit Brüchen und Dezimalzahlen gemischt. Mathe jetzt 370 Aufgabentypen, 0 Fehler. Offline-Speicher `lernpfad7-v14`. |
 
 ## 9. Mögliche nächste Schritte
 - Themen 7/8 ergänzen: lineare Funktionen, Pythagoras, Körperberechnung, Ähnlichkeit, Baumdiagramme.

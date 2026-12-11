@@ -146,6 +146,62 @@ auf('rationale-zahlen', {
         const a = nz(-9, 9), b = R(11, 97), c = (Math.ceil(b / 10) * 10) - b || 10; return T(`Berechne geschickt: ${P(a)} · ${b} + ${P(a)} · ${c}`, [A.num(a * (b + c))], `Distributivgesetz: ${P(a)} · (${b} + ${c}) = ${P(a)} · ${b + c} = <b>${N(a * (b + c))}</b>.`, 'Klammere den gemeinsamen Faktor aus.'); }],
 });
 
+/* ---- Rationale Zahlen: verkettete Aufgaben mit mehreren Klammern ---- */
+neu('rationale-zahlen', 'Potenzen', `<h3>Verkettete Aufgaben geschickt lösen</h3>
+<p>Lange Aufgaben mit mehreren Klammern sehen schwer aus. Oft werden sie leicht, wenn man <b>nicht stur von links nach rechts</b> rechnet, sondern erst schaut, welche Zahlen gut zusammenpassen.</p>
+<table class="t"><tr><td><b>1. Minusklammer auflösen</b></td><td>Steht ein Minus vor der Klammer, kehren sich alle Vorzeichen in der Klammer um.</td><td>−(−4,25 − 1,4) = +4,25 + 1,4</td></tr>
+<tr><td><b>2. Gegenzahlen suchen</b></td><td>Eine Zahl und ihre Gegenzahl ergeben zusammen 0.</td><td>(−37) + 58 + 37 = 58</td></tr>
+<tr><td><b>3. Partner zu runden Zahlen</b></td><td>Summanden so ordnen, dass ganze oder runde Zahlen entstehen.</td><td>3,6 + 1,4 = 5<br>¼ + ¾ = 1</td></tr>
+<tr><td><b>4. Faktor-Paare</b></td><td>Faktoren so ordnen, dass 10, 100 oder 1 entsteht.</td><td>4 · 25 = 100<br>8 · 1,25 = 10<br>5 · 0,2 = 1</td></tr>
+<tr><td><b>5. Ausklammern</b></td><td>Kommt derselbe Faktor mehrmals vor, klammert man ihn aus.</td><td>(−7) · 18,3 + (−7) · 1,7 = (−7) · 20</td></tr>
+<tr><td><b>6. Vorzeichen zuerst</b></td><td>Bei Produkten zuerst die Minuszeichen zählen: gerade Anzahl → plus, ungerade Anzahl → minus.</td><td>(−2) · (−5) · (−3): 3 Minus → negativ</td></tr></table>
+<div class="merk"><b>Beispiel 1:</b> (3,6 + (−7,25)) − (−4,25 − 1,4)<br>
+Minusklammer auflösen: = 3,6 + (−7,25) + 4,25 + 1,4<br>
+Partner suchen: = (3,6 + 1,4) + (−7,25 + 4,25)<br>
+= 5 + (−3) = <b>2</b></div>
+<div class="merk"><b>Beispiel 2:</b> [(−4) · 17] · [(−2,5) · (−3)]<br>
+Vorzeichen: 3 Minuszeichen → das Ergebnis ist negativ.<br>
+Umordnen: 4 · 2,5 = 10 und 17 · 3 = 51<br>
+Ergebnis: −10 · 51 = <b>−510</b></div>
+<p><b>Tipp:</b> Erst die ganze Aufgabe ansehen, dann Partner mit dem Bleistift verbinden oder in derselben Farbe unterstreichen, und erst dann rechnen.</p>`);
+const RV_PAAR = [[4, 2.5], [8, 1.25], [5, 0.2], [25, 0.4], [2, 0.5], [125, 0.08], [4, 25], [2, 5], [8, 125]];
+const vz = n => n % 2 ? 'ungerade Anzahl → das Ergebnis ist negativ' : 'gerade Anzahl → das Ergebnis ist positiv';
+const rd = x => LP.round(x, 4);
+auf('rationale-zahlen', {
+  1: [() => {
+    if (Math.random() < .5) { const a = R(13, 89), b = R(12, 79);
+      return T(`Rechne geschickt: (${N(-a)} + ${b}) + ${a}`, [A.num(b)], `Umordnen (Assoziativ- und Kommutativgesetz):<br>(${N(-a)} + ${a}) + ${b} = 0 + ${b} = <b>${b}</b>`, `Suche die Gegenzahl von ${N(-a)}.`); }
+    const [x, y] = pick(RV_PAAR.filter(p => Number.isInteger(p[1]))), c = R(3, 19), sx = pick([1, -1]), sy = -sx, v = -x * y * c;
+    return T(`Rechne geschickt: ${P(sx * x)} · ${c} · ${P(sy * y)}`, [A.num(v)], `Vorzeichen: 1 Minuszeichen → negativ.<br>Faktoren tauschen: ${x} · ${y} = ${x * y}, dann ${N(x * y)} · ${c} = ${N(x * y * c)}.<br>Ergebnis: <b>${N(v)}</b>`, 'Welche zwei Faktoren ergeben zusammen eine runde Zahl?'); }],
+  2: [// Gegenzahlen in zwei Klammern
+    () => { const a = R(13, 89), b = R(12, 79), c = R(11, 69), v = b - c, z = Math.random() < .5;
+      return T(`Rechne geschickt: (${N(-a)} + ${b}) + (${z ? `${a} + ${P(-c)}` : `${P(-c)} + ${a}`})`, [A.num(v)], `Klammern weglassen und umordnen:<br>(${N(-a)} + ${a}) + (${b} + ${P(-c)})<br>= 0 + ${P(v)} = <b>${N(v)}</b>`, `${N(-a)} und ${a} sind Gegenzahlen.`); },
+    // Minusklammer und Dezimal-Partner
+    () => { let t1; do t1 = R(11, 59) / 10; while (Number.isInteger(t1)); const i1 = Math.ceil(t1) + R(0, 3), t4 = rd(i1 - t1);
+      let t2; do t2 = -rd(R(41, 179) * 5 / 100); while (Number.isInteger(t2));
+      const k = R(1, Math.floor(-t2) - 1), u = rd(t2 + k), v = rd(t1 + t2 - u + t4);
+      return T(`Rechne geschickt: (${N(t1)} + ${P(t2)}) − (${N(u)} − ${N(t4)})`, [A.num(v)], `Minusklammer auflösen (Vorzeichen umkehren):<br>= ${N(t1)} + ${P(t2)} + ${N(-u)} + ${N(t4)}<br>Partner suchen: (${N(t1)} + ${N(t4)}) + (${P(t2)} + ${N(-u)})<br>= ${N(i1)} + ${P(-k)} = <b>${N(v)}</b>`, 'Erst die Minusklammer auflösen. Welche Dezimalzahlen ergeben zusammen eine ganze Zahl?'); },
+    // Produktkette mit Faktor-Paaren
+    () => { const [x, y] = pick(RV_PAAR), c = R(3, 19), d = R(2, 9), s = [pick([1, -1]), pick([1, -1]), pick([1, -1]), pick([1, -1])], m = s.filter(e => e < 0).length, v = rd(s[0] * s[1] * s[2] * s[3] * x * y * c * d);
+      return T(`Rechne geschickt: [${P(s[0] * x)} · ${P(s[1] * c)}] · [${P(s[2] * y)} · ${P(s[3] * d)}]`, [A.num(v)], `Vorzeichen: ${m} Minuszeichen, ${vz(m)}.<br>Umordnen: ${N(x)} · ${N(y)} = ${N(x * y)} und ${c} · ${d} = ${c * d}<br>${N(x * y)} · ${c * d} = ${N(Math.abs(v))}, also <b>${N(v)}</b>`, 'Zuerst die Minuszeichen zählen, dann die Faktoren paarweise sortieren.'); },
+    // Ausklammern über zwei Klammern
+    () => { let a; do a = nz(-9, 9); while (Math.abs(a) === 1);
+      let x; do x = R(11, 189) / 10; while (Number.isInteger(x)); const S = Math.ceil((x + 1) / 10) * 10, y = rd(S - x), s = R(2, 9), v = a * S;
+      return T(`Rechne geschickt: ${P(a)} · (${N(x)} − ${s}) + ${P(a)} · (${N(y)} + ${s})`, [A.num(v)], `${P(a)} kommt in beiden Produkten vor, also ausklammern:<br>${P(a)} · (${N(x)} − ${s} + ${N(y)} + ${s})<br>−${s} und +${s} heben sich auf; ${N(x)} + ${N(y)} = ${S}.<br>${P(a)} · ${S} = <b>${N(v)}</b>`, 'Klammere den gemeinsamen Faktor aus und suche Partner in der großen Klammer.'); }],
+  3: [// Brüche und Dezimalzahlen gemischt
+    () => { const q = pick([4, 5, 8]); let p; do p = R(1, q - 1); while (gcd(p, q) !== 1);
+      const t = R(1, 9), n1 = R(1, 4), n2 = R(0, 3), d1 = rd(n1 + t / 10), d2 = rd(n2 + t / 10), v = 1 - n1 + n2;
+      return T(`Rechne geschickt: (${F(p, q)} − ${N(d1)}) − (${F(-(q - p), q)} − ${N(d2)})`, [A.num(v)], `Minusklammer auflösen:<br>= ${F(p, q)} − ${N(d1)} + ${F(q - p, q)} + ${N(d2)}<br>Partner suchen: (${F(p, q)} + ${F(q - p, q)}) + (${N(d2)} − ${N(d1)})<br>= 1 + ${P(n2 - n1)} = <b>${N(v)}</b>`, 'Brüche zu Brüchen, Dezimalzahlen zu Dezimalzahlen. Was ergeben die beiden Brüche zusammen?'); },
+    // Ausklammern mit drei Produkten und Bruch als Faktor
+    () => { const q = pick([4, 5, 8]); let p; do p = R(1, q - 1); while (gcd(p, q) !== 1);
+      const k = q === 8 ? R(1, 2) : R(1, 3), S = q * k; let x; do x = R(11, S * 10 - 11) / 10; while (Number.isInteger(x));
+      let z; do z = R(1, 29) / 10; while (Number.isInteger(z)); const y = rd(S - x + z), v = -p * k, f = LP.FP(-p, q);
+      return T(`Rechne geschickt: ${f} · ${N(x)} + ${f} · ${N(y)} − ${f} · ${N(z)}`, [A.num(v)], `Den gemeinsamen Faktor ${f} ausklammern:<br>${f} · (${N(x)} + ${N(y)} − ${N(z)})<br>In der Klammer: ${N(x)} + ${N(y)} − ${N(z)} = ${S}<br>${f} · ${S} = <b>${N(v)}</b>`, `Alle drei Produkte haben den Faktor ${f}.`); },
+    // verschachtelte Klammern
+    () => { const a = R(23, 97); let b; do b = R(11, 289) / 10; while (Number.isInteger(b)); const S = Math.ceil(b / 10) * 10 + 10 * R(0, 2), c = rd(S - b), v = -S;
+      return T(`Rechne geschickt: ${N(-a)} + [${P(-b)} − (${N(-a)} + ${N(c)})]`, [A.num(v)], `Innere Klammer auflösen (Minus davor):<br>${N(-a)} + [${P(-b)} + ${a} − ${N(c)}]<br>Eckige Klammer weglassen, Gegenzahlen suchen: ${N(-a)} + ${a} = 0<br>Rest: ${N(-b)} − ${N(c)} = −(${N(b)} + ${N(c)}) = <b>${N(v)}</b>`, `Löse die Klammern von innen nach außen auf. Wo steckt die Gegenzahl von ${N(-a)}?`); }],
+});
+
 /* ---- Terme ---- */
 neu('terme', null, `<h3>Mit Variablen beschreiben und beweisen</h3>
 <p>Mit Variablen kann man Aussagen für <b>alle</b> Zahlen beschreiben und beweisen – Beispiele mit Zahlen zeigen nur einzelne Fälle.</p>
