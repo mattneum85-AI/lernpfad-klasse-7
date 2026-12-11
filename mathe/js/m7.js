@@ -78,7 +78,7 @@ sum: `
 <h3>Binomische Formeln</h3>
 <table class="t"><tr><td>1.</td><td>(a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup></td></tr><tr><td>2.</td><td>(a − b)<sup>2</sup> = a<sup>2</sup> − 2ab + b<sup>2</sup></td></tr><tr><td>3.</td><td>(a + b)(a − b) = a<sup>2</sup> − b<sup>2</sup></td></tr></table>
 <p class="cap">Eingabe in den Aufgaben: x² als x^2 schreiben, das Malzeichen darf fehlen (3x, 2xy).</p>
-<div class="fehl"><b>Typische Fehler:</b> (x + 3)<sup>2</sup> = x<sup>2</sup> + 9 · bei −(2x − 3) nur das erste Vorzeichen umdrehen · 3x + 2 = 5x.</div>`,
+<div class="fehl"><b>Typische Fehler:</b> (x + 3)<sup>2</sup> = x<sup>2</sup> + 9 · bei −(2x − 3) nur das erste Vorzeichen umdrehen; 3x + 2 = 5x rechnen.</div>`,
 gens: {
 1: [
 () => { if (Math.random() < .5) { const a = nz(-9, 9), b = nz(-20, 20), x = nz(-6, 6), v = a * x + b; return T(`Berechne den Termwert von ${poly([[a, 'x'], [b, '']])} für x = ${N(x)}.`, [A.num(v)], `${N(a)} · ${P(x)} ${b < 0 ? '−' : '+'} ${Math.abs(b)} = ${N(a * x)} ${b < 0 ? '−' : '+'} ${Math.abs(b)} = <b>${N(v)}</b>`, 'Setze die Zahl in Klammern ein.'); }
@@ -129,7 +129,7 @@ sum: `
 <p><b>Inhaltlich lösen</b> (auch nichtlineare Gleichungen): 2<sup>k</sup> = 8 → k = 3 · x<sup>2</sup> = 49 → x = 7 oder x = −7 · √x = 3 → x = 9. <b>Steht x im Nenner</b>, zuerst mit dem Nenner multiplizieren: ${F(12, 'x')} = 3 → 12 = 3x → x = 4 (x ≠ 0).</p>
 <p><b>Betragsgleichung:</b> |x + 2| = 4 → x + 2 = 4 oder x + 2 = −4 → L = {2; −6}.</p>
 <h3>Textaufgaben</h3>
-<p>1. Variable festlegen (x = …) · 2. Gleichung aufstellen · 3. lösen · 4. Probe am Text · 5. Antwortsatz.</p>
+<p>1. Variable festlegen (x = …), 2. Gleichung aufstellen, 3. lösen, 4. Probe am Text, 5. Antwortsatz.</p>
 <div class="fehl"><b>Typische Fehler:</b> nur eine Seite umformen · bei Ungleichungen das Zeichen nicht umdrehen · beim Ausmultiplizieren ein Glied vergessen.</div>`,
 gens: {
 1: [

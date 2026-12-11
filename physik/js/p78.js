@@ -232,7 +232,7 @@ sum: `
 <div class="merk"><b>Archimedisches Gesetz:</b> Ein eingetauchter Körper erfährt eine Auftriebskraft, die so groß ist wie die Gewichtskraft der verdrängten Flüssigkeit: F<sub>A</sub> = ρ<sub>Fl</sub> · g · V.</div>
 <table class="t"><tr><td>ρ<sub>Körper</sub> &gt; ρ<sub>Flüssigkeit</sub></td><td>sinkt</td></tr><tr><td>ρ<sub>Körper</sub> = ρ<sub>Flüssigkeit</sub></td><td>schwebt</td></tr><tr><td>ρ<sub>Körper</sub> &lt; ρ<sub>Flüssigkeit</sub></td><td>steigt auf und schwimmt</td></tr></table>
 <p>Ein Schiff aus Stahl schwimmt, weil es mit der eingeschlossenen Luft im Mittel eine kleinere Dichte als Wasser hat. Ein Ballon steigt, wenn seine Gesamtdichte kleiner ist als die der Luft. Tragflächen erzeugen in strömender Luft <b>dynamischen Auftrieb</b>.</p>
-<div class="fehl"><b>Typische Fehler:</b> cm² nicht in m² umrechnen (1 m² = 10 000 cm²) · Dichte des Körpers und der Flüssigkeit vertauschen · glauben, nur leichte Körper hätten Auftrieb.</div>`,
+<div class="fehl"><b>Typische Fehler:</b> cm² nicht in m² umrechnen (1 m² = 10 000 cm²); Dichte des Körpers und der Flüssigkeit vertauschen · glauben, nur leichte Körper hätten Auftrieb.</div>`,
 gens: {
 1: [
 () => { const F = R(10, 200) * 10, A0 = pick([.01, .02, .05, .1, .2, .25, .5]); return T(`Eine Kraft von ${N(F)} N wirkt gleichmäßig auf eine Fläche von ${N(A0)} m². Wie groß ist der Druck?`, [ap(F / A0, 'Pa', 0)], `p = F : A = ${N(F)} N : ${N(A0)} m² = <b>${N(round(F / A0, 0))} Pa</b>`, 'Druck = Kraft geteilt durch Fläche.'); },

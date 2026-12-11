@@ -89,7 +89,7 @@ sum: `
 <p>Rechnen mit Potenzen: 10⁴ · 10³ = 10⁷ (Hochzahlen addieren), 10⁷ : 10³ = 10⁴ (subtrahieren).</p>
 <h3>Diagramme lesen</h3>
 <p>Erhitzt man Eis gleichmäßig, steigt die Temperatur nicht immer: Während das Eis schmilzt (bei 0 °C) und während das Wasser siedet (bei 100 °C), bleibt sie gleich. Die zugeführte Wärme wird dann gebraucht, um die Teilchen voneinander zu lösen. Waagerechte Abschnitte in einer Erhitzungskurve zeigen also <b>Zustandsänderungen</b>.</p>
-<div class="fehl"><b>Typische Fehler:</b> 1 l = 100 ml rechnen · bei Dichte m und V vertauschen · bei negativen Temperaturen „größer“ und „kleiner“ verwechseln (−183 °C ist wärmer als −218 °C) · Prozent vom falschen Ganzen nehmen · 10⁻³ für eine negative Zahl halten (es ist 0,001).</div>`,
+<div class="fehl"><b>Typische Fehler:</b> 1 l = 100 ml rechnen · bei Dichte m und V vertauschen · bei negativen Temperaturen „größer“ und „kleiner“ verwechseln (−183 °C ist wärmer als −218 °C); Prozent vom falschen Ganzen nehmen; 10⁻³ für eine negative Zahl halten (es ist 0,001).</div>`,
 gens: {
 1: [
 () => { const c = pick([['kg', 'g', 1000], ['g', 'mg', 1000], ['l', 'ml', 1000], ['l', 'cm³', 1000], ['ml', 'cm³', 1]]), v = c[2] === 1 ? R(5, 250) : pick([R(2, 95) / 10, R(2, 20)]), up = Math.random() < .5;
@@ -233,7 +233,7 @@ sum: `
 <h3>Das Periodensystem der Elemente</h3>
 <div class="merk">Im PSE stehen die Elemente nach steigender <b>Ordnungszahl</b>. Die <b>Periode</b> (Zeile) gibt die Zahl der besetzten Energieniveaus an. Die <b>Hauptgruppe</b> (Spalte) gibt die Zahl der Valenzelektronen an: Gruppe 1 → 1, Gruppe 2 → 2, Gruppe 13 → 3 … Gruppe 18 → 8.</div>
 <p>Viele Schulbücher zählen die Hauptgruppen auch römisch: I, II, III … VIII. Gruppe 13 ist dann die III. Hauptgruppe, Gruppe 17 die VII.</p>
-<p><b>Gruppennamen:</b> 1 Alkalimetalle · 2 Erdalkalimetalle · 14 Kohlenstoffgruppe · 15 Stickstoffgruppe · 16 Chalkogene · 17 Halogene · 18 Edelgase. Elemente einer Gruppe haben ähnliche Eigenschaften, weil sie gleich viele Valenzelektronen haben.</p>
+<p><b>Gruppennamen:</b> Gruppe 1: Alkalimetalle; 2: Erdalkalimetalle; 14: Kohlenstoffgruppe; 15: Stickstoffgruppe; 16: Chalkogene; 17: Halogene; 18: Edelgase. Elemente einer Gruppe haben ähnliche Eigenschaften, weil sie gleich viele Valenzelektronen haben.</p>
 <p><b>Metalle</b> stehen links und in der Mitte, <b>Nichtmetalle</b> rechts oben, <b>Halbmetalle</b> (Bor, Silicium …) an der Treppe dazwischen. Wasserstoff steht in Gruppe 1, ist aber ein Nichtmetall.</p>
 <div class="bsp"><b>Lesebeispiel:</b> Chlor steht in Periode 3, Gruppe 17. Also: 3 besetzte Niveaus, 7 Valenzelektronen, Ordnungszahl 17 → 17 Protonen, 17 Elektronen, verteilt 2 – 8 – 7.</div>
 <h3>Metallbindung und Metallgitter</h3>
@@ -340,7 +340,7 @@ sum: `
 <h3>Luftschadstoffe</h3>
 <table class="t"><tr><td><b>Stoff</b></td><td><b>woher?</b></td><td><b>Wirkung</b></td></tr>${SCHAD.map(s => `<tr><td>${s[0]}</td><td>${s[1]}</td><td>${s[2]}</td></tr>`).join('')}</table>
 <p>Gegenmaßnahmen: Katalysator und Filter im Auto, Rauchgasentschwefelung in Kraftwerken, weniger Verbrennung durch Bus, Bahn, Rad und erneuerbare Energien.</p>
-<div class="fehl"><b>Typische Fehler:</b> Sauerstoff in Gleichungen als O statt O₂ schreiben · zum Ausgleichen den Index ändern (MgO₂) · „Luft besteht hauptsächlich aus Sauerstoff“ · Glimmspan- und Kalkwasserprobe verwechseln · Fettbrand mit Wasser löschen · 3 O₂ als 3 Atome zählen · glauben, bei der Verbrennung „verschwinde“ Masse.</div>`,
+<div class="fehl"><b>Typische Fehler:</b> Sauerstoff in Gleichungen als O statt O₂ schreiben · zum Ausgleichen den Index ändern (MgO₂) · „Luft besteht hauptsächlich aus Sauerstoff“ · Glimmspan- und Kalkwasserprobe verwechseln · Fettbrand mit Wasser löschen; 3 O₂ als 3 Atome zählen · glauben, bei der Verbrennung „verschwinde“ Masse.</div>`,
 gens: {
 1: [
 () => { const g = pick(LUFT); return T(`Wie viel Prozent der Luft sind ${g[0]}?`, CH(N(g[2]) + ' %', LUFT.map(x => N(x[2]) + ' %').concat(['50 %', '1 %'])), `${g[0]}: etwa <b>${N(g[2])} %</b>.`, 'Merke: 78 – 21 – knapp 1 – 0,04.'); },
@@ -424,7 +424,7 @@ sum: `
 <h3>Wasser als Ressource</h3>
 <p>Etwa 71 % der Erdoberfläche sind mit Wasser bedeckt, aber 97 % davon sind Salzwasser. Vom Süßwasser ist das meiste in Eis gebunden – weniger als 1 % des gesamten Wassers ist leicht nutzbar. In Deutschland verbraucht jeder Mensch etwa <b>125 l</b> am Tag direkt. Viel mehr steckt als <b>virtuelles Wasser</b> in Produkten (ökologischer Fußabdruck):</p>
 <table class="t"><tr><td><b>Produkt</b></td><td><b>Wasser zur Herstellung</b></td></tr>${WASSERFUSS.map(w => `<tr><td>${w[0]}</td><td>etwa ${N(w[1])} l</td></tr>`).join('')}</table>
-<div class="fehl"><b>Typische Fehler:</b> Wasserstoff und Sauerstoff im Verhältnis 1 : 2 statt 2 : 1 · Q<sub>p</sub> &lt; 0 für endotherm halten · beim Ion die Protonenzahl ändern · „Na⁺ hat ein Elektron mehr“ (es hat eins weniger) · „festes Salz leitet“ · Molekül und Ion verwechseln (SO₄²⁻ ist ein Ion) · Stoff- und Teilchenebene vermischen.</div>`,
+<div class="fehl"><b>Typische Fehler:</b> Wasserstoff und Sauerstoff im Verhältnis 1 : 2 statt 2 : 1; Q<sub>p</sub> &lt; 0 für endotherm halten · beim Ion die Protonenzahl ändern · „Na⁺ hat ein Elektron mehr“ (es hat eins weniger) · „festes Salz leitet“ · Molekül und Ion verwechseln (SO₄²⁻ ist ein Ion) · Stoff- und Teilchenebene vermischen.</div>`,
 gens: {
 1: [
 () => { const v = pick([5, 8, 10, 12, 15, 20, 30]), w = pick(['H', 'O']); return w === 'H' ? T(`Bei der Wasserzerlegung entstehen ${v} ml Sauerstoff. Wie viel Wasserstoff entsteht gleichzeitig?`, [ap(2 * v, 'ml', 0)], `Wasserstoff : Sauerstoff = 2 : 1 → <b>${2 * v} ml</b>`, 'Doppelt so viel Wasserstoff wie Sauerstoff – wie in H₂O.', CF('hofmann')) : T(`Bei der Wasserzerlegung entstehen ${2 * v} ml Wasserstoff. Wie viel Sauerstoff entsteht gleichzeitig?`, [ap(v, 'ml', 0)], `2 : 1 → <b>${v} ml</b> Sauerstoff`, 'Halb so viel Sauerstoff wie Wasserstoff.', CF('hofmann')); },

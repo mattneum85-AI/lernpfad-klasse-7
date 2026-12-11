@@ -135,11 +135,19 @@ Insgesamt 11 Module mit 234 Aufgabentypen und Skizzen: Spiegel, Diagramme, Linse
 | Neutralisation & Salze | Neutralisation als eine Salzbildungsreaktion erläutern | Neutralisation, Salzformeln, Salzbildung, Salz in der Region (Halle, Bad Dürrenberg, Schönebeck, Staßfurt) |
 | Systematik & Nachweise | Säuren, Basen und Salze vergleichen und systematisieren | genetische Reihen, Nachweisreaktionen, Vergleich der Stoffklassen, Umwelt |
 
-Insgesamt 9 Module mit **163 Aufgabentypen**, **38 Bildern im Merkwissen** und 14 Aufgabenskizzen (GHS, PSE, Atom, Gitter, Branddreieck, Hofmann, Energiediagramm, pH, NaCl-Gitter, Nachweise u. a.). Formeln werden als Auswahl abgefragt, Gleichungen mit einem Zahlenfeld je Stoff ausgeglichen. Zu jedem Modul gibt es **Versuche zum Selbermachen** mit Küchenmitteln, z. B. Rotkohl-Indikator, Chromatografie mit Kaffeefilter, Kristalle züchten. Versuche mit Hitze oder Strom nur mit einem Erwachsenen. Bei der Elektrolyse wird Natron verwendet, kein Kochsalz, weil dabei Chlor entstehen kann.
+Insgesamt 9 Module mit **182 Aufgabentypen**, **38 Bildern im Merkwissen** und 14 Aufgabenskizzen (GHS, PSE, Atom, Gitter, Branddreieck, Hofmann, Energiediagramm, pH, NaCl-Gitter, Nachweise u. a.). Formeln werden als Auswahl abgefragt, Gleichungen mit einem Zahlenfeld je Stoff ausgeglichen. Zu jedem Modul gibt es **Versuche zum Selbermachen** mit Küchenmitteln, z. B. Rotkohl-Indikator, Chromatografie mit Kaffeefilter, Kristalle züchten. Versuche mit Hitze oder Strom nur mit einem Erwachsenen. Bei der Elektrolyse wird Natron verwendet, kein Kochsalz, weil dabei Chlor entstehen kann.
 
 **Vorgriffe** sind vereinfacht und als „Vorgriff“ markiert, ohne neue Formelgrößen: H₃O⁺, Katalysator, Faktor 10 je pH-Stufe.
 
-**Abgleich mit frustfrei-lernen.de** ([Chemie-Übersicht](https://www.frustfrei-lernen.de/chemie/chemie-uebersicht.html)): Chemie ist dort nicht nach Klassen sortiert, und eigene Seiten für Klasse 7/8 gibt es nicht. Die Grundlagen-Themen dort (Atombau, PSE, Trennverfahren, Luft, exotherm/endotherm, Mol) sind hier abgedeckt, das Mol nur als Vorgriff über die molare Masse. Alle Aufgaben hier sind selbst geschrieben.
+**Abgleich mit frustfrei-lernen.de** ([Chemie-Übersicht](https://www.frustfrei-lernen.de/chemie/chemie-uebersicht.html)): Chemie ist dort nicht nach Klassen sortiert, und eigene Seiten für Klasse 7/8 gibt es nicht. Die Grundlagen-Themen dort (Atombau, PSE, Trennverfahren, Luft, exotherm/endotherm, Mol) sind hier abgedeckt; Stoffmenge und molare Masse stehen in Sachsen-Anhalt schon im Lehrplan 7/8. Alle Aufgaben hier sind selbst geschrieben.
+
+**Abgleich mit dem Schulbuch** (Chemie heute SI, Gesamtband, Westermann, ISBN 978-3-507-88009-2, für Klasse 7–10; [Inhaltsverzeichnis des Verlags](https://www.westermann.de/artikel/978-3-507-88009-2/Chemie-heute-SI-Aktuelle-Ausgabe-Gesamtband)): Verglichen wurden nur die Kapitelüberschriften, Texte wurden nicht übernommen. Ergänzt in `chemie/js/ergaenzung.js`, mit 19 neuen Aufgabentypen und 3 Versuchen:
+- Stoffe & Labor: Löslichkeit und gesättigte Lösung (mit Rechenaufgaben), sicheres Entsorgen
+- Metalle & Atombau: Element und Verbindung, Elementfamilien (Alkalimetalle, Erdalkalimetalle, Halogene, Edelgase)
+- Luft & Verbrennung: Vom Erz zum Metall – Reduktion, Thermitverfahren, Hochofen, Stahl, Recycling. Das steht laut Lehrplan erst in Klasse 9/10 und ist darum als Vorgriff markiert, ohne Elektronenübergang.
+- Wasser & Ionen: Trinkwasseraufbereitung und Kläranlage
+
+Spätere Kapitel des Buchs (Kohlenwasserstoffe, Alkohole, Nährstoffe, Kunststoffe, Titration, Redox mit Elektronen) gehören zu Klasse 9/10 und fehlen hier bewusst.
 
 ---
 
@@ -255,7 +263,7 @@ learning course/
 └── chemie/
     ├── Chemie-Lernpfad.html   fertige Einzeldatei (wird gebaut)
     ├── index.html
-    └── js/  daten.js (Elemente, Ionen, Salze, Gleichungen, Formel-Helfer LP.CHEM), c7.js (Rüstzeug bis Wasser), c8.js (Säuren bis Systematik), bilder.js (Bilder + Skizzen LP.CF), praxis.js (Versuche), fach.js
+    └── js/  daten.js (Elemente, Ionen, Salze, Gleichungen, Formel-Helfer LP.CHEM), c7.js (Rüstzeug bis Wasser), c8.js (Säuren bis Systematik), bilder.js (Bilder + Skizzen LP.CF), praxis.js (Versuche), ergaenzung.js (Ergänzungen nach dem Schulbuch-Abgleich), fach.js
 ```
 
 Jedes Fach legt in `fach.js` fest:
@@ -315,6 +323,8 @@ Ein neues Fach oder Modul folgt demselben Muster. Neue Module erscheinen automat
 | 9 | Kräfte & Energie vertieft: Hebel in drei Abschnitte geteilt (Begriffe und Lösungsschritte, zweiseitiger Hebel, einseitiger Hebel mit Kraftarm bzw. Lastarm länger). Eigene Abschnitte für Rollen und Flaschenzug (lose Rolle als Hebel erklärt), schiefe Ebene mit Grenzfällen, Goldene Regel mit Vergleichstabelle. Reibung als Vorgriff vereinfacht: ohne Reibungszahl μ, nur Messen mit dem Kraftmesser und Zusammenhänge. Neues Bild „Hebelarten im Vergleich“. Die Kräfte-Aufgaben stehen jetzt im Modul selbst (`p78.js`). 234 Aufgabentypen, 0 Fehler. |
 | 10 | Mathe-Abgleich mit dem Fachlehrplan: 60 selbst gezeichnete Bilder im Merkwissen (vorher 1), 7 Aufgabenskizzen, vertieftes Merkwissen mit 13 neuen Abschnitten (`mathe/js/ergaenzung.js`) und 45 neue Aufgabentypen (jetzt 347). Test: 347 Aufgabentypen, 0 Fehler, alle Bilder platziert. |
 | 11 | Chemie nach dem Fachlehrplan 2022: Rüstzeug-Modul und 8 Module für die Kompetenzschwerpunkte 7/8, 163 Aufgabentypen, 38 Bilder und 14 Skizzen, Versuche mit Küchenmitteln, Lehrplan-Seite mit allen verbindlichen Schülerexperimenten. Karte auf der Zugangsseite, Offline-Speicher `lernpfad7-v9`. Test: 163 Aufgabentypen je 300-mal, 0 Fehler. Alle 54 Reaktionsgleichungen, 36 Neutralisationen und 90 Salzformeln automatisch auf Ausgleich geprüft. |
+| 12 | Fehler „·“ als Trennzeichen: An über 20 Stellen in allen Fächern stand ein Malpunkt zwischen zwei Gleichungen (z. B. „1 km = 1 000 m · 1 m = …“, „u = 2a + 2b · A = a · b“). Ersetzt durch Zeilenumbruch oder Semikolon; „·“ steht jetzt nur noch für echte Produkte. Außerdem: Fußballfeld ≈ 70 a statt 1 ha (Widerspruch zur Aufgabe), Messgeräte-Bild in Physik verbreitert. |
+| 13 | Chemie mit dem Schulbuch-Inhaltsverzeichnis abgeglichen: Löslichkeit, Entsorgen, Element/Verbindung, Elementfamilien, Trinkwasser und Kläranlage, Vom Erz zum Metall (Vorgriff). Jetzt 182 Aufgabentypen, 0 Fehler. Der Ordner `share/` mit privaten Unterlagen ist von Git ausgeschlossen. |
 
 ## 9. Mögliche nächste Schritte
 - Themen 7/8 ergänzen: lineare Funktionen, Pythagoras, Körper, Ähnlichkeit, Baumdiagramme.

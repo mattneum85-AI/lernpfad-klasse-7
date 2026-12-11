@@ -111,7 +111,7 @@ sum: `
 <p><b>Zusatz (Vorgriff):</b> Ein pH-Schritt bedeutet einen Faktor 10. Eine Lösung mit pH 3 enthält zehnmal so viele H⁺-Ionen wie eine mit pH 4. Verdünnt man eine saure Lösung mit der zehnfachen Wassermenge, steigt ihr pH-Wert etwa um 1 – sie bleibt aber sauer.</p>
 <h3>Säuren und Basen im Vergleich</h3>
 <table class="t"><tr><td></td><td><b>saure Lösung</b></td><td><b>basische Lösung</b></td></tr><tr><td>Herstellung</td><td>Nichtmetalloxid + Wasser</td><td>Metalloxid + Wasser</td></tr><tr><td>typisches Ion</td><td>H⁺</td><td>OH⁻</td></tr><tr><td>pH</td><td>unter 7</td><td>über 7</td></tr><tr><td>Universalindikator</td><td>rot bis gelb</td><td>blau bis violett</td></tr><tr><td>Phenolphthalein</td><td>farblos</td><td>pink</td></tr><tr><td>Gefahr</td><td>ätzend</td><td>ätzend</td></tr></table>
-<div class="fehl"><b>Typische Fehler:</b> Klammer vergessen (CaOH₂) · Ca(OH)₂ → Ca²⁺ + OH₂⁻ schreiben (richtig: 2 OH⁻) · „pH 9 ist sauer“ · „Laugen sind harmlos, weil sie nicht sauer sind“ · Metalloxid und Nichtmetalloxid verwechseln · Kupferoxid soll mit Wasser eine Lauge bilden.</div>`,
+<div class="fehl"><b>Typische Fehler:</b> Klammer vergessen (CaOH₂); Ca(OH)₂ → Ca²⁺ + OH₂⁻ schreiben (richtig: 2 OH⁻) · „pH 9 ist sauer“ · „Laugen sind harmlos, weil sie nicht sauer sind“ · Metalloxid und Nichtmetalloxid verwechseln · Kupferoxid soll mit Wasser eine Lauge bilden.</div>`,
 gens: {
 1: [
 () => { const p = pick(PH); return T(`${p[0]} hat etwa den pH-Wert ${N(p[1])}. Ist die Lösung sauer, neutral oder basisch?`, KAT(PHK(p[1]), ['sauer', 'neutral', 'basisch']), `pH ${N(p[1])} ${p[1] < 7 ? '&lt;' : p[1] > 7 ? '&gt;' : '='} 7 → <b>${PHK(p[1])}</b>.`, 'Unter 7 sauer, 7 neutral, über 7 basisch.', CF('ph', p[1])); },
@@ -230,7 +230,7 @@ sum: `
 <p>2 Na + 2 H₂O → 2 NaOH + H₂ · Ca + 2 H₂O → Ca(OH)₂ + H₂</p>
 <h3>Ordnung in die Stoffklassen: genetische Reihen</h3>
 <div class="merk"><b>Nichtmetall → Nichtmetalloxid → Säure</b> (mit Sauerstoff, dann mit Wasser).<br><b>Metall → Metalloxid → Metallhydroxid</b> (mit Sauerstoff, dann mit Wasser).<br>Treffen beide Reihen zusammen, entsteht ein <b>Salz</b>.</div>
-<p>Beispiel <b>Calciumcarbonat</b> (Kalkstein, Kreide, Marmor, Eierschale) – mehrere Wege: Ca(OH)₂ + CO₂ → CaCO₃ + H₂O (Kalkwasser wird trüb) · CaO + CO₂ → CaCO₃ · Fällung aus Calciumchlorid- und Natriumcarbonat-Lösung: CaCl₂ + Na₂CO₃ → CaCO₃↓ + 2 NaCl.</p>
+<p>Beispiel <b>Calciumcarbonat</b> (Kalkstein, Kreide, Marmor, Eierschale) – mehrere Wege:<br>Ca(OH)₂ + CO₂ → CaCO₃ + H₂O (Kalkwasser wird trüb)<br>CaO + CO₂ → CaCO₃<br>Fällung aus Calciumchlorid- und Natriumcarbonat-Lösung: CaCl₂ + Na₂CO₃ → CaCO₃↓ + 2 NaCl.</p>
 <h3>Der technische Kalkkreislauf</h3>
 <table class="t"><tr><td><b>Schritt</b></td><td><b>Gleichung</b></td><td><b>Was passiert</b></td></tr>${KALK.map(x => `<tr><td>${x[0]}</td><td>${fq(x[1])}</td><td>${x[2]}</td></tr>`).join('')}</table>
 <p>Am Ende ist wieder Calciumcarbonat entstanden – ein Kreislauf. Das Brennen ist endotherm, das Löschen stark exotherm.</p>

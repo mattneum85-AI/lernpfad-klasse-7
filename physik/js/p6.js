@@ -88,7 +88,7 @@ sum: `
 <h3>Gut messen</h3>
 <p>Mehrmals messen und den <b>Mittelwert</b> bilden. Sehr kleine oder sehr kurze Dinge vielfach messen: 10 Pendelschwingungen stoppen und durch 10 teilen, einen Stapel aus 200 Blättern messen und durch 200 teilen. Ein Wert, der weit von den anderen abweicht, ist oft ein Messfehler.</p>
 <div class="merk"><b>Variablenkontrolle:</b> Bei einem Versuch ändert man immer nur <b>eine</b> Bedingung und hält alle anderen gleich. Nur so weiß man, was die Wirkung verursacht.</div>
-<div class="fehl"><b>Typische Fehler:</b> Einheit weglassen · 1 m³ = 100 l rechnen · Messwerte unterschiedlicher Einheiten mischen · bei einem Versuch mehrere Dinge gleichzeitig ändern.</div>`,
+<div class="fehl"><b>Typische Fehler:</b> Einheit weglassen; 1 m³ = 100 l rechnen; Messwerte unterschiedlicher Einheiten mischen · bei einem Versuch mehrere Dinge gleichzeitig ändern.</div>`,
 gens: {
 1: [
 () => { const r = pick(GROESSEN); return T(`Welche Einheit gehört zur Größe <b>${r[0]}</b>?`, CH(r[2], GROESSEN.filter(x => x !== r).map(x => x[2]).slice(0, 3)), `${r[0]}: Formelzeichen ${r[1]}, Einheit <b>${r[2]}</b>, gemessen mit ${r[3]}.`, 'Schau in die Tabelle im Merkwissen.'); },

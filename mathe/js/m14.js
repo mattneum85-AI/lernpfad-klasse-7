@@ -69,7 +69,7 @@ sum: `
 <h3>Zahlenmauer und Rechendreieck</h3>
 <p>In der <b>Zahlenmauer</b> ist jeder Stein die Summe der beiden Steine darunter. Im <b>Rechendreieck</b> ist die Zahl außen an einer Seite die Summe der beiden Zahlen innen an dieser Seite.</p>
 <div class="merk"><b>Punkt vor Strich</b>, Klammern zuerst: 4 + 3 · 5 = 4 + 15 = 19, aber (4 + 3) · 5 = 35.</div>
-<div class="fehl"><b>Typische Fehler:</b> 0 · 7 = 7 statt 0 · Rest größer als der Divisor · 63 − 29 wie 63 − 30 rechnen und das Zurückgeben vergessen.</div>`,
+<div class="fehl"><b>Typische Fehler:</b> 0 · 7 = 7 statt 0; Rest größer als der Divisor; 63 − 29 wie 63 − 30 rechnen und das Zurückgeben vergessen.</div>`,
 gens: {
 1: [
 () => { const a = R(2, 10), b = R(2, 10); return Math.random() < .5
@@ -204,7 +204,7 @@ sum: `
 <h3>Schriftlich dividieren</h3>
 <p>Von links Stelle für Stelle: Wie oft passt der Divisor hinein? Malnehmen, abziehen, nächste Ziffer herunterholen. Probe: Ergebnis · Divisor (+ Rest) = Dividend.</p>
 <div class="bsp">852 : 4 → 8 : 4 = 2, 5 : 4 = 1 Rest 1, 12 : 4 = 3 → 213. Probe: 213 · 4 = 852 ✓</div>
-<div class="fehl"><b>Typische Fehler:</b> Übertrag vergessen · bei der Subtraktion „kleinere von größerer Ziffer“ abziehen (503 − 278 = 375 ist falsch) · Teilergebnisse beim Malnehmen nicht versetzt · eine 0 im Ergebnis der Division vergessen (824 : 4 = 206, nicht 26).</div>`,
+<div class="fehl"><b>Typische Fehler:</b> Übertrag vergessen · bei der Subtraktion „kleinere von größerer Ziffer“ abziehen (503 − 278 = 375 ist falsch); Teilergebnisse beim Malnehmen nicht versetzt · eine 0 im Ergebnis der Division vergessen (824 : 4 = 206, nicht 26).</div>`,
 gens: {
 1: [
 () => { const a = R(1000, 8999), b = R(100, 9999 - a); return T(`Rechne schriftlich: ${N(a)} + ${N(b)}`, [A.num(a + b)], `Stellengerecht untereinander, von rechts mit Übertrag: <b>${N(a + b)}</b>. Überschlag: ${N(Math.round(a / 1000) * 1000)} + ${N(Math.round(b / 1000) * 1000)} = ${N(Math.round(a / 1000) * 1000 + Math.round(b / 1000) * 1000)}`, 'Einer unter Einer schreiben und rechts beginnen.'); },
