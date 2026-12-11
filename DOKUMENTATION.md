@@ -53,28 +53,30 @@ Neue Skizzen dafür: Zahlenmauer, Rechendreieck, Karogitter mit Kästchenfiguren
 
 | Modul | Lehrplan-Kompetenzschwerpunkt | Baut auf | Aufgabentypen | Zum Anfassen |
 |---|---|---|---|---|
-| Natürliche Zahlen und Teilbarkeit | Natürliche Zahlen | Einmaleins, Zahlen bis 1 Million, Schriftlich rechnen | 5 / 6 / 6 | 3 |
-| Brüche und Dezimalbrüche | Brüche · Gebrochene Zahlen | Teilbarkeit | 5 / 5 / 5 | 3 |
-| Größen und Einheiten | Größen | Brüche, Größen Alltag | 3 / 3 / 3 | 3 |
-| Gleichungen inhaltlich lösen | Gleichungen und Ungleichungen | Teilbarkeit | 2 / 3 / 3 | 2 |
-| Geometrische Grundbegriffe und Winkel | Grundbegriffe und Abbildungen · Winkelbeziehungen | Formen & Körper | 4 / 3 / 4 | 3 |
-| Dreiecke und Vierecke | Dreiecke · Vierecke | Winkel | 4 / 5 / 6 | 3 |
-| Umfang, Flächeninhalt und Volumen | Umfang, Flächeninhalt und Volumen | Größen, Formen & Körper | 3 / 3 / 4 | 3 |
-| Zuordnungen und Dreisatz | Zuordnungen, direkte und indirekte Proportionalität | Brüche | 2 / 3 / 4 | 2 |
+| Natürliche Zahlen und Teilbarkeit | Natürliche Zahlen | Einmaleins, Zahlen bis 1 Million, Schriftlich rechnen | 6 / 7 / 6 | 3 |
+| Brüche und Dezimalbrüche | Brüche · Gebrochene Zahlen | Teilbarkeit | 6 / 6 / 6 | 3 |
+| Größen und Einheiten | Größen | Brüche, Größen Alltag | 5 / 4 / 3 | 3 |
+| Gleichungen inhaltlich lösen | Gleichungen und Ungleichungen | Teilbarkeit | 3 / 4 / 3 | 2 |
+| Geometrische Grundbegriffe und Winkel | Grundbegriffe und Abbildungen · Winkelbeziehungen | Formen & Körper | 6 / 3 / 4 | 3 |
+| Dreiecke und Vierecke | Dreiecke · Vierecke | Winkel | 5 / 6 / 6 | 3 |
+| Umfang, Flächeninhalt und Volumen | Umfang, Flächeninhalt und Volumen | Größen, Formen & Körper | 3 / 4 / 4 | 3 |
+| Zuordnungen und Dreisatz | Zuordnungen, direkte und indirekte Proportionalität | Brüche | 3 / 4 / 4 | 2 |
 | Daten erfassen und auswerten | Daten erfassen, darstellen, auswerten · Kenngrößen | Brüche, Muster & Daten | 3 / 2 / 3 | 2 |
 
 ### Klasse 7 (aus dem Doppeljahrgang 7/8)
 
 | Modul | Lehrplan-Kompetenzschwerpunkt | Baut auf | Aufgabentypen | Zum Anfassen |
 |---|---|---|---|---|
-| Rationale Zahlen und Wurzeln | Rationale Zahlen und Wurzeln | Brüche, Teilbarkeit, Daten | 7 / 7 / 6 | 3 |
-| Terme und Variablen | Arbeiten mit Variablen | Rationale Zahlen, Teilbarkeit, Gleichungen 5/6 | 4 / 5 / 5 | 2 |
-| Gleichungen und Ungleichungen | Gleichungen und Ungleichungen | Terme, Gleichungen 5/6, Rationale Zahlen, Brüche | 3 / 6 / 8 | 2 |
-| Prozent- und Zinsrechnung | Prozentrechnung | Brüche, Zuordnungen, Gleichungen 5/6 | 5 / 6 / 7 | 3 |
-| Zufall und Wahrscheinlichkeit | Zufällige Ereignisse, Häufigkeiten, Wahrscheinlichkeiten | Brüche, Daten, Prozente | 4 / 5 / 5 | 3 |
-| Kreise | Kreise | Fläche & Volumen, Winkel, Dreiecke, Größen | 3 / 4 / 5 | 3 |
+| Rationale Zahlen und Wurzeln | Rationale Zahlen und Wurzeln | Brüche, Teilbarkeit, Daten | 9 / 9 / 8 | 3 |
+| Terme und Variablen | Arbeiten mit Variablen | Rationale Zahlen, Teilbarkeit, Gleichungen 5/6 | 5 / 7 / 7 | 2 |
+| Gleichungen und Ungleichungen | Gleichungen und Ungleichungen | Terme, Gleichungen 5/6, Rationale Zahlen, Brüche | 4 / 8 / 9 | 2 |
+| Prozent- und Zinsrechnung | Prozentrechnung | Brüche, Zuordnungen, Gleichungen 5/6 | 6 / 8 / 8 | 3 |
+| Zufall und Wahrscheinlichkeit | Zufällige Ereignisse, Häufigkeiten, Wahrscheinlichkeiten | Brüche, Daten, Prozente | 5 / 7 / 6 | 3 |
+| Kreise | Kreise | Fläche & Volumen, Winkel, Dreiecke, Größen | 4 / 7 / 6 | 3 |
 
-**Insgesamt:** 302 Aufgabentypen und 59 Übungen zum Anfassen.
+**Insgesamt:** 347 Aufgabentypen und 59 Übungen zum Anfassen.
+
+**Bilder und vertieftes Merkwissen (Mathe):** Im Merkwissen stehen **60 selbst gezeichnete Bilder** (`mathe/js/bilder.js`), zum Beispiel Faktorbaum, Bruchbilder, Erweitern, Zahlenstrahl mit Brüchen, Stellenwerttafeln, Waagemodell, Winkelarten, Stufen- und Wechselwinkel, Spiegelung/Verschiebung/Drehung, Innenwinkelsumme, Haus der Vierecke, Umkreis/Inkreis, Schrägbild und Würfelnetz, Zuordnungsgraphen, Zahlengerade mit Betrag, Koordinatensystem, Zahlenbereiche als Mengendiagramm, Termbaum, Flächenmodell und binomische Formel, Prozentstreifen, Kreisdiagramm, Zinseszins, Glücksrad, Augensummen-Tabelle, Baumdiagramm, Begriffe am Kreis, Lagebeziehungen, Thales-Beweis sowie Zentri- und Peripheriewinkel. Neue Aufgaben zeigen Skizzen: Koordinaten ablesen, Waage, Glücksrad, Kreisdiagramm, Kreislage, Thaleskreis und Sportplatz. `mathe/js/ergaenzung.js` schließt die Lücken zum Fachlehrplan, zum Beispiel: Fachbegriffe der Rechenarten, Brüche vergleichen und Dichtheit, Mengen, Vorsätze und Repräsentanten, Satz/Voraussetzung/Behauptung, Konstruktionsbeschreibung, Vierecks-Eigenschaften, Darstellungsformen von Zuordnungen, Zahlbereichserweiterung und Ausführbarkeit, Näherungswerte und Genauigkeit, Beweisen mit Variablen, Grundbereich und Lösungsstrategien, Simulation, Lagebeziehungen am Kreis, Tangentenkonstruktion und zusammengesetzte Figuren.
 
 ### Noch nicht umgesetzt (Doppeljahrgang 7/8)
 Körperdarstellung, Körperberechnung, Ähnlichkeit, Satzgruppe des Pythagoras, lineare Funktionen. Mehrstufige Zufallsversuche (Baumdiagramm, Pfadregeln) gibt es bisher nur als Ausblick im Modul „Zufall“.
@@ -223,7 +225,7 @@ learning course/
 ├── mathe/
 │   ├── Mathe-Lernpfad.html    fertige Einzeldatei (wird gebaut, nicht von Hand ändern)
 │   ├── index.html             Seite für die Ordner-Version
-│   └── js/  m14.js, m56.js, m7.js (Module), praxis.js (Zum Anfassen), fach.js (Einstellungen + Lehrplan)
+│   └── js/  m14.js, m56.js, m7.js (Module), ergaenzung.js (Lehrplan-Ergänzungen), bilder.js (Bilder + Aufgabenskizzen LP.MB), praxis.js (Zum Anfassen), fach.js
 └── physik/
     ├── Physik-Lernpfad.html   fertige Einzeldatei (wird gebaut)
     ├── index.html
@@ -285,6 +287,7 @@ Ein neues Fach oder Modul folgt demselben Muster. Neue Module erscheinen automat
 | 7 | Physik: 42 selbst gezeichnete Bilder im Merkwissen aller 11 Themen (`physik/js/bilder.js`). Jedes Bild wird automatisch an das Ende des passenden Abschnitts gesetzt. Fehlt eine Überschrift, steht sie in `LP.ILLMISS`. |
 | 8 | Physik-Abgleich mit dem Fachlehrplan: Lücken in allen 11 Themen geschlossen (`physik/js/ergaenzung.js`): Merkwissen ergänzt und 58 neue Aufgabentypen (jetzt 226). Neu u. a.: schiefe Ebene mit Kräftezerlegung, Reibung als Vorgriff auf Klasse 9, einseitiger Hebel, feste/lose Rolle, ebener Spiegel und Hohlspiegel, Reinstoff/Stoffgemisch, Bewegungsformen und Reaktionsweg, Thermometer, Schaltzeichen, thermodynamische Systeme, Wetter, Luftdruck, dynamischer Auftrieb, Volumenarbeit, Dieselmotor, Potenziometer und Kommutator. 4 neue Bilder. Test: 226 Aufgabentypen, 0 Fehler. |
 | 9 | Kräfte & Energie vertieft: Hebel in drei Abschnitte geteilt (Begriffe und Lösungsschritte, zweiseitiger Hebel, einseitiger Hebel mit Kraftarm bzw. Lastarm länger). Eigene Abschnitte für Rollen und Flaschenzug (lose Rolle als Hebel erklärt), schiefe Ebene mit Grenzfällen, Goldene Regel mit Vergleichstabelle. Reibung als Vorgriff vereinfacht: ohne Reibungszahl μ, nur Messen mit dem Kraftmesser und Zusammenhänge. Neues Bild „Hebelarten im Vergleich“. Die Kräfte-Aufgaben stehen jetzt im Modul selbst (`p78.js`). 234 Aufgabentypen, 0 Fehler. |
+| 10 | Mathe-Abgleich mit dem Fachlehrplan: 60 selbst gezeichnete Bilder im Merkwissen (vorher 1), 7 Aufgabenskizzen, vertieftes Merkwissen mit 13 neuen Abschnitten (`mathe/js/ergaenzung.js`) und 45 neue Aufgabentypen (jetzt 347). Test: 347 Aufgabentypen, 0 Fehler, alle Bilder platziert. |
 
 ## 9. Mögliche nächste Schritte
 - Themen 7/8 ergänzen: lineare Funktionen, Pythagoras, Körper, Ähnlichkeit, Baumdiagramme.

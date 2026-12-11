@@ -1539,6 +1539,819 @@ gens: {
 
 </script>
 <script>
+// Mathematik – Ergänzungen nach dem Abgleich mit dem Fachlehrplan Gymnasium Sachsen-Anhalt (Stand 01.07.2019)
+// Vertieft das Merkwissen in Teilbereichen und hängt passende Aufgaben an. Skizzen für Aufgaben: LP.MB (bilder.js).
+{
+const { R, pick, nz, gcd, shuffle, N, P, F, FR, poly, polyA, A } = LP;
+const T = (q, a, sol, hint, fg) => ({ q, a, sol, hint, fig: fg || '' });
+const CH = (right, wrong) => { const o = shuffle([right, ...wrong]); return A.ch(o, o.indexOf(right)); };
+const KAT = (right, all) => A.ch(all, all.indexOf(right));
+const gk = s => s[0].toUpperCase() + s.slice(1);
+const mod = id => LP.MODS.find(m => m.id === id);
+// Text an das Ende eines Abschnitts anhängen
+const dazu = (id, h, html) => {
+  const m = mod(id), k = `<h3>${h}</h3>`, i = m ? m.sum.indexOf(k) : -1;
+  if (i < 0) { console.error('Ergänzung: Abschnitt fehlt', id, h); return; }
+  let e = m.sum.indexOf('<h3>', i + k.length); if (e < 0) e = m.sum.indexOf('<div class="fehl">'); if (e < 0) e = m.sum.length;
+  m.sum = m.sum.slice(0, e) + html + '\n' + m.sum.slice(e);
+};
+// neuen Abschnitt vor einem Abschnitt einfügen (vor = null: vor den typischen Fehlern)
+const neu = (id, vor, html) => {
+  const m = mod(id); let e = !m ? -1 : vor ? m.sum.indexOf(`<h3>${vor}</h3>`) : m.sum.indexOf('<div class="fehl">');
+  if (m && !vor && e < 0) e = m.sum.length;
+  if (e < 0) { console.error('Ergänzung: Abschnitt fehlt', id, vor); return; }
+  m.sum = m.sum.slice(0, e) + html + '\n' + m.sum.slice(e);
+};
+const auf = (id, add) => { const m = mod(id); if (m) for (const l of [1, 2, 3]) m.gens[l].push(...(add[l] || [])); };
+const MB = () => LP.MB;
+
+/* ===================== Klasse 5/6 ===================== */
+
+/* ---- Natürliche Zahlen ---- */
+neu('teilbarkeit', 'Rechenreihenfolge', `<h3>Fachbegriffe der Rechenarten</h3>
+<table class="t"><tr><td><b>Addition</b></td><td>Summand + Summand = <b>Summe</b></td><td>12 + 5 = 17</td></tr><tr><td><b>Subtraktion</b></td><td>Minuend − Subtrahend = <b>Differenz</b></td><td>12 − 5 = 7</td></tr><tr><td><b>Multiplikation</b></td><td>Faktor · Faktor = <b>Produkt</b></td><td>12 · 5 = 60</td></tr><tr><td><b>Division</b></td><td>Dividend : Divisor = <b>Quotient</b></td><td>60 : 5 = 12</td></tr></table>
+<p>Jede Rechenart hat eine <b>Umkehroperation</b>: Addition ↔ Subtraktion, Multiplikation ↔ Division. Damit macht man die <b>Probe</b>: 60 : 5 = 12, denn 12 · 5 = 60. Vor dem genauen Rechnen hilft ein <b>Überschlag</b> mit gerundeten Zahlen: 489 · 21 ≈ 500 · 20 = 10 000.</p>`);
+const FB = [['Wie heißt das Ergebnis einer Addition?', 'Summe'], ['Wie heißt das Ergebnis einer Subtraktion?', 'Differenz'], ['Wie heißt das Ergebnis einer Multiplikation?', 'Produkt'], ['Wie heißt das Ergebnis einer Division?', 'Quotient']];
+const FB2 = [['In 48 − 13 = 35: Wie heißt die 48?', 'Minuend', ['Subtrahend', 'Differenz', 'Summand']], ['In 48 − 13 = 35: Wie heißt die 13?', 'Subtrahend', ['Minuend', 'Differenz', 'Divisor']], ['In 56 : 7 = 8: Wie heißt die 56?', 'Dividend', ['Divisor', 'Quotient', 'Faktor']], ['In 56 : 7 = 8: Wie heißt die 7?', 'Divisor', ['Dividend', 'Quotient', 'Faktor']], ['In 6 · 9 = 54: Wie heißen 6 und 9?', 'Faktoren', ['Summanden', 'Produkte', 'Divisoren']]];
+auf('teilbarkeit', {
+  1: [() => { if (Math.random() < .5) { const [q, r] = pick(FB); return T(q, KAT(r, ['Summe', 'Differenz', 'Produkt', 'Quotient']), `Das Ergebnis heißt <b>${r}</b>.`, 'Summe (+), Differenz (−), Produkt (·), Quotient (:).'); } const [q, r, w] = pick(FB2); return T(q, CH(r, w), `<b>${r}</b>.`, 'Minuend − Subtrahend = Differenz; Dividend : Divisor = Quotient.'); }],
+  2: [() => { const a = R(31, 98) * 10 + R(1, 9), b = R(12, 49), ra = Math.round(a / 100) * 100, rb = Math.round(b / 10) * 10; return T(`Überschlage: ${a} · ${b} ≈ ? (Runde den ersten Faktor auf Hunderter, den zweiten auf Zehner.)`, [A.num(ra * rb)], `${a} ≈ ${ra}, ${b} ≈ ${rb} → ${ra} · ${rb} = <b>${N(ra * rb)}</b>. Genau: ${N(a * b)}.`, 'Erst runden, dann im Kopf rechnen.'); }],
+});
+
+/* ---- Brüche ---- */
+neu('brueche', 'Rechnen mit Brüchen', `<h3>Brüche vergleichen und ordnen</h3>
+<p><b>Gleicher Nenner:</b> Der Bruch mit dem größeren Zähler ist größer: 3/7 &lt; 5/7. <b>Gleicher Zähler:</b> Der Bruch mit dem kleineren Nenner ist größer (größere Stücke): 2/5 &gt; 2/9. <b>Sonst:</b> gleichnamig machen oder in Dezimalbrüche umwandeln: 3/4 = 0,75 &gt; 0,7 = 7/10.</p>
+<div class="merk"><b>Dichtheit:</b> Zwischen zwei verschiedenen Brüchen liegen immer unendlich viele weitere Brüche. Einen findet man in der Mitte: (1/3 + 1/2) : 2 = 5/12. Bei natürlichen Zahlen ist das anders: Zwischen 3 und 4 liegt keine natürliche Zahl.</div>`);
+neu('brueche', 'Bequeme Prozentsätze', `<h3>Mengen und Zahlenbereiche</h3>
+<p>Eine <b>Menge</b> fasst Dinge zusammen, ihre Teile heißen <b>Elemente</b>: M = {2; 4; 6}, 4 ∈ M (4 ist Element von M), 5 ∉ M. Sind alle Elemente einer Menge A auch in B, ist A eine <b>Teilmenge</b> von B: A ⊂ B. Die <b>leere Menge</b> { } hat kein Element.</p>
+<p>ℕ = {0; 1; 2; 3; …} sind die natürlichen Zahlen, ℚ<sub>+</sub> die gebrochenen Zahlen (alle nicht negativen Brüche). Es gilt ℕ ⊂ ℚ<sub>+</sub>: Jede natürliche Zahl ist auch ein Bruch (3 = 3/1). <b>Warum Brüche?</b> In ℕ ist 3 : 4 nicht ausführbar – in ℚ<sub>+</sub> schon: 3/4.</p>`);
+auf('brueche', {
+  1: [() => { let a, b, c, d; do { a = R(1, 9); b = R(2, 10); c = R(1, 9); d = R(2, 10); } while (a >= b || c >= d || a * d === c * b); const lt = a * d < c * b; return T(`Setze &lt; oder &gt; ein: ${F(a, b)} ☐ ${F(c, d)}`, A.ch(['&lt;', '&gt;'], lt ? 0 : 1), `Gleichnamig machen: ${F(a * d, b * d)} und ${F(c * b, b * d)} → ${F(a, b)} <b>${lt ? '&lt;' : '&gt;'}</b> ${F(c, d)}. (Dezimal: ${N(a / b, 3)} und ${N(c / d, 3)})`, 'Mache die Brüche gleichnamig oder wandle sie in Dezimalbrüche um.'); }],
+  2: [() => { const s = pick([['4 ∈ {2; 4; 6}', 'wahr'], ['5 ∈ {2; 4; 6}', 'falsch'], ['{2; 4} ⊂ {2; 4; 6}', 'wahr'], ['{1; 4} ⊂ {2; 4; 6}', 'falsch'], ['3/4 ∈ ℕ', 'falsch'], ['7 ∈ ℚ₊', 'wahr'], ['ℕ ⊂ ℚ₊', 'wahr'], ['0,5 ∈ ℕ', 'falsch']]); return T(`Ist die Aussage wahr oder falsch? ${s[0]}`, KAT(s[1], ['wahr', 'falsch']), `Die Aussage ist <b>${s[1]}</b>. ∈ heißt „ist Element von“, ⊂ heißt „ist Teilmenge von“.`, '∈: ein einzelnes Element. ⊂: alle Elemente der linken Menge sind auch rechts.'); }],
+  3: [() => { let a, b, c, d; do { a = R(1, 5); b = R(2, 8); c = R(1, 7); d = R(2, 9); } while (a >= b || c >= d || a * d >= c * b); return T(`Welcher Bruch liegt genau in der Mitte zwischen ${F(a, b)} und ${F(c, d)}? (vollständig gekürzt)`, [A.frac(a * d + c * b, 2 * b * d, { red: true })], `Addieren und halbieren: (${F(a, b)} + ${F(c, d)}) : 2 = ${F(a * d + c * b, b * d)} : 2 = <b>${FR(a * d + c * b, 2 * b * d)}</b>. Zwischen zwei Brüchen liegt immer noch ein Bruch (Dichtheit).`, 'Mittelwert: beide addieren, dann durch 2 teilen.'); }],
+});
+
+/* ---- Größen ---- */
+dazu('groessen', 'Einheiten und Umrechnungszahlen', `<table class="t"><tr><td><b>Vorsatz</b></td><td>kilo (k)</td><td>hekto (h)</td><td>dezi (d)</td><td>zenti (c)</td><td>milli (m)</td></tr><tr><td><b>bedeutet</b></td><td>· 1 000</td><td>· 100</td><td>: 10</td><td>: 100</td><td>: 1 000</td></tr><tr><td><b>Beispiel</b></td><td>1 km = 1 000 m</td><td>1 hl = 100 l</td><td>1 dl = 0,1 l</td><td>1 cl = 0,01 l</td><td>1 ml = 0,001 l</td></tr></table>
+<p><b>Schätzen mit Repräsentanten:</b> Merke dir Vergleichsgrößen. Türhöhe ≈ 2 m · Daumenbreite ≈ 2 cm · Tafel Schokolade 100 g · 1 l Milch ≈ 1 kg · Fußballfeld ≈ 1 ha · Klassenzimmer ≈ 60 m² · Schulweg 1 km zu Fuß ≈ 15 min.</p>`);
+const REP = [['eine Tafel Schokolade', '100 g', ['10 g', '1 kg', '10 kg']], ['eine Zimmertür (Höhe)', '2 m', ['20 cm', '5 m', '20 m']], ['ein Klassenzimmer (Fläche)', '60 m²', ['6 m²', '600 m²', '6 a']], ['eine Getränkedose (Volumen)', '330 ml', ['33 ml', '3,3 l', '33 l']], ['ein Fußballfeld (Fläche)', '70 a', ['70 m²', '70 ha', '7 km²']], ['ein erwachsener Mensch (Masse)', '70 kg', ['7 kg', '700 kg', '7 t']]];
+const VS = [['kilo', 'das Tausendfache (· 1 000)'], ['milli', 'ein Tausendstel (: 1 000)'], ['zenti', 'ein Hundertstel (: 100)'], ['dezi', 'ein Zehntel (: 10)'], ['hekto', 'das Hundertfache (· 100)']];
+auf('groessen', {
+  1: [() => { const [x, r, w] = pick(REP); return T(`Welche Angabe passt zu ${x}?`, CH(r, w), `<b>${r}</b> ist realistisch. Vergleiche mit Größen, die du kennst.`, 'Stell dir den Gegenstand vor und vergleiche mit einem bekannten Repräsentanten.'); },
+      () => { const [v, r] = pick(VS); return T(`Was bedeutet der Vorsatz „${v}“ bei Einheiten?`, KAT(r, VS.map(x => x[1])), `${gk(v)} bedeutet <b>${r}</b>.`, 'Denke an km, mm, cm, dl, hl.'); }],
+  2: [() => { const c = R(2, 75); return T(`Rechne um: ${c} cl = ? ml`, [A.num(c * 10)], `1 cl = 10 ml → ${c} cl = <b>${c * 10} ml</b>.`, '1 l = 100 cl = 1 000 ml.'); }],
+});
+
+/* ---- Gleichungen 5/6 ---- */
+dazu('gleichungen-56', 'Begriffe', `<p>Setzt man eine Zahl ein, wird aus der Gleichung eine <b>Aussage</b>: Sie ist entweder <b>wahr</b> (3 · 4 + 2 = 14) oder <b>falsch</b> (3 · 5 + 2 = 14). Lösungen sind genau die Zahlen, die eine wahre Aussage ergeben. Manchmal gibt es im Zahlenbereich keine Lösung: x + 9 = 4 hat in ℕ keine Lösung.</p>
+<table class="t"><tr><td><b>Typ</b></td><td>a · x + b = c</td><td>a · (x + b) = c</td><td>a · x = b</td><td>b : x = a</td></tr><tr><td><b>Beispiel</b></td><td>4x + 3 = 23</td><td>2 · (x + 5) = 18</td><td>7x = 56</td><td>36 : x = 4</td></tr></table>`);
+auf('gleichungen-56', {
+  1: [() => { const a = R(2, 9), x = R(2, 9), b = R(1, 20), ok = Math.random() < .5, c = a * x + b + (ok ? 0 : pick([-2, -1, 1, 2])); return T(`Wahr oder falsch? ${a} · ${x} + ${b} = ${c}`, KAT(ok ? 'wahr' : 'falsch', ['wahr', 'falsch']), `${a} · ${x} + ${b} = ${a * x} + ${b} = ${a * x + b}. Die Aussage ist <b>${ok ? 'wahr' : 'falsch'}</b>.`, 'Rechne die linke Seite aus (Punkt vor Strich).'); }],
+  2: [() => { const a = R(2, 9), x = R(2, 12), c = a * x; return T(`Löse: ${c} : x = ${a}`, [A.num(x)], `Welche Zahl passt? ${c} : x = ${a} → x = ${c} : ${a} = <b>${x}</b>. Probe: ${c} : ${x} = ${a} ✓`, 'Durch welche Zahl muss man teilen? Rechne Dividend : Quotient.'); }],
+});
+
+/* ---- Winkel und Abbildungen ---- */
+dazu('winkel', 'Grundbegriffe', `<p><b>Winkel:</b> Zwei Strahlen mit gemeinsamem Anfangspunkt bilden einen Winkel. Der Punkt heißt <b>Scheitelpunkt</b>, die Strahlen <b>Schenkel</b>. Man schreibt ∢ASB (Scheitelpunkt in der Mitte) oder α, β, γ. Gemessen wird mit dem Geodreieck: Nullpunkt auf den Scheitel, eine Skala auf einen Schenkel, am anderen Schenkel ablesen.</p>
+<p><b>Koordinatensystem (I. Quadrant):</b> Ein Punkt P(3|5) liegt 3 Einheiten nach rechts (x-Wert) und 5 nach oben (y-Wert). Erst x, dann y.</p>`);
+dazu('winkel', 'Winkel an Geradenkreuzungen', `<p><b>Satz, Voraussetzung, Behauptung:</b> Ein mathematischer Satz hat die Form „Wenn …, dann …“. Der Wenn-Teil ist die <b>Voraussetzung</b>, der Dann-Teil die <b>Behauptung</b>. Beispiel Scheitelwinkelsatz: <i>Wenn</i> zwei Winkel Scheitelwinkel sind, <i>dann</i> sind sie gleich groß. Begründung: Beide ergänzen denselben Nebenwinkel zu 180°.</p>`);
+const SATZ = [['Wenn zwei Winkel Scheitelwinkel sind, dann sind sie gleich groß.', 'zwei Winkel sind Scheitelwinkel', 'sie sind gleich groß'], ['Wenn zwei Winkel Nebenwinkel sind, dann ergänzen sie sich zu 180°.', 'zwei Winkel sind Nebenwinkel', 'sie ergänzen sich zu 180°'], ['Wenn zwei parallele Geraden von einer dritten geschnitten werden, dann sind die Stufenwinkel gleich groß.', 'zwei parallele Geraden werden von einer dritten geschnitten', 'die Stufenwinkel sind gleich groß']];
+const WART = [['spitzer Winkel', 1, 89], ['stumpfer Winkel', 91, 179], ['überstumpfer Winkel', 181, 359]];
+auf('winkel', {
+  1: [() => { const [s, v, b] = pick(SATZ), q = Math.random() < .5; return T(`Satz: „${s}“ Was ist die ${q ? 'Voraussetzung' : 'Behauptung'}?`, KAT(q ? v : b, shuffle([v, b])), `Voraussetzung (Wenn-Teil): ${v}. Behauptung (Dann-Teil): ${b}. Gesucht war: <b>${q ? v : b}</b>.`, 'Voraussetzung = Wenn-Teil, Behauptung = Dann-Teil.'); },
+      () => { const k = pick([0, 0, 1, 1, 2, 3, 4]), al = k < 3 ? R(WART[k][1], WART[k][2]) : [90, 180][k - 3], n = k < 3 ? WART[k][0] : ['rechter Winkel', 'gestreckter Winkel'][k - 3]; return T(`Welche Winkelart ist α = ${al}°?`, KAT(n, ['spitzer Winkel', 'rechter Winkel', 'stumpfer Winkel', 'gestreckter Winkel', 'überstumpfer Winkel']), `${al}° ist ein <b>${n}</b>.`, 'spitz < 90° = recht < stumpf < 180° = gestreckt < überstumpf < 360°'); }],
+});
+
+/* ---- Dreiecke und Vierecke ---- */
+dazu('dreiecke', 'Kongruenzsätze', `<p><b>So konstruierst du ein Dreieck:</b> 1. <b>Planfigur</b> skizzieren und die gegebenen Stücke farbig markieren. 2. Passenden Kongruenzsatz suchen – dann ist das Dreieck eindeutig. 3. Konstruieren, mit der Seite beginnen, an der die meisten Stücke liegen. 4. <b>Konstruktionsbeschreibung</b> schreiben, z. B.: „Ich zeichne c = 6 cm. In A trage ich α = 50° an. Um A zeichne ich einen Kreis mit r = b …“</p>
+<p><b>Nicht konstruierbar</b> ist ein Dreieck, wenn die Dreiecksungleichung verletzt ist (3 cm, 4 cm, 8 cm) oder die Winkelsumme mindestens 180° wäre (α = 100°, β = 90°). Drei Winkel allein legen nur die Form fest, nicht die Größe.</p>`);
+dazu('dreiecke', 'Vierecke', `<table class="t"><tr><td><b>Viereck</b></td><td><b>Seiten</b></td><td><b>Winkel</b></td><td><b>Diagonalen</b></td><td><b>Symmetrieachsen</b></td></tr><tr><td>Quadrat</td><td>alle gleich lang</td><td>alle 90°</td><td>gleich lang, senkrecht, halbieren sich</td><td>4</td></tr><tr><td>Rechteck</td><td>gegenüber gleich lang</td><td>alle 90°</td><td>gleich lang, halbieren sich</td><td>2</td></tr><tr><td>Raute</td><td>alle gleich lang</td><td>gegenüber gleich</td><td>senkrecht, halbieren sich</td><td>2</td></tr><tr><td>Parallelogramm</td><td>gegenüber parallel und gleich lang</td><td>gegenüber gleich</td><td>halbieren sich</td><td>0</td></tr><tr><td>Drachenviereck</td><td>zwei Paare benachbarter gleich langer Seiten</td><td>ein Paar gleich</td><td>senkrecht</td><td>1</td></tr><tr><td>Trapez</td><td>ein Paar paralleler Seiten</td><td>–</td><td>–</td><td>0 (gleichschenklig: 1)</td></tr></table>
+<p><b>Innenwinkelsumme im Viereck begründen:</b> Eine Diagonale teilt jedes Viereck in zwei Dreiecke. 2 · 180° = 360°.</p>`);
+const VE = [['Welches Viereck hat vier gleich lange Seiten, aber nicht unbedingt rechte Winkel?', 'Raute'], ['Welches Viereck hat vier rechte Winkel, aber nicht unbedingt gleich lange Seiten?', 'Rechteck'], ['Bei welchem Viereck stehen die Diagonalen senkrecht aufeinander, sind aber meist verschieden lang und halbieren sich nicht beide?', 'Drachenviereck'], ['Welches Viereck hat genau ein Paar paralleler Seiten?', 'Trapez'], ['Welches Viereck hat vier Symmetrieachsen?', 'Quadrat'], ['Welches Viereck hat zwei Paare paralleler Seiten, aber keine Symmetrieachse?', 'Parallelogramm']];
+const VA = ['Quadrat', 'Rechteck', 'Raute', 'Parallelogramm', 'Drachenviereck', 'Trapez'];
+auf('dreiecke', {
+  1: [() => { const [q, r] = pick(VE); return T(q, KAT(r, VA), `<b>${r}</b>.`, 'Denke an das Haus der Vierecke und die Eigenschaftstabelle.'); }],
+  2: [() => { const k = R(0, 2); if (k === 0) { const a = R(2, 6), b = R(2, 6), c = a + b + R(1, 4); return T(`Lässt sich ein Dreieck mit den Seiten ${a} cm, ${b} cm und ${c} cm konstruieren?`, KAT('nein', ['ja', 'nein']), `${a} cm + ${b} cm = ${a + b} cm ist nicht länger als ${c} cm. Die <b>Dreiecksungleichung</b> ist verletzt – <b>nein</b>.`, 'Sind zwei Seiten zusammen länger als die dritte?'); }
+    if (k === 1) { const al = R(60, 120), be = 180 - al + R(0, 30); return T(`Lässt sich ein Dreieck mit α = ${al}° und β = ${be}° konstruieren?`, KAT('nein', ['ja', 'nein']), `α + β = ${al + be}° – für γ bleibt nichts übrig (Innenwinkelsumme 180°). <b>Nein</b>.`, 'Wie viel Grad bleiben für γ?'); }
+    const a = R(3, 7), b = R(3, 7), c = R(Math.abs(a - b) + 1, a + b - 1); return T(`Lässt sich ein Dreieck mit den Seiten ${a} cm, ${b} cm und ${c} cm konstruieren?`, KAT('ja', ['ja', 'nein']), `Je zwei Seiten zusammen sind länger als die dritte – <b>ja</b>, und nach SSS ist es sogar eindeutig.`, 'Prüfe die Dreiecksungleichung für alle drei Paare.'); }],
+});
+
+/* ---- Fläche und Volumen ---- */
+dazu('flaechen', 'Quader und Würfel', `<p><b>Begrenzungsflächen:</b> Beim Quader liegen sich immer zwei gleich große Rechtecke gegenüber (oben/unten, vorn/hinten, links/rechts) – darum die 2 in A<sub>O</sub> = 2 · (ab + ac + bc). Beim Würfel sind alle 6 Flächen gleich große Quadrate. Für einen Würfel gibt es 11 verschiedene Netze.</p>
+<p><b>Volumen verstehen:</b> V gibt an, wie viele Einheitswürfel (1 cm³) hineinpassen: a Würfel in einer Reihe, b Reihen in einer Schicht, c Schichten → a · b · c.</p>`);
+auf('flaechen', {
+  2: [() => { const a = R(2, 8), b = R(2, 8), c = R(2, 8); return T(`In einen Karton passen in einer Reihe ${a} Würfel (1 dm³), es gibt ${b} Reihen und ${c} Schichten. Wie groß ist das Volumen in Litern?`, [A.num(a * b * c)], `${a} · ${b} · ${c} = ${a * b * c} Würfel zu je 1 dm³ = <b>${a * b * c} l</b> (1 dm³ = 1 l).`, 'Reihe · Reihen · Schichten.'); }],
+});
+
+/* ---- Zuordnungen ---- */
+neu('zuordnungen', 'Proportional und antiproportional', `<h3>Darstellungsformen</h3>
+<p>Eine Zuordnung ordnet jeder Größe x eine Größe y zu (x ↦ y). Man kann sie darstellen als <b>Wortvorschrift</b> („jedes Heft kostet 1,50 €“), <b>Tabelle</b>, <b>Pfeildarstellung</b>, <b>Diagramm</b> (Graph) oder <b>Gleichung</b> (y = 1,5 · x).</p>
+<div class="merk"><b>Eindeutig</b> ist eine Zuordnung, wenn zu jedem x <b>genau ein</b> y gehört. Schüler ↦ Geburtsdatum ist eindeutig. Geburtsdatum ↦ Schüler nicht: Am selben Tag können mehrere Kinder Geburtstag haben.</div>`);
+const EIN = [['Schüler ↦ Geburtsdatum', 'eindeutig'], ['Ware ↦ Preis im Laden', 'eindeutig'], ['Zahl ↦ ihr Doppeltes', 'eindeutig'], ['Geburtsdatum ↦ Schüler einer Schule', 'nicht eindeutig'], ['Augenfarbe ↦ Person', 'nicht eindeutig'], ['Wohnort ↦ Einwohner', 'nicht eindeutig']];
+auf('zuordnungen', {
+  1: [() => { const [z, r] = pick(EIN); return T(`Ist diese Zuordnung eindeutig? ${z}`, KAT(r, ['eindeutig', 'nicht eindeutig']), `<b>${gk(r)}</b>: ${r === 'eindeutig' ? 'Zu jedem Ausgangswert gehört genau ein Wert.' : 'Zu einem Ausgangswert können mehrere Werte gehören.'}`, 'Gehört zu jedem x genau ein y?'); }],
+  2: [() => { const k = pick([1.5, 2, 2.5, 3, 4, .5]), x1 = R(2, 6), x2 = x1 + R(1, 5); return T(`Eine proportionale Zuordnung hat die Wertepaare (${x1} | ${N(k * x1)}) und (${x2} | ?). Bestimme den Proportionalitätsfaktor und den fehlenden Wert.`, [A.num(k, { l: 'Faktor k' }), A.num(k * x2, { l: 'y' })], `k = y : x = ${N(k * x1)} : ${x1} = <b>${N(k)}</b>. y = ${N(k)} · ${x2} = <b>${N(k * x2)}</b>.`, 'Bei proportionalen Zuordnungen ist der Quotient y : x immer gleich.'); }],
+});
+
+/* ---- Daten ---- */
+dazu('daten', 'Darstellen', `<p><b>Eine Datenerhebung planen:</b> 1. Frage genau formulieren („Wie kommst du zur Schule?“). 2. Antwortmöglichkeiten festlegen (Bus, Rad, zu Fuß, Auto). 3. Wen befragen? (Klasse, Jahrgang) 4. Mit Strichliste erfassen. 5. Häufigkeitstabelle und Diagramm. 6. Ergebnis in Sätzen auswerten.</p>
+<p><b>Vorsicht bei Diagrammen:</b> Beginnt die Achse nicht bei 0, wirken kleine Unterschiede riesig. Immer auf Achsenbeschriftung und Einteilung achten.</p>`);
+
+/* ===================== Klasse 7 ===================== */
+
+/* ---- Rationale Zahlen ---- */
+neu('rationale-zahlen', 'Zahlengerade, Betrag, Gegenzahl', `<h3>Warum negative Zahlen?</h3>
+<p>In den natürlichen Zahlen ist 3 − 8 nicht ausführbar. Im Alltag braucht man solche Ergebnisse aber: Temperaturen unter 0 °C, Kontostand im Minus, Orte unter dem Meeresspiegel (Totes Meer −428 m), Untergeschosse im Aufzug, Tordifferenz. Darum erweitert man die Zahlen um die <b>negativen Zahlen</b>: ganze Zahlen ℤ = {…; −2; −1; 0; 1; 2; …} und rationale Zahlen ℚ (alle positiven und negativen Brüche). Die 0 ist weder positiv noch negativ.</p>`);
+neu('rationale-zahlen', 'Potenzen', `<h3>Rechengesetze, Rechenvorteile, Kontrollen</h3>
+<table class="t"><tr><td><b>Kommutativgesetz</b></td><td>Summanden bzw. Faktoren darf man vertauschen</td><td>(−4) · 7 · (−25) = (−4) · (−25) · 7 = 700</td></tr><tr><td><b>Assoziativgesetz</b></td><td>beliebig zusammenfassen (Klammern setzen)</td><td>(−17) + 38 + 17 = (−17 + 17) + 38 = 38</td></tr><tr><td><b>Distributivgesetz</b></td><td>ausklammern oder ausmultiplizieren</td><td>(−6) · 13 + (−6) · 7 = (−6) · 20 = −120</td></tr></table>
+<p><b>Rechenkontrollen:</b> 1. <b>Vorzeichen zuerst</b> bestimmen (wie viele Minuszeichen?). 2. <b>Überschlag</b> mit gerundeten Zahlen: (−4,9) · 3,1 ≈ −5 · 3 = −15. 3. <b>Probe</b> mit der Umkehroperation: (−36) : 9 = −4, denn (−4) · 9 = −36.</p>`);
+neu('rationale-zahlen', 'Zahlenbereiche', `<h3>Näherungswerte und Genauigkeit</h3>
+<p>Ein <b>genauer Wert</b> ist exakt (1/3, √2, π). Ein <b>Näherungswert</b> ist gerundet (0,33; 1,41; 3,14) oder gemessen. Messwerte sind immer Näherungswerte: „4,3 cm“ (auf mm gemessen) heißt, die wahre Länge liegt zwischen 4,25 cm und 4,35 cm.</p>
+<div class="merk"><b>Faustregel:</b> Ein Ergebnis aus Messwerten gibt man <b>nicht genauer an als den ungenauesten Messwert</b> – mit so vielen gültigen Ziffern wie dieser. 4,3 cm · 2,7 cm = 11,61 cm² ≈ <b>12 cm²</b> (2 gültige Ziffern). Mehr Nachkommastellen täuschen eine Genauigkeit vor, die es nicht gibt.</div>`);
+dazu('rationale-zahlen', 'Zahlenbereiche', `<table class="t"><tr><td><b>Aufgabe</b></td><td><b>in ℕ</b></td><td><b>in ℤ</b></td><td><b>in ℚ</b></td><td><b>in ℝ</b></td></tr><tr><td>5 − 9</td><td>nicht ausführbar</td><td>−4</td><td>−4</td><td>−4</td></tr><tr><td>(−3) : 4</td><td>nicht ausführbar</td><td>nicht ausführbar</td><td>−0,75</td><td>−0,75</td></tr><tr><td>√2</td><td>nicht ausführbar</td><td>nicht ausführbar</td><td>nicht ausführbar</td><td>1,4142…</td></tr><tr><td>√(−4), 5 : 0</td><td colspan="4">in keinem dieser Bereiche ausführbar</td></tr></table>
+<p>Durch 0 darf man nie teilen. Aus negativen Zahlen gibt es keine Quadratwurzel, denn jede Zahl mal sich selbst ist positiv oder 0.</p>`);
+const ZB = [['7', 'ℕ'], ['√16', 'ℕ'], ['−4', 'ℤ'], ['−20 : 5', 'ℤ'], ['0,25', 'ℚ'], ['−3/4', 'ℚ'], ['0,3̅ (periodisch)', 'ℚ'], ['√2', 'ℝ'], ['π', 'ℝ'], ['√0,49', 'ℚ']];
+const ZBA = ['ℕ', 'ℤ', 'ℚ', 'ℝ'];
+auf('rationale-zahlen', {
+  1: [() => { const [z, r] = pick(ZB); return T(`Zu welchem kleinsten Zahlenbereich gehört ${z}?`, KAT(r, ZBA), `${z} gehört zu <b>${r}</b>${r !== 'ℝ' ? ' (und damit auch zu allen größeren Bereichen)' : ''}.`, 'ℕ: 0, 1, 2, … · ℤ: auch negative ganze Zahlen · ℚ: alle Brüche · ℝ: auch √2 und π.'); },
+      () => { const x = nz(-5, 5), y = nz(-5, 5); return T('Lies die Koordinaten des Punktes P ab.', [A.num(x, { l: 'x' }), A.num(y, { l: 'y' })], `Erst nach rechts/links: x = ${N(x)}, dann nach oben/unten: y = ${N(y)} → <b>P(${N(x)} | ${N(y)})</b>.`, 'Erst x (waagerecht), dann y (senkrecht). Links und unten ist negativ.', MB().koord(x, y)); }],
+  2: [() => { const k = R(0, 4); let q, r, w;
+      if (k === 0) { const a = R(2, 9), b = a + R(2, 9); q = `${a} − ${b}`; r = 'ℤ'; w = `${a} − ${b} = ${N(a - b)} – negativ, also nicht in ℕ, aber in ℤ.`; }
+      else if (k === 1) { const b = R(3, 9); let a; do a = R(1, 40); while (a % b === 0); q =`${a} : ${b}`; r = 'ℚ'; w = `${a} : ${b} = ${F(a, b)} ist kein ganzzahliges Ergebnis, also erst in ℚ.`; }
+      else if (k === 2) { const n = pick([2, 3, 5, 6, 7, 8, 10, 11]); q = `√${n}`; r = 'ℝ'; w = `${n} ist keine Quadratzahl, √${n} ist irrational – erst in ℝ.`; }
+      else if (k === 3) { const n = pick([4, 9, 16, 25]); q = `√(−${n})`; r = 'in keinem dieser Bereiche'; w = 'Jede Zahl mal sich selbst ist positiv oder 0 – aus negativen Zahlen gibt es keine Quadratwurzel.'; }
+      else { const a = R(1, 20); q = `${a} : 0`; r = 'in keinem dieser Bereiche'; w = 'Durch 0 darf man nicht teilen.'; }
+      return T(`In welchem kleinsten Zahlenbereich ist die Rechnung ${q} ausführbar?`, KAT(r, ['ℕ', 'ℤ', 'ℚ', 'ℝ', 'in keinem dieser Bereiche']), `<b>${gk(r)}</b>. ${w}`, 'Rechne aus und prüfe: negativ? Bruch? irrational?'); },
+      () => { const v = R(21, 98) / 10; return T(`Eine Länge wurde auf Millimeter genau gemessen: ${N(v)} cm. Zwischen welchen Werten liegt die wahre Länge? (zwei Nachkommastellen)`, [A.num(LP.round(v - .05, 2), { l: 'mindestens' }), A.num(LP.round(v + .05, 2), { l: 'weniger als' })], `Alles von <b>${N(v - .05, 2)} cm</b> bis unter <b>${N(v + .05, 2)} cm</b> wird auf ${N(v)} cm gerundet.`, 'Welche Werte ergeben beim Runden auf eine Nachkommastelle genau diesen Wert?'); }],
+  3: [() => { let a, b; do { a = R(21, 99) / 10; b = R(11, 99) / 10; } while (Number.isInteger(a) || Number.isInteger(b)); const ex = a * b, d = Math.floor(Math.log10(ex)) + 1 - 2, rd = LP.round(Math.round(ex / 10 ** d) * 10 ** d, 2); return T(`Ein Rechteck wird gemessen: a = ${N(a)} cm, b = ${N(b)} cm. Gib den Flächeninhalt sinnvoll gerundet an (so viele gültige Ziffern wie die Messwerte).`, [A.num(rd)], `Genau gerechnet: ${N(a)} · ${N(b)} = ${N(ex, 4)}. Die Messwerte haben 2 gültige Ziffern, also: A ≈ <b>${N(rd)} cm²</b>.`, 'Nicht genauer angeben als der ungenaueste Messwert.'); },
+      () => { const k = R(0, 1); if (k === 0) { const a = pick([4, 25, 5, 20, 8, 125]), b = { 4: 25, 25: 4, 5: 20, 20: 5, 8: 125, 125: 8 }[a], c = R(3, 19); return T(`Berechne geschickt: (−${a}) · ${c} · (−${b})`, [A.num(a * b * c)], `Kommutativgesetz: (−${a}) · (−${b}) · ${c} = ${a * b} · ${c} = <b>${N(a * b * c)}</b>.`, 'Vertausche die Faktoren so, dass eine runde Zahl entsteht.'); }
+        const a = nz(-9, 9), b = R(11, 97), c = (Math.ceil(b / 10) * 10) - b || 10; return T(`Berechne geschickt: ${P(a)} · ${b} + ${P(a)} · ${c}`, [A.num(a * (b + c))], `Distributivgesetz: ${P(a)} · (${b} + ${c}) = ${P(a)} · ${b + c} = <b>${N(a * (b + c))}</b>.`, 'Klammere den gemeinsamen Faktor aus.'); }],
+});
+
+/* ---- Terme ---- */
+neu('terme', null, `<h3>Mit Variablen beschreiben und beweisen</h3>
+<p>Mit Variablen kann man Aussagen für <b>alle</b> Zahlen beschreiben und beweisen – Beispiele mit Zahlen zeigen nur einzelne Fälle.</p>
+<table class="t"><tr><td>gerade Zahl</td><td>2n</td></tr><tr><td>ungerade Zahl</td><td>2n + 1</td></tr><tr><td>drei aufeinanderfolgende Zahlen</td><td>n, n + 1, n + 2</td></tr><tr><td>Vielfaches von 3</td><td>3n</td></tr></table>
+<div class="merk"><b>Beweis in drei Schritten</b> – Behauptung: Die Summe von drei aufeinanderfolgenden natürlichen Zahlen ist durch 3 teilbar.<br>1. Mit Variablen aufschreiben: n + (n + 1) + (n + 2)<br>2. Umformen: = 3n + 3 = <b>3 · (n + 1)</b><br>3. Deuten: 3 · (irgendeine Zahl) ist immer durch 3 teilbar. ∎</div>
+<p><b>Terme aus Texten:</b> „das Dreifache einer Zahl, vermindert um 5“ → 3x − 5 · „die Summe aus einer Zahl und 4, verdoppelt“ → 2 · (x + 4) · „das Quadrat einer Zahl“ → x². Auf die Reihenfolge achten: Was wird zuletzt gerechnet?</p>`);
+const TT = [['das Dreifache einer Zahl, vermehrt um 5', '3x + 5', ['3(x + 5)', '3 + x + 5', '5x + 3']], ['die Summe aus einer Zahl und 5, verdreifacht', '3(x + 5)', ['3x + 5', 'x + 15', '5(x + 3)']], ['das Quadrat einer Zahl, vermindert um 4', 'x² − 4', ['(x − 4)²', '2x − 4', '4 − x²']], ['die Hälfte der Differenz aus einer Zahl und 6', '(x − 6) : 2', ['x : 2 − 6', '6 − x : 2', '2(x − 6)']], ['das Produkt aus einer Zahl und ihrem Nachfolger', 'x · (x + 1)', ['x · x + 1', 'x + (x + 1)', '2x + 1']]];
+auf('terme', {
+  1: [() => { const [t, r, w] = pick(TT); return T(`Welcher Term beschreibt „${t}“?`, CH(r, w), `<b>${r}</b>. Was zuletzt gerechnet wird, steht am Satzanfang („Summe“, „Produkt“ …) oder am Ende („verdreifacht“).`, 'Welche Rechnung kommt zuletzt?'); }],
+  2: [() => { const k = R(2, 9); return T(`Ein Rechteck ist x cm breit und ${k} cm länger als breit. Gib einen Term für den Flächeninhalt ohne Klammern an.`, [A.term(polyA([[1, 'x^2'], [k, 'x']]), { form: 'noparen', ph: 'z. B. x^2 + 3x' })], `Länge: x + ${k}. A = x · (x + ${k}) = <b>${poly([[1, 'x^2'], [k, 'x']])}</b>`, 'Fläche = Breite · Länge, dann ausmultiplizieren.'); },
+      () => { const q = pick([['immer eine ungerade Zahl', '2n + 1', ['2n', 'n + 1', '3n']], ['immer eine gerade Zahl', '2n', ['2n + 1', 'n + 2', 'n²']], ['immer ein Vielfaches von 5', '5n', ['n + 5', '5 + 2n', 'n : 5']]]); return T(`n ist eine beliebige natürliche Zahl. Welcher Term ergibt ${q[0]}?`, CH(q[1], q[2]), `<b>${q[1]}</b>. Probiere zur Kontrolle n = 1, 2, 3.`, 'Setze ein paar Zahlen für n ein.'); }],
+  3: [() => { const q = pick([['Die Summe zweier ungerader Zahlen ist gerade.', '(2n + 1) + (2m + 1) = 2n + 2m + 2 = 2 · (n + m + 1)', ['3 + 5 = 8 ist gerade, also gilt es immer.', '(2n + 1) + (2n + 1) = 4n + 2', '2n + 2m = 2(n + m)']], ['Die Summe von drei aufeinanderfolgenden Zahlen ist durch 3 teilbar.', 'n + (n + 1) + (n + 2) = 3n + 3 = 3 · (n + 1)', ['1 + 2 + 3 = 6 und 6 ist durch 3 teilbar.', 'n + n + n = 3n', '3n + 3 = 3n + 3']], ['Das Produkt einer geraden und einer beliebigen Zahl ist gerade.', '2n · m = 2 · (n · m)', ['2 · 3 = 6 ist gerade.', '2n + m = 2(n + m)', '2n · 2m = 4nm']]]);
+      return T(`Behauptung: „${q[0]}“ Welche Zeile ist ein vollständiger Beweis?`, CH(q[1], q[2]), `<b>${q[1]}</b>. Ein Zahlenbeispiel beweist nichts – es zeigt nur einen Fall. Erst mit Variablen gilt die Aussage für alle Zahlen.`, 'Ein Beweis muss für alle Zahlen gelten und verschiedene Zahlen zulassen.'); },
+      () => { const k = pick([4, 5]); return T(`n ist die kleinste von ${k} aufeinanderfolgenden natürlichen Zahlen. Gib einen Term für ihre Summe ohne Klammern an.`, [A.term(polyA([[k, 'n'], [k * (k - 1) / 2, '']]), { form: 'noparen', ph: 'z. B. 3n + 3' })], `${Array.from({ length: k }, (_, i) => i ? `(n + ${i})` : 'n').join(' + ')} = <b>${k}n + ${k * (k - 1) / 2}</b>`, 'Schreibe alle Zahlen mit n auf und fasse zusammen.'); }],
+});
+
+/* ---- Gleichungen ---- */
+neu('gleichungen', 'Ungleichungen', `<h3>Grundbereich und Lösungsmenge</h3>
+<p>Der <b>Grundbereich</b> sagt, welche Zahlen man einsetzen darf. Die <b>Lösungsmenge L</b> enthält alle Zahlen aus dem Grundbereich, die eine wahre Aussage ergeben. Dieselbe Gleichung kann je nach Grundbereich verschiedene Lösungsmengen haben:</p>
+<table class="t"><tr><td></td><td><b>in ℕ</b></td><td><b>in ℤ</b></td><td><b>in ℚ</b></td></tr><tr><td>2x = 7</td><td>L = { }</td><td>L = { }</td><td>L = {3,5}</td></tr><tr><td>x + 9 = 4</td><td>L = { }</td><td>L = {−5}</td><td>L = {−5}</td></tr><tr><td>x &lt; 3</td><td>L = {0; 1; 2}</td><td>unendlich viele</td><td>unendlich viele</td></tr></table>`);
+neu('gleichungen', 'Textaufgaben', `<h3>Lösungsstrategien</h3>
+<table class="t"><tr><td><b>inhaltlich</b></td><td>einfache oder nichtlineare Gleichungen: Welche Zahl passt?</td><td>x² = 49, 2<sup>k</sup> = 32, |x| = 5</td></tr><tr><td><b>Probieren</b></td><td>systematisch Zahlen einsetzen, Tabelle anlegen</td><td>x · (x + 1) = 56</td></tr><tr><td><b>Umformen</b></td><td>lineare Gleichungen mit x auf beiden Seiten</td><td>3(x − 2) = x + 8</td></tr></table>
+<p>Immer gilt: Am Ende die <b>Probe</b> in der Ausgangsgleichung.</p>`);
+auf('gleichungen', {
+  1: [() => { const a = R(2, 4), x = R(1, 4), b = R(1, 6), c = a * x + b; return T(`Die Waage ist im Gleichgewicht. Jeder Würfel wiegt 1, jede Kiste wiegt x. Wie groß ist x?`, [A.num(x)], `Gleichung: ${a}x + ${b} = ${c}. Auf beiden Seiten ${b} Würfel wegnehmen: ${a}x = ${c - b}. Durch ${a} teilen: <b>x = ${x}</b>.`, 'Nimm auf beiden Seiten gleich viele Würfel weg.', MB().waage(a, b, c)); }],
+  2: [() => { const a = R(2, 6); let b; do b = R(5, 40); while (b % a === 0); const gb = pick(['ℕ', 'ℤ', 'ℚ']), r = gb === 'ℚ' ? `L = {${N(b / a, 3)}}` : 'L = { }'; return T(`Löse ${a}x = ${b} im Grundbereich ${gb}.`, CH(r, [gb === 'ℚ' ? 'L = { }' : `L = {${N(b / a, 3)}}`, `L = {${Math.floor(b / a)}}`, `L = {${b - a}}`]), `x = ${b} : ${a} = ${N(b / a, 3)}. ${gb === 'ℚ' ? 'Das ist eine rationale Zahl, also' : `Das ist keine ganze Zahl, in ${gb} gibt es also keine Lösung:`} <b>${r}</b>.`, 'Erst lösen, dann prüfen, ob die Lösung im Grundbereich liegt.'); },
+      () => { const a = R(2, 5), b = R(1, 9), c = b + a * R(2, 6) + R(0, a - 1); let n = 0; for (let x = 0; a * x + b < c; x++) n++; return T(`Wie viele natürliche Zahlen erfüllen die Ungleichung ${a}x + ${b} &lt; ${c}?`, [A.num(n)], `${a}x &lt; ${c - b} → x &lt; ${N((c - b) / a, 2)}. Natürliche Zahlen: 0 bis ${n - 1}, das sind <b>${n}</b> Zahlen.`, 'Löse die Ungleichung und zähle die natürlichen Zahlen ab 0.'); }],
+  3: [() => { const k = pick([3, 4, 5]), j = k - 1, a = k === 3 ? R(3, 12) : k === 4 ? R(2, 5) : R(1, 3), s = (j - 1) * a; return T(`Eine Mutter ist ${k}-mal so alt wie ihr Sohn. In ${a} Jahren ist sie nur noch ${j}-mal so alt. Wie alt ist der Sohn heute?`, [A.num(s)], `Sohn heute: x. Gleichung: ${k}x + ${a} = ${j}(x + ${a}) → ${k}x + ${a} = ${j}x + ${j * a} → ${k - j}x = ${(j - 1) * a} → <b>x = ${s}</b>. Probe: Mutter ${k * s}, in ${a} Jahren ${k * s + a} = ${j} · ${s + a} ✓`, 'Variable festlegen, beide Alter in a Jahren als Term schreiben, Gleichung aufstellen.'); }],
+});
+
+/* ---- Prozente ---- */
+dazu('prozente', 'Grundbegriffe', `<p><b>So erkennst du die Größen im Text:</b> Der <b>Grundwert</b> ist das Ganze, auf das sich alles bezieht – oft nach „von“ („20 % <i>von</i> 80 €“). Der <b>Prozentwert</b> ist der Teil, meist mit derselben Einheit wie G. Der <b>Prozentsatz</b> steht mit %. Frage dich: Was ist gegeben, was gesucht? Dann Formel oder Dreisatz über 1 %.</p>`);
+dazu('prozente', 'Promille und Kreisdiagramme', `<p><b>Diagramme auswerten:</b> Prozentangaben stellt man gut im Kreis- oder Streifendiagramm dar, weil man den Anteil am Ganzen sieht. Winkel berechnen: p % · 3,6°. Umgekehrt: Winkel : 3,6° = Prozentsatz.</p>`);
+const PG3 = () => { const G = R(4, 30) * 20, p = pick([5, 10, 15, 20, 25, 30, 40, 50, 75]), W = G * p / 100; return [G, p, W]; };
+auf('prozente', {
+  1: [() => { const [G, p, W] = PG3(), k = R(0, 2), z = [G, W, p + ' %'][k]; return T(`„Von ${G} Schülern fahren ${N(W)} mit dem Bus, das sind ${p} %.“ Was ist ${z}?`, KAT(['der Grundwert', 'der Prozentwert', 'der Prozentsatz'][k], ['der Grundwert', 'der Prozentwert', 'der Prozentsatz']), `${G} (alle Schüler) ist der Grundwert, ${N(W)} (der Teil) der Prozentwert, ${p} % der Prozentsatz. Gesucht war <b>${['der Grundwert', 'der Prozentwert', 'der Prozentsatz'][k]}</b>.`, 'Grundwert = das Ganze, Prozentwert = der Teil davon.'); }],
+  2: [() => { const D = [['Bus', 0], ['Rad', 0], ['zu Fuß', 0], ['Auto', 0]]; let rest = 100; D.forEach((d, i) => { d[1] = i < 3 ? R(1, Math.min(9, rest / 5 - (3 - i))) * 5 : rest; rest -= d[1]; }); const i = R(0, 3), back = Math.random() < .5;
+      return back ? T(`Im Kreisdiagramm gehört zu „${D[i][0]}“ ein Winkel von ${N(D[i][1] * 3.6)}°. Wie viel Prozent sind das?`, [A.num(D[i][1], { u: '%' })], `${N(D[i][1] * 3.6)}° : 3,6° = <b>${D[i][1]} %</b>`, '1 % entspricht 3,6°.', MB().kreisdiagramm(D)) : T(`Im Kreisdiagramm sind ${D[i][1]} % „${D[i][0]}“. Wie groß ist der Winkel?`, [A.num(D[i][1] * 3.6, { u: '°' })], `${D[i][1]} · 3,6° = <b>${N(D[i][1] * 3.6)}°</b>`, '100 % = 360°, also 1 % = 3,6°.', MB().kreisdiagramm(D)); },
+      () => { const n = R(5, 200) * 5, b = LP.round(n * 1.19, 2); return T(`Ein Fahrrad kostet ${N(b, 2)} € einschließlich 19 % Mehrwertsteuer. Wie hoch ist der Nettopreis? (auf Cent)`, [A.num(n, { u: '€', tol: .011 })], `Brutto = Netto · 1,19 → Netto = ${N(b, 2)} € : 1,19 = <b>${N(n, 2)} €</b>. Fehler vermeiden: nicht 19 % vom Bruttopreis abziehen!`, 'Der Bruttopreis ist 119 % des Nettopreises.'); }],
+  3: [() => { const p = pick([10, 20, 25, 30, 50]); return T(`Ein Preis wird erst um ${p} % erhöht und danach um ${p} % gesenkt. Wie viel Prozent des ursprünglichen Preises kostet die Ware jetzt?`, [A.num(100 * (1 + p / 100) * (1 - p / 100), { u: '%' })], `Faktoren: ${N(1 + p / 100)} · ${N(1 - p / 100)} = ${N((1 + p / 100) * (1 - p / 100), 4)} → <b>${N(100 * (1 + p / 100) * (1 - p / 100), 2)} %</b>. Die Senkung bezieht sich auf den höheren Preis, darum ist es weniger als vorher.`, 'Multipliziere die beiden Wachstumsfaktoren.'); }],
+});
+
+/* ---- Zufall ---- */
+neu('zufall', 'Ausblick: mehrstufige Versuche', `<h3>Simulieren und Zufallszahlen</h3>
+<p>Manche Zufallsversuche kann man nicht oft genug durchführen (Geburten, Elfmeter, Wetter). Man <b>simuliert</b> sie mit einem Zufallsgerät, das dieselben Wahrscheinlichkeiten hat: Münze (½ : ½), Würfel (6 gleiche Möglichkeiten), Glücksrad mit passend großen Feldern, Urne mit Kugeln oder Zufallszahlen vom Taschenrechner bzw. Computer.</p>
+<p><b>Beispiel:</b> Eine Spielerin trifft 3 von 4 Elfmetern. Simulation: Glücksrad mit 4 gleichen Feldern, 3 davon „Tor“ – oder Zufallszahlen 1 bis 4, wobei 1, 2, 3 „Tor“ bedeuten. Viele Durchgänge liefern relative Häufigkeiten als Schätzwerte.</p>
+<p><b>Mengenschreibweise:</b> Ergebnismenge Ω = {1; 2; 3; 4; 5; 6}, Ereignis A = „Primzahl“ = {2; 3; 5}, Gegenereignis Ā = {1; 4; 6}. Unmögliches Ereignis: { }, sicheres Ereignis: Ω.</p>`);
+const SIM = [['ob ein Baby ein Mädchen oder ein Junge wird (je etwa 50 %)', 'Münze werfen', ['Würfel werfen', 'Glücksrad mit 3 gleichen Feldern', 'Urne mit 1 roten und 3 blauen Kugeln']], ['an welchem Wochentag jemand Geburtstag hat', 'Glücksrad mit 7 gleichen Feldern', ['Münze werfen', 'Würfel werfen', 'Glücksrad mit 5 gleichen Feldern']], ['ob eine Spielerin trifft, die 3 von 4 Elfmetern verwandelt', 'Glücksrad mit 4 gleichen Feldern, 3 davon „Tor“', ['Münze werfen', 'Würfel: 1 bis 3 „Tor“', 'Glücksrad mit 3 gleichen Feldern, 1 davon „Tor“']], ['welches von 6 gleich wahrscheinlichen Sammelbildern in einer Packung ist', 'Würfel werfen', ['Münze werfen', 'Glücksrad mit 4 gleichen Feldern', 'Urne mit 2 Kugeln']]];
+const FARB = ['rot', 'blau', 'gelb', 'weiß'];
+auf('zufall', {
+  1: [() => { const n = pick([6, 8, 10, 12]), cols = Array.from({ length: n }, () => pick(FARB.slice(0, 3))), c = pick(cols), k = cols.filter(x => x === c).length; return T(`Das Glücksrad hat ${n} gleich große Felder. Wie groß ist die Wahrscheinlichkeit für „${c}“? (als gekürzter Bruch)`, [A.frac(k, n, { red: true })], `${k} von ${n} Feldern sind ${c}: P = ${F(k, n)} = <b>${FR(k, n)}</b>.`, 'Günstige Felder durch alle Felder.', MB().gluecksrad(cols)); }],
+  2: [() => { const s = R(2, 12), k = 6 - Math.abs(7 - s); return T(`Zwei Würfel werden geworfen. Wie groß ist die Wahrscheinlichkeit für die Augensumme ${s}? (gekürzter Bruch)`, [A.frac(k, 36, { red: true })], `In der 6 · 6-Tabelle kommt die Summe ${s} genau ${k}-mal vor: P = ${F(k, 36)} = <b>${FR(k, 36)}</b>.`, 'Lege eine Tabelle mit allen 36 Ergebnissen an.'); },
+      () => { const [x, r, w] = pick(SIM); return T(`Womit kann man simulieren, ${x}?`, CH(r, w), `<b>${r}</b> – das Zufallsgerät muss dieselben Wahrscheinlichkeiten haben wie der echte Versuch.`, 'Wie viele gleich wahrscheinliche Möglichkeiten gibt es?'); }],
+  3: [() => { const n = pick([2, 3, 4]); return T(`Eine Münze wird ${n}-mal geworfen. Wie groß ist die Wahrscheinlichkeit für „mindestens einmal Kopf“? (gekürzter Bruch)`, [A.frac(2 ** n - 1, 2 ** n, { red: true })], `Gegenereignis: „nie Kopf“ = nur Zahl, P = (½)<sup>${n}</sup> = ${F(1, 2 ** n)} (1. Pfadregel). Also P = 1 − ${F(1, 2 ** n)} = <b>${F(2 ** n - 1, 2 ** n)}</b>.`, 'Rechne mit dem Gegenereignis „kein einziges Mal Kopf“.'); }],
+});
+
+/* ---- Kreise ---- */
+neu('kreise', 'Umfang und Flächeninhalt', `<h3>Lagebeziehungen</h3>
+<p><b>Kreis und Gerade:</b> Entscheidend ist der Abstand d des Mittelpunkts von der Geraden. d &lt; r: <b>Sekante</b> (2 Schnittpunkte) · d = r: <b>Tangente</b> (1 Berührpunkt) · d &gt; r: <b>Passante</b> (kein gemeinsamer Punkt).</p>
+<p><b>Kreis und Kreis</b> (Radien r₁ ≥ r₂, Mittelpunktsabstand d):</p>
+<table class="t"><tr><td>d &gt; r₁ + r₂</td><td>getrennt, außerhalb voneinander</td><td>0 Punkte</td></tr><tr><td>d = r₁ + r₂</td><td>berühren sich von außen</td><td>1 Punkt</td></tr><tr><td>r₁ − r₂ &lt; d &lt; r₁ + r₂</td><td>schneiden sich</td><td>2 Punkte</td></tr><tr><td>d = r₁ − r₂</td><td>berühren sich von innen</td><td>1 Punkt</td></tr><tr><td>d &lt; r₁ − r₂</td><td>der kleine liegt im großen (d = 0: konzentrisch)</td><td>0 Punkte</td></tr></table>
+<div class="merk"><b>Tangente in einem Punkt B konstruieren:</b> 1. Berührungsradius MB zeichnen. 2. In B die Senkrechte zu MB errichten (Geodreieck). Diese Senkrechte ist die Tangente – sie steht immer senkrecht auf dem Berührungsradius.</div>`);
+neu('kreise', 'Winkel am Kreis', `<h3>Zusammengesetzte Figuren</h3>
+<p><b>Vorgehen:</b> 1. Figur in bekannte Teile zerlegen (Rechteck, Dreieck, Halbkreis, Viertelkreis) oder als „großes Teil minus herausgeschnittenes Teil“ sehen. 2. Fehlende Maße aus der Skizze erschließen (Durchmesser des Halbkreises = Rechteckseite!). 3. Flächen addieren bzw. subtrahieren. 4. Beim <b>Umfang</b> nur die Außenlinien zählen – innere Trennlinien gehören nicht dazu.</p>
+<div class="bsp">Rechteck 10 cm × 6 cm mit aufgesetztem Halbkreis über der 6-cm-Seite: A = 60 + ½ · π · 3² ≈ 74,1 cm². u = 10 + 6 + 10 + π · 3 ≈ 35,4 cm.</div>`);
+dazu('kreise', 'Winkel am Kreis', `<p><b>Beweis des Satzes von Thales</b> (siehe Bild): M ist der Mittelpunkt von AB, also sind MA, MB und MC gleich lange Radien. Die Dreiecke AMC und MBC sind deshalb gleichschenklig, ihre Basiswinkel gleich: α bei A und bei C, β bei B und bei C. Im Dreieck ABC gilt α + β + (α + β) = 180°, also 2(α + β) = 180° und <b>α + β = 90°</b>. ∎</p>
+<p><b>Umkehrung:</b> Ist der Winkel bei C ein rechter, liegt C auf dem Thaleskreis über AB. Damit konstruiert man rechtwinklige Dreiecke und Tangenten von einem Punkt außerhalb an einen Kreis.</p>`);
+auf('kreise', {
+  1: [() => { const r = R(3, 9), d = pick([R(0, r - 1), r, R(r + 1, r + 6)]), q = d < r ? 'Sekante' : d === r ? 'Tangente' : 'Passante'; return T(`Ein Kreis hat den Radius ${r} cm. Eine Gerade hat vom Mittelpunkt den Abstand ${d} cm. Wie liegt die Gerade zum Kreis?`, KAT(q, ['Sekante', 'Tangente', 'Passante']), `d ${d < r ? '&lt;' : d === r ? '=' : '&gt;'} r → <b>${q}</b> (${d < r ? '2 Schnittpunkte' : d === r ? '1 Berührpunkt' : 'kein gemeinsamer Punkt'}).`, 'Vergleiche den Abstand mit dem Radius.'); }],
+  2: [() => { const r1 = R(4, 9), r2 = R(1, r1 - 1), k = R(0, 4), d = [r1 + r2 + R(1, 4), r1 + r2, R(r1 - r2 + 1, r1 + r2 - 1), r1 - r2, R(0, r1 - r2 - 1)][k], ok = ['getrennt (außerhalb)', 'berühren sich außen', 'schneiden sich', 'berühren sich innen', 'liegen ineinander'];
+      const kk = d > r1 + r2 ? 0 : d === r1 + r2 ? 1 : d > r1 - r2 ? 2 : d === r1 - r2 ? 3 : 4; return T(`Zwei Kreise haben die Radien r₁ = ${r1} cm und r₂ = ${r2} cm, ihre Mittelpunkte sind ${d} cm voneinander entfernt. Wie liegen sie zueinander?`, KAT(ok[kk], ok), `r₁ + r₂ = ${r1 + r2} cm, r₁ − r₂ = ${r1 - r2} cm, d = ${d} cm → <b>${ok[kk]}</b>.`, 'Vergleiche d mit r₁ + r₂ und mit r₁ − r₂.', MB().kreisLage(r1, r2, d)); },
+      () => { const a = R(20, 70); return T(`C liegt auf dem Halbkreis über AB (Thaleskreis). Der Winkel bei A ist ${a}°. Wie groß ist der Winkel bei B?`, [A.num(90 - a, { u: '°' })], `Nach Thales ist der Winkel bei C 90°. β = 180° − 90° − ${a}° = <b>${90 - a}°</b>.`, 'Welcher Winkel ist nach dem Satz des Thales bekannt?', MB().thales(a)); },
+      () => { const g = R(15, 85), back = Math.random() < .5; return back ? T(`Ein Peripheriewinkel über der Sehne AB ist ${g}° groß. Wie groß ist der Zentriwinkel über derselben Sehne?`, [A.num(2 * g, { u: '°' })], `Der Zentriwinkel ist doppelt so groß: <b>${2 * g}°</b>.`, 'Zentriwinkel = 2 · Peripheriewinkel.') : T(`Der Zentriwinkel über der Sehne AB ist ${2 * g}° groß. Wie groß ist jeder Peripheriewinkel über derselben Sehne (auf derselben Seite wie M)?`, [A.num(g, { u: '°' })], `Peripheriewinkel = Zentriwinkel : 2 = <b>${g}°</b>.`, 'Zentriwinkel = 2 · Peripheriewinkel.'); }],
+  3: [() => { const l = R(6, 12) * 10, r = R(20, 40); return T(`Ein Sportplatz besteht aus einem Rechteck (Länge ${l} m) und zwei Halbkreisen mit dem Radius ${r} m. Berechne Flächeninhalt und Umfang. (ganze Zahlen)`, [A.num(Math.round(l * 2 * r + Math.PI * r * r), { u: 'm²', tol: 1.01, l: 'A' }), A.num(Math.round(2 * l + 2 * Math.PI * r), { u: 'm', tol: 1.01, l: 'u' })], `A = ${l} · ${2 * r} + π · ${r}² ≈ ${N(l * 2 * r)} + ${N(Math.PI * r * r, 1)} ≈ <b>${N(Math.round(l * 2 * r + Math.PI * r * r))} m²</b>. u = 2 · ${l} + 2 · π · ${r} ≈ <b>${N(Math.round(2 * l + 2 * Math.PI * r))} m</b> (die Trennlinien zählen nicht).`, 'Die beiden Halbkreise ergeben zusammen einen ganzen Kreis. Breite des Rechtecks = 2r.', MB().stadion(l, r)); }],
+});
+}
+
+</script>
+<script>
+// Anschauliche Skizzen für das Merkwissen im Fach Mathematik – selbst gezeichnet (SVG), funktionieren offline und im Druck.
+// Jedes Bild wird am Ende des passenden Abschnitts (<h3>…</h3>) eingefügt. LP.MB enthält Skizzen für Aufgaben.
+{
+const r1 = n => Math.round(n * 10) / 10;
+const cl = c => c ? ` class="${c}"` : '';
+const L = (x1, y1, x2, y2, c) => `<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}"${cl(c)}/>`;
+const P = (d, c) => `<path d="${d}"${cl(c)}/>`;
+const R = (x, y, w, h, c, rx = 0) => `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}"${rx ? ` rx="${rx}"` : ''}${cl(c)}/>`;
+const C = (x, y, r, c) => `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(r)}"${cl(c)}/>`;
+const E = (x, y, rx, ry, c) => `<ellipse cx="${r1(x)}" cy="${r1(y)}" rx="${r1(rx)}" ry="${r1(ry)}"${cl(c)}/>`;
+const PG = (pts, c) => `<polygon points="${pts.map(p => r1(p[0]) + ',' + r1(p[1])).join(' ')}"${cl(c)}/>`;
+const PL = (pts, c) => `<polyline points="${pts.map(p => r1(p[0]) + ',' + r1(p[1])).join(' ')}"${cl(c)}/>`;
+const T = (x, y, s, c, a = 'middle') => `<text x="${r1(x)}" y="${r1(y)}" text-anchor="${a}"${cl(c)}>${s}</text>`;
+const G = (c, ...inner) => `<g class="${c}">${inner.join('')}</g>`;
+const head = (x1, y1, x2, y2, s = 10) => { const a = Math.atan2(y2 - y1, x2 - x1), p = b => [x2 - s * Math.cos(a - b), y2 - s * Math.sin(a - b)]; return PG([[x2, y2], p(.42), p(-.42)], 'ah'); };
+const A = (x1, y1, x2, y2, c = '', s = 10) => { const a = Math.atan2(y2 - y1, x2 - x1); return G(c, L(x1, y1, x2 - s * .6 * Math.cos(a), y2 - s * .6 * Math.sin(a)), head(x1, y1, x2, y2, s)); };
+const rnd = i => { const s = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return s - Math.floor(s); };
+// Punkt auf Kreis (Mathe-Winkel: gegen den Uhrzeigersinn, 0° = rechts)
+const pk = (cx, cy, r, a) => [cx + r * Math.cos(a * Math.PI / 180), cy - r * Math.sin(a * Math.PI / 180)];
+// Kreisbogen von a1 nach a2 (gegen den Uhrzeigersinn); wedge = gefüllter Sektor
+const arcP = (cx, cy, r, a1, a2) => { const [x1, y1] = pk(cx, cy, r, a1), [x2, y2] = pk(cx, cy, r, a2); return `M${r1(x1)},${r1(y1)} A${r},${r} 0 ${((a2 - a1) % 360 + 360) % 360 > 180 ? 1 : 0} 0 ${r1(x2)},${r1(y2)}`; };
+const arc = (cx, cy, r, a1, a2, c) => P(arcP(cx, cy, r, a1, a2), c);
+const wedge = (cx, cy, r, a1, a2, c) => a2 - a1 >= 359.9 ? C(cx, cy, r, c) : P(`M${r1(cx)},${r1(cy)} L${arcP(cx, cy, r, a1, a2).slice(1)} Z`, c);
+const deg = (x1, y1, x2, y2) => Math.atan2(-(y2 - y1), x2 - x1) * 180 / Math.PI;
+// Winkel am Scheitel V zwischen den Strahlen zu P und Q (kleinerer Winkel)
+const angAt = (V, Pp, Q, r, c, lab, lr = r + 14, lc = '') => {
+  let a1 = deg(V[0], V[1], Pp[0], Pp[1]), a2 = deg(V[0], V[1], Q[0], Q[1]); let d = ((a2 - a1) % 360 + 360) % 360; if (d > 180) { [a1, a2] = [a2, a1]; d = 360 - d; }
+  const m = pk(V[0], V[1], lr, a1 + d / 2);
+  return wedge(V[0], V[1], r, a1, a1 + d, c) + (lab ? T(m[0], m[1] + 5, lab, lc) : '');
+};
+const rightMark = (V, Pp, Q, s = 10) => { const u = [(Pp[0] - V[0]), (Pp[1] - V[1])], w = [(Q[0] - V[0]), (Q[1] - V[1])], lu = Math.hypot(...u), lw = Math.hypot(...w); const a = [V[0] + u[0] / lu * s, V[1] + u[1] / lu * s], b = [V[0] + w[0] / lw * s, V[1] + w[1] / lw * s]; return PL([a, [a[0] + b[0] - V[0], a[1] + b[1] - V[1]], b], 'thin'); };
+const tick = (p, q, n = 1) => { const mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, l = Math.hypot(q[0] - p[0], q[1] - p[1]), ux = (q[0] - p[0]) / l, uy = (q[1] - p[1]) / l; let s = ''; for (let i = 0; i < n; i++) { const o = (i - (n - 1) / 2) * 5; s += L(mx + ux * o - uy * 6, my + uy * o + ux * 6, mx + ux * o + uy * 6, my + uy * o - ux * 6, 'thin'); } return s; };
+// Bruch als Text: Zähler, Bruchstrich, Nenner
+const fr = (x, y, n, d, c = 'sm') => T(x, y - 4, n, c) + L(x - 8, y, x + 8, y, 'thin') + T(x, y + 13, d, c);
+// Zahlengerade: gibt [svg, X] zurück
+const axis = (xa, xb, y, v0, v1, step = 1, every = 1, f = v => LP.N(v)) => {
+  const X = v => xa + (v - v0) * (xb - xa) / (v1 - v0);
+  let s = A(xa - 8, y, xb + 16, y, '', 9);
+  for (let v = v0, i = 0; v <= v1 + 1e-9; v = LP.round(v + step, 6), i++) { const big = i % every === 0; s += L(X(v), y - (big ? 6 : 3), X(v), y + (big ? 6 : 3), big ? '' : 'thin'); if (big && f) s += T(X(v), y + 22, f(v), 'sm'); }
+  return [s, X];
+};
+const fig = (w, h, alt, cap, inner) => `<figure class="ill" style="max-width:${Math.round(w * 1.3)}px"><svg class="il" viewBox="0 0 ${w} ${h}" role="img" aria-label="${alt}">${inner}</svg><figcaption>${cap}</figcaption></figure>`;
+const sk = (w, h, inner) => `<svg class="il" viewBox="0 0 ${w} ${h}" role="img" aria-label="Skizze">${inner}</svg>`;
+
+/* ===================== Grundschule ===================== */
+const punktfeld = () => {
+  let s = '';
+  for (let r = 0; r < 7; r++) for (let c = 0; c < 8; c++) s += C(40 + c * 18, 22 + r * 18 + (r >= 5 ? 10 : 0), 5.5, r < 5 ? 'f-s nos' : 'f-n nos');
+  s += L(26, 22 + 4.5 * 18 + 5, 180, 22 + 4.5 * 18 + 5, 'dash') + T(196, 62, '5 · 8 = 40', '', 'start') + T(196, 124, '2 · 8 = 16', '', 'start') + T(196, 158, '7 · 8 = 56', 'c-red', 'start');
+  return fig(320, 170, 'Punktfeld 7 mal 8', 'Schwierige Aufgaben zerlegt man in Kernaufgaben: 7 · 8 = 5 · 8 + 2 · 8 = 40 + 16 = 56.', s);
+};
+const stellenwerttafel = () => {
+  const H = ['HT', 'ZT', 'T', 'H', 'Z', 'E'], V = [3, 0, 5, 7, 4, 2]; let s = '';
+  H.forEach((h, i) => { s += R(20 + i * 50, 14, 50, 26, 'f-tint') + R(20 + i * 50, 40, 50, 34) + T(45 + i * 50, 32, h) + T(45 + i * 50, 64, V[i], 'c-blue'); });
+  s += T(170, 98, '305 742 = 3 HT + 0 ZT + 5 T + 7 H + 4 Z + 2 E', 'sm');
+  return fig(340, 108, 'Stellenwerttafel', 'In der Stellenwerttafel hat jede Ziffer ihren Platz. Eine 0 hält die Stelle frei. HT = Hunderttausender, ZT = Zehntausender, T = Tausender, H = Hunderter, Z = Zehner, E = Einer.', s);
+};
+const zahlenstrahl = () => {
+  let [s, X] = axis(20, 380, 70, 0, 1000, 50, 4, v => v % 200 === 0 ? LP.N(v) : '');
+  s += G('c-red', A(X(350), 30, X(350), 58, '', 8), T(X(350), 24, '350', 'sm')) + G('c-blue', A(X(780), 30, X(780), 58, '', 8), T(X(780), 24, '780', 'sm'));
+  return fig(400, 104, 'Zahlenstrahl bis 1000', 'Am Zahlenstrahl liegt jede Zahl an ihrem Platz: Je weiter rechts, desto größer. 350 liegt genau zwischen 300 und 400.', s);
+};
+const uhr = () => {
+  const cx = 90, cy = 90, r = 72, at = (rr, a) => [cx + rr * Math.sin(a * Math.PI / 180), cy - rr * Math.cos(a * Math.PI / 180)];
+  let s = C(cx, cy, r, 'f-bg') + C(cx, cy, r + 3);
+  for (let i = 0; i < 60; i++) { const [x1, y1] = at(r, i * 6), [x2, y2] = at(r - (i % 5 ? 4 : 9), i * 6); s += L(x1, y1, x2, y2, i % 5 ? 'thin' : ''); }
+  for (let h = 1; h <= 12; h++) { const [x, y] = at(r - 21, h * 30); s += T(x, y + 5, h, 'sm'); }
+  const [hx, hy] = at(38, 232.5), [mx, my] = at(58, 270);
+  s += L(cx, cy, hx, hy, 'thick c-blue') + L(cx, cy, mx, my, 'c-red thick') + C(cx, cy, 4, 'f-ink nos');
+  s += T(190, 70, '7:45 Uhr', '', 'start') + T(190, 92, 'Viertel vor acht', 'sm', 'start') + T(190, 118, 'abends: 19:45 Uhr', 'sm', 'start') + T(190, 150, 'kurz: Stunden', 'sm c-blue', 'start') + T(190, 166, 'lang: Minuten', 'sm c-red', 'start');
+  return fig(340, 182, 'Uhr mit 7:45 Uhr', 'Der kurze Zeiger zeigt die Stunden, der lange die Minuten. Steht der lange Zeiger auf der 9, ist es Viertel vor.', s);
+};
+const figuren = () => {
+  let s = R(20, 20, 60, 60, 'f-tint') + R(110, 30, 90, 50, 'f-tint') + PG([[230, 80], [300, 80], [255, 20]], 'f-tint') + C(355, 50, 32, 'f-tint') + PG([[430, 80], [475, 80], [495, 20], [450, 20]], 'f-tint');
+  s += [['Quadrat', 50], ['Rechteck', 155], ['Dreieck', 265], ['Kreis', 355], ['Parallelogramm', 462]].map(([n, x]) => T(x, 104, n, 'sm')).join('');
+  return fig(510, 112, 'Ebene Figuren', 'Ebene Figuren sind flach. Quadrat: 4 gleich lange Seiten, 4 rechte Winkel. Rechteck: 4 rechte Winkel. Dreieck: 3 Ecken. Kreis: keine Ecken. Parallelogramm: gegenüberliegende Seiten parallel.', s);
+};
+const koerper = () => {
+  const box = (x, y, w, h, d) => { const o = d * .5; return PG([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], 'f-tint') + PG([[x, y], [x + o, y - o], [x + w + o, y - o], [x + w, y]], 'f-bg') + PG([[x + w, y], [x + w + o, y - o], [x + w + o, y + h - o], [x + w, y + h]], 'f-shade'); };
+  let s = box(14, 44, 44, 44, 30) + box(92, 54, 62, 34, 26);
+  s += C(206, 62, 28, 'f-tint') + E(206, 62, 28, 8, 'thin dash');
+  s += P('M252,34 v48 a20,7 0 0 0 40,0 v-48', 'f-tint') + E(272, 34, 20, 7, 'f-bg');
+  s += P('M318,86 L340,26 L362,86', 'f-tint') + E(340, 86, 22, 7, 'f-tint');
+  s += PG([[390, 86], [430, 86], [444, 72], [404, 72]], 'thin dash') + PG([[390, 86], [430, 86], [418, 24]], 'f-tint') + PG([[430, 86], [444, 72], [418, 24]], 'f-shade') + L(390, 86, 430, 86);
+  s += [['Würfel', 40], ['Quader', 125], ['Kugel', 206], ['Zylinder', 272], ['Kegel', 340], ['Pyramide', 418]].map(([n, x]) => T(x, 114, n, 'sm')).join('');
+  return fig(460, 122, 'Körper', 'Körper sind räumlich. Würfel und Quader haben 8 Ecken, 12 Kanten und 6 Flächen. Kugel, Zylinder und Kegel haben gekrümmte Flächen und können rollen.', s);
+};
+const symmetrie = () => {
+  let s = PG([[30, 120], [110, 120], [110, 70], [70, 30], [30, 70]], 'f-tint') + R(58, 92, 24, 28, 'f-bg') + L(70, 18, 70, 132, 'dash c-red');
+  s += R(150, 50, 110, 60, 'f-tint') + L(205, 38, 205, 122, 'dash c-red') + L(138, 80, 272, 80, 'dash c-red');
+  s += R(300, 40, 80, 80, 'f-tint') + G('c-red', L(340, 30, 340, 130, 'dash'), L(290, 80, 390, 80, 'dash'), L(292, 32, 388, 128, 'dash'), L(388, 32, 292, 128, 'dash'));
+  s += T(70, 150, 'Haus: 1 Achse', 'sm') + T(205, 150, 'Rechteck: 2 Achsen', 'sm') + T(340, 150, 'Quadrat: 4 Achsen', 'sm');
+  return fig(400, 158, 'Symmetrieachsen', 'Faltet man eine Figur an der Symmetrieachse (rot), liegen beide Hälften genau aufeinander. Ein Spiegel auf der Achse zeigt die ganze Figur.', s);
+};
+const kombibaum = () => {
+  let s = C(30, 95, 5, 'f-ink nos');
+  [['Jeans', 50], ['Shorts', 140]].forEach(([h, y], i) => {
+    s += L(30, 95, 120, y) + R(120, y - 13, 70, 26, 'f-bg', 6) + T(155, y + 5, h, 'sm');
+    ['rot', 'gelb', 'grün'].forEach((t, j) => { const yy = y - 26 + j * 26; s += L(190, y, 240, yy) + T(246, yy + 4, t + '-Shirt', 'sm', 'start'); });
+  });
+  s += T(340, 90, '2 · 3', 'c-red') + T(340, 110, '= 6', 'c-red') + T(340, 128, 'Möglichkeiten', 'sm');
+  return fig(380, 180, 'Baumdiagramm Kleidung', 'Zu jeder der 2 Hosen passt jedes der 3 Shirts: 2 · 3 = 6 Möglichkeiten. Ein Baumdiagramm zeigt alle Möglichkeiten, ohne eine zu vergessen.', s);
+};
+
+/* ===================== Klasse 5/6 ===================== */
+const faktorbaum = () => {
+  const n = [[160, 25, '60'], [100, 75, '6'], [220, 75, '10'], [70, 125, '2'], [130, 125, '3'], [190, 125, '2'], [250, 125, '5']];
+  let s = L(160, 25, 100, 75) + L(160, 25, 220, 75) + L(100, 75, 70, 125) + L(100, 75, 130, 125) + L(220, 75, 190, 125) + L(220, 75, 250, 125);
+  n.forEach(([x, y, t], i) => { s += C(x, y, 15, i > 2 ? 'f-bg c-red' : 'f-bg') + T(x, y + 5, t, i > 2 ? 'c-red' : ''); });
+  s += T(160, 166, '60 = 2 · 2 · 3 · 5 = 2² · 3 · 5');
+  return fig(320, 176, 'Faktorbaum für 60', 'Im Faktorbaum zerlegt man so lange in Faktoren, bis nur noch Primzahlen (rot umkreist) übrig sind. Egal wie man anfängt – die Primfaktoren sind immer dieselben.', s);
+};
+const bruchbilder = () => {
+  let s = '';
+  for (let k = 0; k < 4; k++) s += wedge(70, 75, 50, 90 - (k + 1) * 90, 90 - k * 90, k < 3 ? 'f-s' : 'f-bg');
+  for (let k = 0; k < 5; k++) s += R(170 + k * 30, 50, 30, 50, k < 2 ? 'f-s' : 'f-bg');
+  s += fr(70, 150, '3', '4', '') + fr(245, 150, '2', '5', '') + T(105, 146, '← Zähler: genommene Teile', 'sm', 'start') + T(105, 166, '← Nenner: gleiche Teile im Ganzen', 'sm', 'start');
+  return fig(360, 178, 'Brüche als Teile eines Ganzen', 'Der Nenner sagt, in wie viele gleich große Teile das Ganze geteilt wird. Der Zähler sagt, wie viele Teile man nimmt.', s);
+};
+const bruchZahlenstrahl = () => {
+  let [s, X] = axis(30, 390, 66, 0, 2, .25, 1, null);
+  [['1', '4'], ['1', '2'], ['3', '4'], null, ['5', '4'], ['3', '2'], ['7', '4']].forEach((f, i) => { if (f) s += fr(X((i + 1) / 4), 30, f[0], f[1]); });
+  s += T(X(0), 40, '0', 'sm') + T(X(1), 40, '1', 'sm') + T(X(2), 40, '2', 'sm');
+  ['0', '0,25', '0,5', '0,75', '1', '1,25', '1,5', '1,75', '2'].forEach((d, i) => { s += T(X(i / 4), 92, d, 'sm c-blue'); });
+  return fig(420, 104, 'Brüche und Dezimalbrüche am Zahlenstrahl', 'Jeder Bruch hat seinen Platz am Zahlenstrahl. Oben als Bruch, unten (blau) als Dezimalbruch: 3/4 = 0,75 und 3/2 = 1,5.', s);
+};
+const erweitern = () => {
+  let s = '';
+  [[1, 1], [1, 2], [1, 4]].forEach(([_, k], i) => {
+    const x0 = 20 + i * 125;
+    for (let c = 0; c < 3; c++) for (let r = 0; r < k; r++) s += R(x0 + c * 30, 20 + r * 60 / k, 30, 60 / k, c === 0 ? 'f-s' : 'f-bg');
+    s += fr(x0 + 45, 112, String(k), String(3 * k), '');
+    if (i < 2) s += T(x0 + 108, 115, '=', '');
+  });
+  return fig(370, 138, 'Erweitern von Brüchen', 'Erweitern mit 2 und mit 4: Die blaue Fläche bleibt gleich groß, sie ist nur feiner eingeteilt. 1/3 = 2/6 = 4/12. Kürzen ist der umgekehrte Weg.', s);
+};
+const stellenwertDezimal = () => {
+  const H = ['H', 'Z', 'E', 'z', 'h', 't'], V = ['', '2', '3', '0', '7', '5']; let s = '';
+  H.forEach((h, i) => { s += R(20 + i * 50, 14, 50, 26, i < 3 ? 'f-tint' : 'f-s') + R(20 + i * 50, 40, 50, 34) + T(45 + i * 50, 32, h) + T(45 + i * 50, 64, V[i], 'c-blue'); });
+  s += L(170, 10, 170, 78, 'thick c-red') + C(170, 70, 3.5, 'f-red nos') + T(170, 98, '23,075 = 2 Z + 3 E + 0 z + 7 h + 5 t', 'sm');
+  return fig(340, 106, 'Erweiterte Stellenwerttafel', 'Rechts vom Komma: z = Zehntel, h = Hundertstel, t = Tausendstel. 0,075 = 75/1000.', s);
+};
+const hunderterfeld = () => {
+  let s = '';
+  for (let i = 0; i < 100; i++) s += R(20 + (i % 10) * 14, 14 + Math.floor(i / 10) * 14, 14, 14, i < 25 ? 'f-s thin' : 'f-bg thin');
+  s += T(180, 50, '25 von 100', '', 'start') + T(180, 74, '= 25 %', 'c-red', 'start') + T(180, 98, '= 1/4 = 0,25', 'sm', 'start');
+  return fig(340, 164, 'Hunderterfeld mit 25 %', 'Prozent heißt „von Hundert“. 25 von 100 Kästchen sind 25 % – das ist ein Viertel.', s);
+};
+const einheitenFlaeche = () => {
+  let s = R(20, 20, 120, 120, 'f-tint');
+  for (let i = 1; i < 10; i++) s += L(20 + i * 12, 20, 20 + i * 12, 140, 'thin c-grid') + L(20, 20 + i * 12, 140, 20 + i * 12, 'thin c-grid');
+  s += R(20, 20, 12, 12, 'f-red nos') + R(20, 20, 120, 120) + T(80, 160, '1 dm² = 100 cm²', 'sm') + A(58, 8, 34, 22, 'c-red', 7) + T(62, 10, '1 cm²', 'sm c-red', 'start');
+  const x = 200, y = 60, a = 80, o = 30;
+  s += PG([[x, y], [x + a, y], [x + a, y + a], [x, y + a]], 'f-water') + PG([[x, y], [x + o, y - o], [x + a + o, y - o], [x + a, y]], 'f-water') + PG([[x + a, y], [x + a + o, y - o], [x + a + o, y + a - o], [x + a, y + a]], 'f-shade');
+  s += T(x + a / 2, y + a + 20, '1 dm³ = 1 l', 'sm') + T(x + a / 2, y + a + 36, '(10 cm · 10 cm · 10 cm)', 'sm');
+  return fig(330, 178, 'Flächen- und Volumeneinheiten', 'Ein Quadrat mit 1 dm Seitenlänge enthält 10 · 10 = 100 Quadrate mit 1 cm² – darum ist die Umrechnungszahl bei Flächen 100. Ein Würfel mit 1 dm Kantenlänge fasst genau 1 Liter.', s);
+};
+const massstab = () => {
+  let s = R(20, 14, 360, 80, 'f-earth', 6) + P('M20,74 C90,60 150,90 220,64 S330,40 380,52', 'c-field thick');
+  s += L(80, 40, 320, 40, 'dash c-red') + C(80, 40, 5, 'f-ink nos') + C(320, 40, 5, 'f-ink nos') + T(80, 32, 'A') + T(320, 32, 'B');
+  s += R(80, 104, 240, 14, 'f-wood'); for (let i = 0; i <= 4; i++) s += L(80 + i * 60, 104, 80 + i * 60, 112) + T(80 + i * 60, 132, i + ' cm', 'sm');
+  s += T(200, 156, 'Maßstab 1 : 25 000 → 4 cm · 25 000 = 100 000 cm = 1 km', 'sm');
+  return fig(400, 166, 'Maßstab auf einer Karte', 'Auf der Karte sind A und B 4 cm voneinander entfernt. Beim Maßstab 1 : 25 000 ist 1 cm auf der Karte 25 000 cm = 250 m in Wirklichkeit.', s);
+};
+const rechenkette = () => {
+  let s = '';
+  [['x', 30], ['3x', 165], ['3x + 5', 300]].forEach(([t, x]) => { s += R(x - 6, 46, 82, 34, 'f-bg', 6) + T(x + 35, 68, t); });
+  s += A(106, 56, 159, 56, '', 8) + T(132, 48, '· 3', 'sm') + A(241, 56, 294, 56, '', 8) + T(268, 48, '+ 5', 'sm');
+  s += G('c-red', A(159, 72, 106, 72, '', 8), T(132, 90, ': 3', 'sm'), A(294, 72, 241, 72, '', 8), T(268, 90, '− 5', 'sm'), T(65, 108, '7'), T(200, 108, '21'), T(335, 108, '26'));
+  return fig(400, 118, 'Rechenkette rückwärts', 'Gleichung 3 · x + 5 = 26: Vorwärts wird erst mal 3, dann plus 5 gerechnet. Rückwärts (rot) macht man es mit den Umkehroperationen in umgekehrter Reihenfolge: 26 − 5 = 21, 21 : 3 = 7.', s);
+};
+const waage = () => {
+  let s = PG([[200, 74], [184, 168], [216, 168]], 'f-metal') + L(60, 70, 340, 70, 'thick') + C(200, 70, 4, 'f-ink nos');
+  s += G('thin', L(110, 70, 52, 130), L(110, 70, 168, 130), L(290, 70, 232, 130), L(290, 70, 348, 130));
+  s += P('M46,130 L174,130 L160,142 L60,142 Z', 'f-metal') + P('M226,130 L354,130 L340,142 L240,142 Z', 'f-metal');
+  for (let i = 0; i < 3; i++) s += R(62 + i * 28, 104, 24, 24, 'f-s', 3) + T(74 + i * 28, 121, 'x', 'sm');
+  for (let i = 0; i < 2; i++) s += R(146 + i * 15, 115, 13, 13, 'f-wood', 2);
+  for (let i = 0; i < 11; i++) s += R(240 + (i % 6) * 18, 115 - Math.floor(i / 6) * 15, 13, 13, 'f-wood', 2);
+  s += T(110, 186, '3x + 2', '') + T(200, 186, '=', '') + T(290, 186, '11', '') + T(200, 208, '| − 2 auf beiden Seiten → 3x = 9   | : 3 → x = 3', 'sm');
+  return fig(400, 216, 'Waagemodell für Gleichungen', 'Eine Gleichung ist wie eine Waage im Gleichgewicht. Nimmt man auf beiden Seiten dasselbe weg (2 Würfel) oder teilt beide Seiten gleich auf (durch 3), bleibt sie im Gleichgewicht.', s);
+};
+const grundbegriffe = () => {
+  let s = L(20, 30, 110, 30, 'thick') + C(20, 30, 4, 'f-ink nos') + C(110, 30, 4, 'f-ink nos') + T(20, 22, 'A', 'sm') + T(110, 22, 'B', 'sm');
+  s += A(150, 30, 248, 30, 'thick', 10) + C(150, 30, 4, 'f-ink nos') + T(150, 22, 'A', 'sm');
+  s += A(320, 30, 284, 30, 'thick', 10) + A(320, 30, 386, 30, 'thick', 10) + T(330, 22, 'g', 'sm');
+  s += T(65, 54, 'Strecke AB', 'sm') + T(200, 54, 'Strahl', 'sm') + T(335, 54, 'Gerade', 'sm');
+  s += L(20, 90, 180, 90) + L(20, 140, 180, 140) + T(186, 94, 'g', 'sm', 'start') + T(186, 144, 'h', 'sm', 'start') + G('c-red', A(100, 92, 100, 138, 'thin', 7), A(100, 138, 100, 92, 'thin', 7), T(106, 120, 'Abstand', 'sm', 'start')) + T(100, 166, 'g ∥ h (parallel)', 'sm');
+  s += L(230, 115, 370, 115) + L(300, 76, 300, 154) + rightMark([300, 115], [370, 115], [300, 76]) + T(376, 119, 'g', 'sm', 'start') + T(306, 82, 'h', 'sm', 'start') + T(300, 172, 'g ⊥ h (senkrecht)', 'sm');
+  return fig(400, 180, 'Strecke, Strahl, Gerade, parallel, senkrecht', 'Eine Strecke hat zwei Endpunkte, ein Strahl einen Anfangspunkt, eine Gerade ist nach beiden Seiten unbegrenzt. Den Abstand paralleler Geraden misst man senkrecht.', s);
+};
+const winkelarten = () => {
+  let s = '';
+  [['spitz', 50, '< 90°'], ['recht', 90, '= 90°'], ['stumpf', 140, '> 90°'], ['gestreckt', 180, '= 180°'], ['überstumpf', 250, '> 180°'], ['Vollwinkel', 360, '= 360°']].forEach(([n, a, t], i) => {
+    const x = 70 + (i % 3) * 125, y = 52 + Math.floor(i / 3) * 100, [ex, ey] = pk(x, y, 46, a);
+    s += wedge(x, y, 18, 0, a, 'f-n thin') + L(x, y, x + 46, y, 'thick') + L(x, y, ex, ey, 'thick') + C(x, y, 2.5, 'f-ink nos');
+    if (a === 90) s += rightMark([x, y], [x + 46, y], [ex, ey], 9);
+    s += T(x, y + (a > 180 ? 46 : 26), `${n} ${t}`, 'sm');
+  });
+  return fig(380, 206, 'Winkelarten', 'Winkelarten nach ihrer Größe: spitz (unter 90°), recht (90°), stumpf (zwischen 90° und 180°), gestreckt (180°), überstumpf (zwischen 180° und 360°), Vollwinkel (360°).', s);
+};
+const winkelBezeichnung = () => {
+  const S = [50, 150], Ap = [300, 150], B = pk(50, 150, 220, 38);
+  let s = angAt(S, Ap, B, 42, 'f-n thin', 'α', 60, 'c-red') + L(...S, ...Ap, 'thick') + L(...S, ...B, 'thick') + C(...S, 4, 'f-ink nos') + C(...Ap, 4, 'f-ink nos') + C(...B, 4, 'f-ink nos');
+  s += T(S[0] - 12, S[1] + 5, 'S', '', 'end') + T(Ap[0], Ap[1] + 20, 'A') + T(B[0] + 10, B[1] + 4, 'B', '', 'start') + T(230, 172, 'Schenkel SA', 'sm') + T(150, 82, 'Schenkel SB', 'sm', 'end') + T(36, 174, 'Scheitelpunkt S', 'sm', 'start');
+  s += T(320, 60, '∢ASB = α', '', 'end');
+  return fig(330, 180, 'Bezeichnung eines Winkels', 'Ein Winkel besteht aus dem Scheitelpunkt S und zwei Schenkeln. Man schreibt ∢ASB (der Scheitelpunkt steht in der Mitte) oder benutzt griechische Buchstaben α, β, γ.', s);
+};
+const stufenWechsel = () => {
+  let s = '';
+  [['Stufenwinkel', 'ur', 'ur'], ['Wechselwinkel', 'll', 'ur']].forEach(([n, top, bot], i) => {
+    const x0 = 10 + i * 210, al = 60, yT = 50, yB = 130, tx = x0 + 120, bx = tx - (yB - yT) / Math.tan(al * Math.PI / 180), sec = { ur: [0, al], ll: [180, 180 + al] };
+    s += L(x0 + 4, yT, x0 + 196, yT) + L(x0 + 4, yB, x0 + 196, yB);
+    const ux = Math.cos(al * Math.PI / 180), uy = Math.sin(al * Math.PI / 180); s += L(tx + 36 * ux, yT - 36 * uy, bx - 36 * ux, yB + 36 * uy);
+    s += wedge(tx, yT, 20, ...sec[top], 'f-n thin') + wedge(bx, yB, 20, ...sec[bot], 'f-n thin');
+    s += T(x0 + 100, 178, n, 'sm');
+  });
+  return fig(420, 186, 'Stufenwinkel und Wechselwinkel', 'An geschnittenen Parallelen: Stufenwinkel liegen auf derselben Seite in gleicher Lage (wie Stufen), Wechselwinkel liegen über Kreuz. Beide Paare sind gleich groß.', s);
+};
+const abbildungen = () => {
+  let s = '';
+  // Achsenspiegelung
+  { const ax = 75, o = [[20, 120], [55, 120], [40, 60]], m = o.map(([x, y]) => [2 * ax - x, y]);
+    s += L(ax, 20, ax, 150, 'dash c-red') + PG(o, 'f-s') + PG(m, 'f-n') + L(40, 60, 110, 60, 'thin dash c-mut') + rightMark([ax, 60], [110, 60], [ax, 20], 7); }
+  // Verschiebung
+  { const o = [[160, 140], [195, 140], [175, 105]], d = [60, -60], m = o.map(([x, y]) => [x + d[0], y + d[1]]);
+    s += PG(o, 'f-s') + PG(m, 'f-n') + A(o[2][0], o[2][1], m[2][0], m[2][1], 'c-red', 9); }
+  // Drehung um Z
+  { const Z = [360, 110], o = [[20, 10], [55, 10], [40, -20]].map(([dx, dy]) => [Z[0] + dx, Z[1] + dy]), m = [[20, 10], [55, 10], [40, -20]].map(([dx, dy]) => [Z[0] + dy, Z[1] - dx]);
+    s += PG(o, 'f-s') + PG(m, 'f-n') + C(...Z, 3.5, 'f-ink nos') + T(Z[0] - 6, Z[1] + 18, 'Z', 'sm') + L(...Z, ...o[1], 'thin dash c-mut') + L(...Z, ...m[1], 'thin dash c-mut') + G('c-red', arc(Z[0], Z[1], 30, -10, 75, 'thin')) + T(Z[0] + 30, Z[1] - 26, '90°', 'sm c-red', 'start'); }
+  s += T(75, 172, 'Achsenspiegelung', 'sm') + T(215, 172, 'Verschiebung', 'sm') + T(360, 172, 'Drehung', 'sm');
+  return fig(440, 182, 'Spiegelung, Verschiebung, Drehung', 'Blau ist das Original, rot das Bild. Spiegelung: Bildpunkt auf dem Lot zur Achse, gleich weit entfernt. Verschiebung: alle Punkte um denselben Pfeil. Drehung: um das Zentrum Z mit festem Winkel. Original und Bild sind deckungsgleich.', s);
+};
+const innenwinkel = () => {
+  const Ap = [30, 150], B = [200, 150], Cp = [80, 40];
+  let s = angAt(Ap, B, Cp, 24, 'f-s', 'α', 36) + angAt(B, Ap, Cp, 24, 'f-n', 'β', 38) + angAt(Cp, Ap, B, 22, 'f-earth', 'γ', 34) + PG([Ap, B, Cp]);
+  const a = (V, Pp, Q) => { let d = Math.abs(deg(V[0], V[1], Pp[0], Pp[1]) - deg(V[0], V[1], Q[0], Q[1])); return d > 180 ? 360 - d : d; };
+  const al = a(Ap, B, Cp), be = a(B, Ap, Cp), X = [330, 150];
+  s += wedge(...X, 40, 0, be, 'f-n') + wedge(...X, 40, be, 180 - al, 'f-earth') + wedge(...X, 40, 180 - al, 180, 'f-s') + L(240, 150, 420, 150, 'thick');
+  const lb = (m, t) => { const [x, y] = pk(...X, 56, m); return T(x, y + 5, t); };
+  s += lb(be / 2, 'β') + lb(be + (180 - al - be) / 2, 'γ') + lb(180 - al / 2, 'α') + T(330, 182, 'α + β + γ = 180°', 'c-red');
+  return fig(430, 192, 'Innenwinkelsumme im Dreieck', 'Schneidet man die drei Ecken eines Papierdreiecks ab und legt sie aneinander, ergeben sie einen gestreckten Winkel: α + β + γ = 180°.', s);
+};
+const dreiecksarten = () => {
+  let s = '';
+  const t1 = [[[20, 84], [110, 84], [70, 16]], [[140, 84], [230, 84], [140, 24]], [[255, 84], [370, 84], [282, 50]]];
+  t1.forEach(p => { s += PG(p, 'f-tint'); });
+  s += rightMark([140, 84], [230, 84], [140, 24]) + angAt([282, 50], [255, 84], [370, 84], 14, 'f-n thin');
+  ['spitzwinklig', 'rechtwinklig', 'stumpfwinklig'].forEach((n, i) => { s += T(65 + i * 125, 104, n, 'sm'); });
+  const u = [[20, 180], [115, 180], [45, 128]], gs = [[145, 180], [225, 180], [185, 116]], gl = [[265, 180], [345, 180], [305, 180 - 69.3]];
+  s += PG(u, 'f-tint') + PG(gs, 'f-tint') + tick(gs[0], gs[2]) + tick(gs[1], gs[2]) + PG(gl, 'f-tint') + tick(gl[0], gl[1]) + tick(gl[1], gl[2]) + tick(gl[0], gl[2]);
+  ['unregelmäßig', 'gleichschenklig', 'gleichseitig'].forEach((n, i) => { s += T(67 + i * 120, 200, n, 'sm'); });
+  return fig(380, 208, 'Dreiecksarten', 'Oben nach den Winkeln: alle spitz, ein rechter Winkel, ein stumpfer Winkel. Unten nach den Seiten: alle verschieden, zwei gleich lange Schenkel, alle drei Seiten gleich lang (Striche markieren gleich lange Seiten).', s);
+};
+const umkreisInkreis = () => {
+  const cc = (a, b, c) => { const d = 2 * (a[0] * (b[1] - c[1]) + b[0] * (c[1] - a[1]) + c[0] * (a[1] - b[1])); const sq = p => p[0] ** 2 + p[1] ** 2; return [(sq(a) * (b[1] - c[1]) + sq(b) * (c[1] - a[1]) + sq(c) * (a[1] - b[1])) / d, (sq(a) * (c[0] - b[0]) + sq(b) * (a[0] - c[0]) + sq(c) * (b[0] - a[0])) / d]; };
+  const Ap = [30, 150], B = [170, 150], Cp = [70, 48], U = cc(Ap, B, Cp), Ru = Math.hypot(U[0] - Ap[0], U[1] - Ap[1]);
+  let s = C(...U, Ru, 'c-red') + PG([Ap, B, Cp], 'f-tint') + C(...U, 3.5, 'f-red nos');
+  [[Ap, B], [B, Cp], [Cp, Ap]].forEach(([p, q]) => { const m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; s += L(...m, ...U, 'dash c-red') + rightMark(m, q, U, 7); });
+  const A2 = [240, 160], B2 = [390, 160], C2 = [290, 50], la = Math.hypot(B2[0] - C2[0], B2[1] - C2[1]), lb = Math.hypot(A2[0] - C2[0], A2[1] - C2[1]), lc = Math.hypot(A2[0] - B2[0], A2[1] - B2[1]), pp = la + lb + lc;
+  const I = [(la * A2[0] + lb * B2[0] + lc * C2[0]) / pp, (la * A2[1] + lb * B2[1] + lc * C2[1]) / pp], area = Math.abs((B2[0] - A2[0]) * (C2[1] - A2[1]) - (C2[0] - A2[0]) * (B2[1] - A2[1])) / 2, ri = 2 * area / pp;
+  s += PG([A2, B2, C2], 'f-tint') + C(...I, ri, 'c-blue') + [A2, B2, C2].map(p => L(...p, ...I, 'dash c-blue')).join('') + C(...I, 3.5, 'f-ink nos c-blue');
+  s += T(100, 198, 'Umkreis: Mittelsenkrechten', 'sm') + T(315, 198, 'Inkreis: Winkelhalbierende', 'sm');
+  return fig(420, 206, 'Umkreis und Inkreis', 'Die Mittelsenkrechten der Seiten schneiden sich im Mittelpunkt des Umkreises (geht durch alle Ecken). Die Winkelhalbierenden schneiden sich im Mittelpunkt des Inkreises (berührt alle Seiten).', s);
+};
+const parallelogramm = () => {
+  let s = PG([[20, 130], [150, 130], [190, 50], [60, 50]], 'f-tint') + PG([[20, 130], [60, 130], [60, 50]], 'f-n') + PG([[150, 130], [190, 130], [190, 50]], 'f-n dash') + L(60, 50, 60, 130, 'dash') + rightMark([60, 130], [150, 130], [60, 50], 8);
+  s += T(85, 148, 'g', '') + T(66, 96, 'h', '', 'start') + T(105, 170, 'A = g · h', 'c-red');
+  s += PG([[240, 130], [370, 130], [280, 50]], 'f-tint') + PG([[370, 130], [410, 50], [280, 50]], 'dash') + L(280, 50, 280, 130, 'dash') + rightMark([280, 130], [370, 130], [280, 50], 8) + T(305, 148, 'g', '') + T(286, 96, 'h', '', 'start') + T(320, 170, 'A = g · h : 2', 'c-red');
+  return fig(430, 180, 'Flächen von Parallelogramm und Dreieck', 'Links: Schneidet man vom Parallelogramm ein Dreieck ab und setzt es rechts an, entsteht ein Rechteck mit gleicher Fläche: A = g · h. Rechts: Zwei gleiche Dreiecke ergeben ein Parallelogramm, also ist ein Dreieck halb so groß.', s);
+};
+const hausVierecke = () => {
+  const B = { V: [215, 22, 'Viereck'], T: [110, 72, 'Trapez'], D: [320, 72, 'Drachenviereck'], P: [110, 122, 'Parallelogramm'], Re: [60, 172, 'Rechteck'], Ra: [250, 172, 'Raute (Rhombus)'], Q: [155, 222, 'Quadrat'] };
+  let s = [['V', 'T'], ['V', 'D'], ['T', 'P'], ['P', 'Re'], ['P', 'Ra'], ['D', 'Ra'], ['Re', 'Q'], ['Ra', 'Q']].map(([a, b]) => L(B[a][0], B[a][1] + 13, B[b][0], B[b][1] - 13, 'c-mut')).join('');
+  for (const k in B) { const [x, y, n] = B[k]; s += R(x - 64, y - 13, 128, 26, k === 'Q' ? 'f-n' : 'f-bg', 6) + T(x, y + 5, n, 'sm'); }
+  return fig(400, 242, 'Haus der Vierecke', 'Haus der Vierecke: Nach unten kommen immer mehr Eigenschaften dazu. Jedes Quadrat ist auch ein Rechteck und eine Raute, jedes Rechteck ein Parallelogramm, jedes Parallelogramm ein Trapez.', s);
+};
+const umfangFlaeche = () => {
+  let s = '';
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) s += R(40 + c * 24, 20 + r * 24, 24, 24, 'f-tint thin');
+  s += R(40, 20, 144, 96, 'c-red thick') + T(112, 136, '6 cm', 'sm') + T(32, 72, '4 cm', 'sm', 'end');
+  s += T(204, 46, 'Umfang = Länge des roten Randes:', 'sm', 'start') + T(204, 64, 'u = 2 · 6 cm + 2 · 4 cm = 20 cm', 'sm c-red', 'start') + T(204, 96, 'Flächeninhalt = Anzahl der Kästchen:', 'sm', 'start') + T(204, 114, 'A = 6 cm · 4 cm = 24 cm²', 'sm c-blue', 'start');
+  return fig(420, 146, 'Umfang und Flächeninhalt', 'Der Umfang ist die Länge des Randes (in cm), der Flächeninhalt zählt, wie viele Einheitsquadrate hineinpassen (in cm²).', s);
+};
+const quaderSchraeg = () => {
+  const o = 100 / 2 / Math.SQRT2, A_ = [40, 150], B = [190, 150], Cc = [190 + o, 150 - o], D = [40 + o, 150 - o], Ee = [40, 70], F = [190, 70], Gg = [190 + o, 70 - o], H = [40 + o, 70 - o];
+  let s = PG([A_, B, F, Ee], 'f-tint') + PG([Ee, F, Gg, H], 'f-bg') + PG([B, Cc, Gg, F], 'f-shade') + G('dash c-mut', L(...A_, ...D), L(...D, ...Cc), L(...D, ...H));
+  [[A_, 'A', -10, 16], [B, 'B', 6, 16], [Cc, 'C', 8, 6], [D, 'D', 8, 16], [Ee, 'E', -12, 0], [F, 'F', -4, -8], [Gg, 'G', 6, -4], [H, 'H', -6, -8]].forEach(([p, n, dx, dy]) => { s += T(p[0] + dx, p[1] + dy, n, 'sm'); });
+  s += T(115, 170, 'a', 'c-red') + T(B[0] + o / 2 + 12, 150 - o / 2 + 8, 'b', 'c-red', 'start') + T(30, 114, 'c', 'c-red', 'end');
+  return fig(300, 180, 'Schrägbild eines Quaders', 'Schrägbild: Vorderfläche in wahrer Größe, nach hinten laufende Kanten unter 45° und halb so lang. Verdeckte Kanten zeichnet man gestrichelt. V = a · b · c.', s);
+};
+const wuerfelNetz = () => {
+  const cells = [[1, 0, 2], [0, 1, 3], [1, 1, 1], [2, 1, 4], [3, 1, 6], [1, 2, 5]]; let s = '';
+  cells.forEach(([c, r, n]) => { s += R(30 + c * 44, 12 + r * 44, 44, 44, 'f-tint') + T(52 + c * 44, 40 + r * 44, n); });
+  s += T(240, 60, 'Gegenüber-', 'sm', 'start') + T(240, 76, 'liegende Flächen', 'sm', 'start') + T(240, 92, 'ergeben 7.', 'sm', 'start');
+  return fig(330, 150, 'Würfelnetz', 'Ein Würfelnetz ist die aufgeklappte Oberfläche: 6 gleich große Quadrate. Faltet man es, liegen 1 und 6, 2 und 5, 3 und 4 gegenüber. A<sub>O</sub> = 6 · a².', s);
+};
+const graphen = () => {
+  let s = '';
+  const sys = (ox, oy, t) => A(ox, oy, ox + 170, oy, '', 8) + A(ox, oy, ox, oy - 140, '', 8) + T(ox + 166, oy + 16, 'x', 'sm') + T(ox - 8, oy - 130, 'y', 'sm', 'end') + T(ox + 80, 16, t, 'sm');
+  s += sys(30, 160, 'proportional') + L(30, 160, 30 + 6 * 25, 160 - 9 * 13, 'c-blue thick');
+  [2, 4].forEach(x => { const X = 30 + x * 25, Y = 160 - 1.5 * x * 13; s += L(X, 160, X, Y, 'dash c-mut') + L(30, Y, X, Y, 'dash c-mut') + C(X, Y, 4, 'f-ink nos c-blue') + T(X, 176, x, 'sm') + T(24, Y + 4, LP.N(1.5 * x), 'sm', 'end'); });
+  s += T(110, 70, 'y = 1,5 · x', 'c-blue', 'start');
+  const pts = []; for (let x = 1.2; x <= 6.01; x += .1) pts.push([240 + x * 25, 160 - 12 / x * 13]);
+  s += sys(240, 160, 'antiproportional') + PL(pts, 'c-red thick');
+  [[2, 6], [4, 3]].forEach(([x, y]) => { const X = 240 + x * 25, Y = 160 - y * 13; s += L(X, 160, X, Y, 'dash c-mut') + L(240, Y, X, Y, 'dash c-mut') + C(X, Y, 4, 'f-ink nos c-red') + T(X, 176, x, 'sm') + T(234, Y + 4, y, 'sm', 'end'); });
+  s += T(330, 70, 'x · y = 12', 'c-red', 'start');
+  return fig(430, 186, 'Graphen proportionaler und antiproportionaler Zuordnungen', 'Proportional: Halbgerade durch den Ursprung, der Quotient y : x ist immer gleich. Antiproportional: Hyperbel, das Produkt x · y ist immer gleich (doppeltes x → halbes y).', s);
+};
+const pfeildarstellung = () => {
+  let s = E(80, 100, 44, 74, 'f-tint') + E(280, 100, 54, 74, 'f-tint') + T(80, 16, 'Anzahl Hefte', 'sm') + T(280, 16, 'Preis', 'sm');
+  [1, 2, 3, 4].forEach((n, i) => { const y = 52 + i * 32; s += T(80, y + 5, n) + A(96, y, 238, y, 'c-blue thin', 8) + T(280, y + 5, (1.5 * n).toFixed(2).replace('.', ',') + ' €', 'sm'); });
+  return fig(350, 182, 'Pfeildarstellung einer Zuordnung', 'Pfeildarstellung: Jeder Anzahl wird genau ein Preis zugeordnet (eindeutige Zuordnung). Doppelte Anzahl → doppelter Preis: Die Zuordnung ist proportional.', s);
+};
+const strichSaeule = () => {
+  const D = [['blau', 7, 'f-s'], ['rot', 4, 'f-n'], ['grün', 5, 'f-earth'], ['gelb', 2, 'f-sun']];
+  let s = R(14, 12, 186, 28, 'f-tint') + T(46, 31, 'Farbe', 'sm') + T(118, 31, 'Strichliste', 'sm') + T(178, 31, 'Anzahl', 'sm');
+  D.forEach(([n, k], i) => {
+    const y = 40 + i * 30; s += R(14, y, 186, 30) + T(46, y + 20, n, 'sm');
+    for (let j = 0; j < k; j++) { const g5 = Math.floor(j / 5), p = j % 5; if (p < 4) s += L(88 + g5 * 34 + p * 6, y + 7, 88 + g5 * 34 + p * 6, y + 23, 'thin'); else s += L(84 + g5 * 34, y + 21, 110 + g5 * 34, y + 9, 'thin'); }
+    s += T(178, y + 20, k, 'sm');
+  });
+  s += L(14, 40, 200, 40) + L(78, 12, 78, 160, 'thin') + L(158, 12, 158, 160, 'thin');
+  const ox = 250, oy = 160; s += A(ox, oy, ox + 170, oy, '', 8) + A(ox, oy, ox, oy - 150, '', 8);
+  for (let v = 2; v <= 8; v += 2) s += L(ox - 4, oy - v * 17, ox + 4, oy - v * 17, 'thin') + T(ox - 8, oy - v * 17 + 4, v, 'sm', 'end');
+  D.forEach(([n, k, f], i) => { s += R(ox + 14 + i * 38, oy - k * 17, 26, k * 17, f) + T(ox + 27 + i * 38, oy + 16, n, 'sm'); });
+  return fig(430, 182, 'Strichliste und Säulendiagramm', 'Daten erfassen mit der Strichliste (jeder fünfte Strich quer), auszählen und im Säulendiagramm darstellen. Die Achse muss gleichmäßig eingeteilt und beschriftet sein.', s);
+};
+const mittelMedian = () => {
+  let [s, X] = axis(20, 390, 100, 0, 13, 1, 1);
+  [[2, 0], [3, 0], [3, 1], [5, 0], [12, 0]].forEach(([v, k]) => { s += C(X(v), 88 - k * 14, 6, 'f-s'); });
+  s += G('c-blue', A(X(3), 30, X(3), 60, '', 8), T(X(3), 24, 'Median 3', 'sm')) + G('c-red', A(X(5), 46, X(5), 78, '', 8), T(X(5) + 6, 42, 'Mittelwert 5', 'sm', 'start')) + T(X(12), 68, 'Ausreißer', 'sm');
+  return fig(420, 132, 'Mittelwert und Median', 'Werte 2, 3, 3, 5, 12: Der Ausreißer 12 zieht den Mittelwert (25 : 5 = 5) nach rechts. Der Median (der mittlere Wert, 3) bleibt davon fast unberührt.', s);
+};
+
+/* ===================== Klasse 7 ===================== */
+const zahlengerade = () => {
+  let [s, X] = axis(20, 390, 70, -6, 6);
+  s += G('c-red', L(X(0), 38, X(-4), 38), L(X(0), 33, X(0), 43), L(X(-4), 33, X(-4), 43), T((X(0) + X(-4)) / 2, 30, '|−4| = 4', 'sm'), C(X(-4), 70, 5.5, 'f-ink nos'));
+  s += G('c-blue', L(X(0), 38, X(4), 38), L(X(4), 33, X(4), 43), T((X(0) + X(4)) / 2, 30, '|4| = 4', 'sm'), C(X(4), 70, 5.5, 'f-ink nos'));
+  s += T(205, 116, '−4 und 4 sind Gegenzahlen: gleicher Abstand zur 0', 'sm') + T(20, 138, '← kleiner', 'sm', 'start') + T(390, 138, 'größer →', 'sm', 'end');
+  return fig(410, 146, 'Zahlengerade mit Betrag und Gegenzahl', 'Auf der Zahlengeraden liegen negative Zahlen links von 0. Der Betrag ist der Abstand zur 0. Gegenzahlen liegen spiegelbildlich zur 0.', s);
+};
+const bewegung = () => {
+  let [s, X] = axis(20, 390, 92, -6, 6);
+  s += G('c-blue', A(X(0), 62, X(-3), 62, 'thick', 9), T((X(0) + X(-3)) / 2, 54, 'Start: −3', 'sm'));
+  s += G('c-red', A(X(-3), 38, X(2), 38, 'thick', 9), T((X(-3) + X(2)) / 2, 30, '+ 5: fünf Schritte nach rechts', 'sm'), C(X(2), 92, 5, 'f-ink nos'));
+  s += T(205, 136, '(−3) + 5 = 2 · Minus heißt nach links: 2 − 6 = −4', 'sm');
+  return fig(410, 146, 'Addieren an der Zahlengeraden', 'Addieren heißt auf der Zahlengeraden nach rechts gehen, Subtrahieren nach links. Subtrahiert man eine negative Zahl, geht es nach rechts: 3 − (−2) = 3 + 2 = 5.', s);
+};
+const koordSys = (pts = [], n = 5, u = 24, labels = true) => {
+  const O = n * u + 20; let s = '';
+  for (let i = -n; i <= n; i++) s += L(O + i * u, 20, O + i * u, O + n * u, 'thin c-grid') + L(20, O + i * u, O + n * u, O + i * u, 'thin c-grid');
+  s += A(14, O, O + n * u + 10, O, '', 8) + A(O, O + n * u + 6, O, 10, '', 8) + T(O + n * u + 6, O + 18, 'x', 'sm') + T(O + 10, 16, 'y', 'sm', 'start');
+  for (const i of [-4, -2, 2, 4].filter(i => Math.abs(i) <= n)) s += T(O + i * u, O + 16, LP.N(i), 'sm') + T(O - 6, O - i * u + 4, LP.N(i), 'sm', 'end');
+  if (labels) s += T(O + 3 * u, O - 4 * u, 'I (+|+)', 'sm c-mut') + T(O - 3 * u, O - 4 * u, 'II (−|+)', 'sm c-mut') + T(O - 3 * u, O + 4.4 * u, 'III (−|−)', 'sm c-mut') + T(O + 3 * u, O + 4.4 * u, 'IV (+|−)', 'sm c-mut');
+  pts.forEach(([x, y, nm, c = 'c-red']) => { s += G(c, C(O + x * u, O - y * u, 5, 'f-ink nos'), nm ? T(O + x * u + 8, O - y * u - 8, nm, 'sm', 'start') : ''); });
+  return [s, 2 * O];
+};
+const koordinaten = () => { const [s, W] = koordSys([[3, 2, 'P(3|2)'], [-4, -2, 'Q(−4|−2)', 'c-blue']]); return fig(W, W, 'Koordinatensystem mit vier Quadranten', 'Erst x (nach rechts oder links), dann y (nach oben oder unten): P(3|2). Die Quadranten werden gegen den Uhrzeigersinn nummeriert.', s); };
+const wurzelQuadrat = () => {
+  let s = '';
+  for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) s += R(30 + c * 16, 16 + r * 16, 16, 16, 'f-tint thin');
+  s += R(30, 16, 112, 112, 'thick') + T(86, 77, 'A = 49 cm²', 'sm c-blue') + T(86, 146, 'Seite: √49 = 7 cm', 'sm c-red');
+  const x = 220, y = 60, a = 70, o = 26;
+  s += PG([[x, y], [x + a, y], [x + a, y + a], [x, y + a]], 'f-tint') + PG([[x, y], [x + o, y - o], [x + a + o, y - o], [x + a, y]], 'f-bg') + PG([[x + a, y], [x + a + o, y - o], [x + a + o, y + a - o], [x + a, y + a]], 'f-shade');
+  s += T(x + a / 2, y + a / 2 + 4, 'V = 125 cm³', 'sm c-blue') + T(x + a / 2 + 10, 146, 'Kante: ∛125 = 5 cm', 'sm c-red');
+  return fig(340, 156, 'Quadratwurzel und Kubikwurzel', 'Die Quadratwurzel aus dem Flächeninhalt eines Quadrats ist seine Seitenlänge. Die Kubikwurzel aus dem Volumen eines Würfels ist seine Kantenlänge.', s);
+};
+const mengen = () => {
+  let s = R(10, 10, 400, 190, 'f-bg', 14) + R(30, 40, 300, 150, 'f-tint', 12) + R(50, 70, 200, 110, 'f-s', 10) + R(70, 100, 100, 70, 'f-earth', 8);
+  s += T(20, 30, 'ℝ', '', 'start') + T(40, 60, 'ℚ', '', 'start') + T(60, 90, 'ℤ', '', 'start') + T(80, 120, 'ℕ', '', 'start');
+  s += T(120, 150, '0   7   15', 'sm') + T(210, 116, '−3', 'sm') + T(210, 150, '−12', 'sm') + T(290, 96, '3/4', 'sm') + T(290, 130, '−0,5', 'sm') + T(290, 164, '1/3', 'sm') + T(370, 90, '√2', 'sm') + T(370, 130, 'π', 'sm');
+  return fig(420, 210, 'Zahlenbereiche als Mengendiagramm', 'Jeder Zahlenbereich enthält den vorigen: ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ. Irrationale Zahlen wie √2 und π gehören nur zu ℝ.', s);
+};
+const messintervall = () => {
+  const X = v => 20 + (v - 4.1) * 900; let s = R(X(4.25), 34, X(4.35) - X(4.25), 46, 'f-s nos') + R(20, 50, X(4.32) - 20, 18, 'f-wood');
+  s += L(20, 80, 380, 80); for (let k = 0; k <= 40; k++) { const v = 4.1 + k * .01; s += L(X(v), 80, X(v), 80 + (k % 10 === 0 ? 14 : k % 5 === 0 ? 9 : 5), k % 10 ? 'thin' : ''); if (k % 10 === 0) s += T(X(v), 110, LP.N(v, 2) + ' cm', 'sm'); }
+  s += T(X(4.3), 28, '4,25 cm bis 4,35 cm', 'sm c-blue') + T(200, 136, 'abgelesen: 4,3 cm → wahrer Wert zwischen 4,25 cm und 4,35 cm', 'sm');
+  return fig(400, 146, 'Messwert als Näherungswert', 'Ein auf Millimeter gerundeter Messwert ist ein Näherungswert. 4,3 cm bedeutet: Die wahre Länge liegt irgendwo im blauen Bereich zwischen 4,25 cm und 4,35 cm.', s);
+};
+const termbaum = () => {
+  const n = { r: [170, 30, '−'], m: [110, 82, '·'], f: [230, 82, '5'], a: [60, 134, '3'], p: [160, 134, '+'], x: [125, 184, 'x'], z: [195, 184, '2'] };
+  let s = [['r', 'm'], ['r', 'f'], ['m', 'a'], ['m', 'p'], ['p', 'x'], ['p', 'z']].map(([a, b]) => L(n[a][0], n[a][1], n[b][0], n[b][1])).join('');
+  for (const k in n) { const [x, y, t] = n[k]; s += C(x, y, 16, k === 'r' ? 'f-n' : 'f-bg') + T(x, y + 5, t); }
+  s += T(194, 26, 'zuletzt gerechnet', 'sm c-red', 'start') + T(270, 122, '3 · (x + 2) − 5', '', 'start') + T(270, 142, 'ist eine Differenz', 'sm', 'start');
+  return fig(410, 204, 'Termbaum', 'Der Termbaum zeigt die Reihenfolge: Erst x + 2, dann mal 3, zuletzt minus 5. Die zuletzt ausgeführte Rechnung (oben) gibt dem Term seinen Namen.', s);
+};
+const flaechenmodell = () => {
+  let s = R(20, 30, 110, 70, 'f-s') + R(130, 30, 70, 70, 'f-n') + T(12, 70, 'a', '', 'end') + T(75, 22, 'b') + T(165, 22, 'c') + T(75, 70, 'a · b', 'sm') + T(165, 70, 'a · c', 'sm') + T(110, 126, 'a · (b + c) = a · b + a · c', 'sm');
+  s += R(250, 30, 100, 60, 'f-s') + R(350, 30, 60, 60, 'f-n') + R(250, 90, 100, 40, 'f-earth') + R(350, 90, 60, 40, 'f-sun') + T(300, 22, 'c') + T(380, 22, 'd') + T(242, 64, 'a', '', 'end') + T(242, 114, 'b', '', 'end');
+  s += T(300, 64, 'ac', 'sm') + T(380, 64, 'ad', 'sm') + T(300, 114, 'bc', 'sm') + T(380, 114, 'bd', 'sm') + T(330, 150, '(a + b)(c + d) = ac + ad + bc + bd', 'sm');
+  return fig(430, 158, 'Flächenmodell zum Ausmultiplizieren', 'Ausmultiplizieren als Fläche: Das große Rechteck ist so groß wie die Teilrechtecke zusammen. Bei Summe mal Summe entstehen vier Teilrechtecke – jedes Glied mal jedes Glied.', s);
+};
+const binomQuadrat = () => {
+  const a = 110, b = 50, x = 40, y = 20;
+  let s = R(x, y, a, a, 'f-s') + R(x + a, y, b, a, 'f-tint') + R(x, y + a, a, b, 'f-tint') + R(x + a, y + a, b, b, 'f-n');
+  s += T(x + a / 2, y + a / 2 + 5, 'a²') + T(x + a + b / 2, y + a / 2 + 5, 'ab', 'sm') + T(x + a / 2, y + a + b / 2 + 5, 'ab', 'sm') + T(x + a + b / 2, y + a + b / 2 + 5, 'b²', 'sm');
+  s += T(x + a / 2, y - 6, 'a', 'sm') + T(x + a + b / 2, y - 6, 'b', 'sm') + T(x - 8, y + a / 2, 'a', 'sm', 'end') + T(x - 8, y + a + b / 2, 'b', 'sm', 'end');
+  s += T(230, 80, '(a + b)² =', '', 'start') + T(230, 104, 'a² + 2ab + b²', 'c-red', 'start') + T(230, 128, 'zwei Rechtecke ab!', 'sm', 'start');
+  return fig(380, 190, 'Erste binomische Formel als Fläche', 'Ein Quadrat mit der Seite a + b besteht aus a², b² und zwei Rechtecken a · b. Darum ist (a + b)² nicht a² + b², sondern a² + 2ab + b².', s);
+};
+const geradeUngerade = () => {
+  let s = '';
+  for (let i = 0; i < 5; i++) s += C(30 + i * 18, 34, 6, 'f-s') + C(30 + i * 18, 54, 6, 'f-s');
+  for (let i = 0; i < 5; i++) s += C(200 + i * 18, 34, 6, 'f-s') + C(200 + i * 18, 54, 6, 'f-s');
+  s += C(290, 34, 6, 'f-n');
+  s += T(66, 86, 'gerade: 2 · n', 'sm') + T(66, 102, '(zwei gleiche Reihen)', 'sm') + T(245, 86, 'ungerade: 2 · n + 1', 'sm') + T(245, 102, '(einer bleibt übrig)', 'sm');
+  return fig(340, 112, 'Gerade und ungerade Zahlen als Punktmuster', 'Eine gerade Zahl lässt sich in zwei gleich lange Reihen legen: 2n. Bei einer ungeraden bleibt ein Punkt übrig: 2n + 1. So kann man mit Variablen Aussagen für alle Zahlen beweisen.', s);
+};
+const ungleichungZG = () => {
+  let [s1, X] = axis(30, 380, 46, -4, 6); let [s2] = axis(30, 380, 120, -4, 6);
+  let s = s1 + s2 + G('c-red', L(30, 46, X(3), 46, 'thick'), C(X(3), 46, 5.5, 'f-bg')) + T(30, 26, 'x < 3: 3 gehört nicht dazu (leerer Kreis)', 'sm c-red', 'start');
+  s += G('c-blue', L(X(-1), 120, 388, 120, 'thick'), C(X(-1), 120, 5.5, 'f-ink nos')) + T(30, 100, 'x ≥ −1: −1 gehört dazu (voller Punkt)', 'sm c-blue', 'start');
+  return fig(410, 152, 'Lösungsmengen von Ungleichungen', 'Die Lösungsmenge einer Ungleichung ist in ℚ ein ganzer Bereich auf der Zahlengeraden. Ein leerer Kreis bedeutet: Die Randzahl gehört nicht dazu.', s);
+};
+const prozentstreifen = () => {
+  let s = R(30, 32, 90, 30, 'f-s') + R(30, 32, 360, 30);
+  for (let i = 0; i <= 4; i++) s += L(30 + i * 90, 28, 30 + i * 90, 66, 'thin') + T(30 + i * 90, 22, i * 25 + ' %', 'sm') + T(30 + i * 90, 80, i * 20 + ' €', 'sm');
+  s += G('c-blue', L(30, 94, 120, 94), L(30, 89, 30, 99), L(120, 89, 120, 99), T(75, 110, 'Prozentwert W = 20 €', 'sm'));
+  s += G('c-red', L(30, 124, 390, 124), L(30, 119, 30, 129), L(390, 119, 390, 129), T(210, 140, 'Grundwert G = 80 € (das Ganze, 100 %)', 'sm'));
+  s += T(255, 50, 'Prozentsatz p % = 25 %', 'sm');
+  return fig(420, 148, 'Prozentstreifen', 'Der Prozentstreifen zeigt alle drei Größen: Das Ganze (Grundwert, 100 %), den Anteil (Prozentwert) und seinen Anteil in Hundertsteln (Prozentsatz). 25 % von 80 € sind 20 €.', s);
+};
+const vermehrt = () => {
+  let s = '';
+  [['100 %', 100, 0, ''], ['120 %', 100, 20, '· 1,2'], ['80 %', 80, -20, '· 0,8']].forEach(([t, b, d, f], i) => {
+    const y = 16 + i * 42; s += R(20, y, b * 3, 26, 'f-tint') + T(20 + b * 1.5, y + 18, t, 'sm');
+    if (d > 0) s += R(20 + b * 3, y, d * 3, 26, 'f-n') + T(20 + b * 3 + d * 1.5, y + 18, '+20 %', 'sm');
+    if (d < 0) s += R(20 + b * 3, y, -d * 3, 26, 'dash c-red') + T(20 + b * 3 - d * 1.5, y + 18, '−20 %', 'sm c-red');
+    if (f) s += T(392, y + 18, f, 'c-red', 'start');
+  });
+  return fig(440, 138, 'Vermehrter und verminderter Grundwert', 'Um 20 % erhöhen heißt auf 120 %: mal 1,2. Um 20 % senken heißt auf 80 %: mal 0,8. Mit dem Faktor rechnet man in einem Schritt.', s);
+};
+const zinseszins = () => {
+  let s = A(30, 170, 390, 170, '', 8);
+  for (let n = 0; n <= 5; n++) { const v = 1000 * 1.05 ** n, x = 44 + n * 58, hb = 120, hz = (v - 1000) * .12; s += R(x, 170 - hb, 36, hb, 'f-tint') + (hz ? R(x, 170 - hb - hz, 36, hz, 'f-n') : '') + T(x + 18, 170 - hb - hz - 6, v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+,)/, '.'), 'sm') + T(x + 18, 186, n ? n + '. Jahr' : 'Start', 'sm'); }
+  return fig(400, 194, 'Zinseszins', 'Zinseszins: 1000 € bei 5 % Zinsen. Die Zinsen (rot) werden mitverzinst und wachsen jedes Jahr ein wenig mehr: K<sub>n</sub> = K · 1,05<sup>n</sup>.', s);
+};
+const kreisdiagrammFig = (data, cx = 100, cy = 100, r = 80) => {
+  let s = '', a = 90; data.forEach(([n, p, f]) => { s += wedge(cx, cy, r, a - p * 3.6, a, f); const [x, y] = pk(cx, cy, r * .6, a - p * 1.8); s += T(x, y + 5, p + ' %', 'sm'); a -= p * 3.6; });
+  return s;
+};
+const kreisdiagramm = () => {
+  const D = [['Bus', 40, 'f-s'], ['Fahrrad', 25, 'f-earth'], ['zu Fuß', 20, 'f-sun'], ['Auto', 15, 'f-n']];
+  let s = kreisdiagrammFig(D);
+  D.forEach(([n, p, f], i) => { s += R(210, 40 + i * 30, 16, 16, f) + T(234, 53 + i * 30, `${n}: ${p} % ≙ ${LP.N(p * 3.6)}°`, 'sm', 'start'); });
+  return fig(400, 200, 'Kreisdiagramm Schulweg', 'Im Kreisdiagramm sind 100 % der volle Kreis (360°). 1 % entspricht 3,6°, also 25 % einem rechten Winkel (90°).', s);
+};
+const stabil = () => {
+  const ox = 50, oy = 170, X = n => ox + n * .8, Y = h => oy - h * 300;
+  let s = A(ox, oy, 390, oy, '', 8) + A(ox, oy, ox, 12, '', 8);
+  for (let h = .1; h <= .5; h += .1) s += L(ox - 4, Y(h), ox + 4, Y(h), 'thin') + T(ox - 8, Y(h) + 4, LP.N(h, 1), 'sm', 'end');
+  for (let n = 100; n <= 400; n += 100) s += L(X(n), oy - 4, X(n), oy + 4, 'thin') + T(X(n), oy + 18, n, 'sm');
+  const pts = []; for (let i = 1; i <= 40; i++) { const n = i * 10, h = Math.min(.48, Math.max(0, 1 / 6 + (rnd(i) - .5) * .7 / Math.sqrt(i))); pts.push([X(n), Y(h)]); }
+  s += L(ox, Y(1 / 6), 380, Y(1 / 6), 'dash c-red') + T(384, Y(1 / 6) + 4, '1/6', 'sm c-red', 'start') + PL(pts, 'c-blue') + pts.map(p => C(p[0], p[1], 2.5, 'f-ink nos c-blue')).join('');
+  s += T(390, oy - 8, 'Anzahl Würfe', 'sm', 'end') + T(ox + 6, 22, 'relative Häufigkeit der 6', 'sm', 'start');
+  return fig(420, 196, 'Stabilisierung der relativen Häufigkeit', 'Würfelt man oft, pendelt sich die relative Häufigkeit einer 6 immer näher bei 1/6 ≈ 0,17 ein. Bei wenigen Würfen schwankt sie stark.', s);
+};
+const gluecksradFig = (cols, cx = 100, cy = 104, r = 80) => {
+  const n = cols.length, w = 360 / n; let s = '';
+  cols.forEach((c, i) => { s += wedge(cx, cy, r, 90 - (i + 1) * w, 90 - i * w, c); });
+  return s + C(cx, cy, 4, 'f-ink nos') + PG([[cx, cy - r + 10], [cx - 9, cy - r - 12], [cx + 9, cy - r - 12]], 'f-ink');
+};
+const gluecksrad = () => {
+  let s = gluecksradFig(['f-n', 'f-s', 'f-bg', 'f-n', 'f-s', 'f-bg', 'f-n', 'f-bg']);
+  s += T(200, 70, 'rot: 3 von 8 Feldern', 'sm', 'start') + T(200, 92, 'P(rot) = 3/8 = 37,5 %', 'c-red', 'start') + T(200, 124, 'nicht rot: 5/8', 'sm', 'start') + T(200, 142, '(Gegenereignis)', 'sm', 'start');
+  return fig(380, 196, 'Glücksrad', 'Bei gleich großen Feldern ist jedes Feld gleich wahrscheinlich (Laplace-Versuch): P = günstige Felder : alle Felder.', s);
+};
+const wuerfeltabelle = () => {
+  let s = R(20, 20, 26, 26, 'f-tint') + T(33, 38, '+', 'sm');
+  for (let i = 1; i <= 6; i++) s += R(20 + i * 26, 20, 26, 26, 'f-tint') + T(33 + i * 26, 38, i, 'sm') + R(20, 20 + i * 26, 26, 26, 'f-tint') + T(33, 38 + i * 26, i, 'sm');
+  for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) s += R(20 + b * 26, 20 + a * 26, 26, 26, a + b === 7 ? 'f-n' : a + b === 12 ? 'f-s' : '') + T(33 + b * 26, 38 + a * 26, a + b, 'sm');
+  s += T(214, 80, 'Augensumme 7:', 'sm', 'start') + T(214, 98, '6 von 36 → 1/6', 'sm c-red', 'start') + T(214, 136, 'Augensumme 12:', 'sm', 'start') + T(214, 154, '1 von 36', 'sm c-blue', 'start');
+  return fig(340, 206, 'Augensummen zweier Würfel', 'Zwei Würfel haben 6 · 6 = 36 gleich wahrscheinliche Ergebnisse. Die Augensumme 7 kommt sechsmal vor, die 12 nur einmal.', s);
+};
+const baum = () => {
+  let s = C(30, 100, 5, 'f-ink nos');
+  [['K', 50], ['Z', 150]].forEach(([a, y]) => {
+    s += L(30, 100, 140, y) + T(85, (100 + y) / 2 + (y < 100 ? -8 : 18), '½', 'sm c-red') + C(152, y, 13, 'f-bg') + T(152, y + 5, a, 'sm');
+    [['K', y - 26], ['Z', y + 26]].forEach(([b, yy]) => { s += L(165, y, 260, yy) + T(212, (y + yy) / 2 + (yy < y ? -6 : 16), '½', 'sm c-red') + C(272, yy, 12, 'f-bg') + T(272, yy + 5, b, 'sm') + T(294, yy + 5, `${a}${b}: ½ · ½ = ¼`, 'sm', 'start'); });
+  });
+  return fig(420, 196, 'Baumdiagramm zweimaliger Münzwurf', 'Baumdiagramm für zwei Münzwürfe (K = Kopf, Z = Zahl). 1. Pfadregel: entlang eines Pfades multiplizieren. 2. Pfadregel: Pfade, die zum Ereignis gehören, addieren – „einmal Kopf“ = KZ + ZK = ¼ + ¼ = ½.', s);
+};
+const kreisbegriffe = () => {
+  const M = [150, 110], r = 80, p = a => pk(M[0], M[1], r, a);
+  let s = C(...M, r, 'f-tint');
+  const [d1, d2] = [p(210), p(30)]; s += G('c-red', L(...d1, ...d2, 'thick'), T(d2[0] - 26, d2[1] + 2, 'd', '')) ;
+  const rr = p(75); s += G('c-blue', L(...M, ...rr, 'thick'), T((M[0] + rr[0]) / 2 - 10, (M[1] + rr[1]) / 2, 'r', ''));
+  const s1 = p(250), s2 = p(320); s += L(...s1, ...s2, 'thick') + T((s1[0] + s2[0]) / 2 - 4, (s1[1] + s2[1]) / 2 - 8, 'Sehne', 'sm');
+  const k1 = p(115), k2 = p(165), dx = k2[0] - k1[0], dy = k2[1] - k1[1]; s += L(k1[0] - dx * .5, k1[1] - dy * .5, k2[0] + dx * .6, k2[1] + dy * .6) + T(k2[0] + dx * .6 - 4, k2[1] + dy * .6 + 14, 'Sekante', 'sm', 'end');
+  const t = p(0); s += L(t[0], 20, t[0], 200) + L(...M, ...t, 'dash c-mut') + rightMark(t, [t[0], 20], M, 8) + T(t[0] + 6, 30, 'Tangente', 'sm', 'start');
+  s += L(250, 172, 320, 110) + T(324, 106, 'Passante', 'sm', 'start') + C(...M, 3.5, 'f-ink nos') + T(M[0] + 4, M[1] + 18, 'M', 'sm');
+  return fig(390, 212, 'Begriffe am Kreis', 'Radius r (blau) und Durchmesser d = 2r (rot). Eine Sehne verbindet zwei Kreispunkte. Eine Sekante schneidet den Kreis, eine Tangente berührt ihn und steht senkrecht auf dem Berührungsradius, eine Passante verfehlt ihn.', s);
+};
+const kreisKreis = () => {
+  let s = '';
+  [['getrennt', 52, '0'], ['berühren außen', 42, '1'], ['schneiden', 30, '2'], ['berühren innen', 10, '1'], ['ineinander', 4, '0']].forEach(([n, d, k], i) => {
+    const x0 = 10 + i * 112, c1 = x0 + 34; s += C(c1, 56, 26, 'f-tint') + C(c1 + d, 56, 16, 'f-s') + C(c1, 56, 2, 'f-ink nos') + C(c1 + d, 56, 2, 'f-ink nos');
+    s += T(x0 + 50, 106, n, 'sm') + T(x0 + 50, 122, k + (k === '1' ? ' Punkt' : ' Punkte'), 'sm c-mut');
+  });
+  return fig(570, 132, 'Lagebeziehungen zweier Kreise', 'Zwei Kreise mit den Radien r₁ > r₂ und dem Mittelpunktsabstand d: getrennt (d > r₁ + r₂), berühren sich außen (d = r₁ + r₂), schneiden sich (r₁ − r₂ < d < r₁ + r₂), berühren sich innen (d = r₁ − r₂), liegen ineinander (d < r₁ − r₂).', s);
+};
+const ausschnittRing = () => {
+  let s = wedge(90, 110, 70, 0, 110, 'f-tint') + C(90, 110, 70, 'dash c-mut') + angAt([90, 110], pk(90, 110, 70, 0), pk(90, 110, 70, 110), 20, 'f-n thin', 'α', 32, 'c-red') + G('c-red', arc(90, 110, 70, 0, 110, 'thick'));
+  const bm = pk(90, 110, 84, 55); s += T(bm[0], bm[1] + 4, 'b', 'c-red') + T(150, 128, 'r', 'sm');
+  s += P('M330,110 m-70,0 a70,70 0 1,0 140,0 a70,70 0 1,0 -140,0 M330,110 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0', 'f-tint') + C(330, 110, 2.5, 'f-ink nos');
+  s += G('c-blue', L(330, 110, ...pk(330, 110, 70, 30)), T(...pk(330, 110, 64, 42), 'r<tspan font-size="70%" dy="3">a</tspan>', 'sm')) + G('c-red', L(330, 110, ...pk(330, 110, 40, 200)), T(...pk(330, 110, 22, 160), 'r<tspan font-size="70%" dy="3">i</tspan>', 'sm'));
+  s += T(90, 202, 'Kreisausschnitt', 'sm') + T(330, 202, 'Kreisring', 'sm');
+  return fig(420, 210, 'Kreisausschnitt und Kreisring', 'Kreisausschnitt: Er ist der Anteil α/360° des ganzen Kreises – bei Fläche und Bogen. Kreisring: großer Kreis minus kleiner Kreis, A = π · (r<sub>a</sub>² − r<sub>i</sub>²).', s);
+};
+const stadion = () => {
+  let s = P('M100,40 h160 a50,50 0 0,1 0,100 h-160 a50,50 0 0,1 0,-100 Z', 'f-tint') + L(100, 40, 100, 140, 'dash c-mut') + L(260, 40, 260, 140, 'dash c-mut');
+  s += G('c-red', L(100, 32, 260, 32), L(100, 27, 100, 37), L(260, 27, 260, 37), T(180, 24, 'l', '')) + G('c-blue', L(100, 90, 50, 90), T(75, 84, 'r', ''));
+  s += T(180, 168, 'A = l · 2r + π · r²', 'sm') + T(180, 186, 'u = 2 · l + 2 · π · r', 'sm');
+  return fig(360, 194, 'Zusammengesetzte Figur', 'Zusammengesetzte Figur zerlegen: ein Rechteck und zwei Halbkreise, die zusammen einen ganzen Kreis ergeben. Zum Umfang gehören nur die Außenlinien – die gestrichelten Linien nicht.', s);
+};
+const thales = () => {
+  const Ap = [40, 170], B = [280, 170], M = [160, 170], Cp = pk(160, 170, 120, 62);
+  let s = P(arcP(160, 170, 120, 0, 180), 'c-mut') + L(20, 170, 300, 170, 'thin c-mut') + PG([Ap, B, Cp], 'f-tint') + L(...M, ...Cp, 'dash');
+  s += angAt(Ap, B, Cp, 26, 'f-s', 'α', 40) + angAt(B, Ap, Cp, 24, 'f-n', 'β', 38) + angAt(Cp, Ap, M, 24, 'f-s', '') + angAt(Cp, M, B, 24, 'f-n', '') + rightMark(Cp, Ap, B, 11);
+  s += T(Cp[0] - 30, Cp[1] + 34, 'α', 'sm') + T(Cp[0] + 18, Cp[1] + 36, 'β', 'sm');
+  s += T(Ap[0] - 8, Ap[1] + 18, 'A') + T(B[0] + 8, B[1] + 18, 'B') + T(M[0], M[1] + 18, 'M') + T(Cp[0] + 6, Cp[1] - 8, 'C', '', 'start');
+  return fig(320, 196, 'Satz des Thales', 'Beweis: MA, MB und MC sind Radien, also sind die Dreiecke AMC und MBC gleichschenklig – ihre Basiswinkel sind gleich (α und β). Innenwinkelsumme: α + β + (α + β) = 180°, also α + β = 90°.', s);
+};
+const zentri = () => {
+  const M = [150, 105], r = 80, Ap = pk(...M, r, 215), B = pk(...M, r, 325), C1 = pk(...M, r, 90), C2 = pk(...M, r, 145);
+  let s = C(...M, r, 'f-bg') + L(...Ap, ...B, 'thin c-mut');
+  s += angAt(M, Ap, B, 22, 'f-n', '', 0) + L(...M, ...Ap, 'c-red') + L(...M, ...B, 'c-red') + T(M[0], M[1] + 36, '2γ', 'sm c-red');
+  s += angAt(C1, Ap, B, 22, 'f-s', '', 0) + L(...C1, ...Ap, 'c-blue') + L(...C1, ...B, 'c-blue') + T(C1[0], C1[1] + 38, 'γ', 'sm c-blue');
+  s += angAt(C2, Ap, B, 20, 'f-s', '', 0) + L(...C2, ...Ap, 'c-blue thin') + L(...C2, ...B, 'c-blue thin') + T(C2[0] + 14, C2[1] + 32, 'γ', 'sm c-blue');
+  s += C(...M, 3, 'f-ink nos') + T(M[0] + 12, M[1] - 2, 'M', 'sm', 'start') + T(Ap[0] - 10, Ap[1] + 14, 'A', 'sm') + T(B[0] + 10, B[1] + 14, 'B', 'sm') + T(C1[0], C1[1] - 8, 'C', 'sm') + T(C2[0] - 10, C2[1] - 6, 'D', 'sm');
+  return fig(300, 200, 'Zentriwinkel und Peripheriewinkel', 'Alle Peripheriewinkel (blau) über derselben Sehne AB sind gleich groß (γ). Der Zentriwinkel (rot) am Mittelpunkt ist doppelt so groß: 2γ.', s);
+};
+
+/* ===================== Skizzen für Aufgaben ===================== */
+LP.MB = {
+  koord: (x, y, nm = 'P') => { const [s, W] = koordSys([[x, y, nm]], 5, 22, false); return sk(W, W, s); },
+  gluecksrad: cols => sk(200, 196, gluecksradFig(cols.map(c => ({ rot: 'f-n', blau: 'f-s', gelb: 'f-sun', weiß: 'f-bg', grün: 'f-earth' }[c])))),
+  kreisdiagramm: data => sk(200, 200, kreisdiagrammFig(data.map(([n, p], i) => [n, p, ['f-s', 'f-earth', 'f-sun', 'f-n', 'f-tint'][i]]))),
+  waage: (a, b, c) => { let s = PG([[200, 74], [184, 168], [216, 168]], 'f-metal') + L(40, 70, 360, 70, 'thick') + G('thin', L(110, 70, 42, 130), L(110, 70, 178, 130), L(290, 70, 222, 130), L(290, 70, 358, 130)) + P('M36,130 L184,130 L170,142 L50,142 Z', 'f-metal') + P('M216,130 L364,130 L350,142 L230,142 Z', 'f-metal');
+    for (let i = 0; i < a; i++) s += R(42 + i * 23, 108, 20, 20, 'f-s', 3) + T(52 + i * 23, 122, 'x', 'sm');
+    { const sx = 44 + a * 23, per = Math.max(1, Math.floor((178 - sx) / 14)); for (let i = 0; i < b; i++) s += R(sx + (i % per) * 14, 116 - Math.floor(i / per) * 14, 12, 12, 'f-wood', 2); }
+    for (let i = 0; i < c; i++) s += R(224 + (i % 9) * 15, 116 - Math.floor(i / 9) * 14, 12, 12, 'f-wood', 2);
+    return sk(400, 176, s); },
+  kreisLage: (r1, r2, d) => { const k = 70 / (r1 + r2 + d > 0 ? Math.max(r1 + d + r2, 2 * r1) : 1) * 1.6, c1 = 30 + r1 * k; return sk(320, 170, C(c1, 85, r1 * k, 'f-tint') + C(c1 + d * k, 85, r2 * k, 'f-s') + C(c1, 85, 2.5, 'f-ink nos') + C(c1 + d * k, 85, 2.5, 'f-ink nos')); },
+  stadion: (l, r) => sk(360, 160, P('M100,30 h160 a50,50 0 0,1 0,100 h-160 a50,50 0 0,1 0,-100 Z', 'f-tint') + L(100, 30, 100, 130, 'dash c-mut') + L(260, 30, 260, 130, 'dash c-mut') + T(180, 22, LP.N(l) + ' m', 'sm') + G('c-blue', L(100, 80, 50, 80), T(75, 98, 'r = ' + LP.N(r) + ' m', 'sm'))),
+  thales: a => { const Cp = pk(160, 150, 110, 180 - 2 * a); return sk(320, 176, P(arcP(160, 150, 110, 0, 180), 'c-mut') + PG([[50, 150], [270, 150], Cp], 'f-tint') + angAt([50, 150], [270, 150], Cp, 28, 'f-s', a + '°', 46) + T(42, 168, 'A', 'sm') + T(278, 168, 'B', 'sm') + T(Cp[0], Cp[1] - 8, 'C', 'sm') + C(160, 150, 2.5, 'f-ink nos')); },
+};
+
+/* ===================== Einfügen ===================== */
+const ADD = {
+  einmaleins: [['Einmaleins mit Kernaufgaben', punktfeld]],
+  zahlenraum: [['Die Stellenwerttafel', stellenwerttafel], ['Vergleichen, ordnen, Zahlenstrahl', zahlenstrahl]],
+  'groessen-gs': [['Drei Schreibweisen', uhr]],
+  formen: [['Ebene Figuren', figuren], ['Körper', koerper], ['Symmetrie', symmetrie]],
+  'muster-daten': [['Kombinieren', kombibaum]],
+  teilbarkeit: [['Primzahlen, ggT und kgV', faktorbaum]],
+  brueche: [['Grundbegriffe', bruchbilder], ['Grundbegriffe', erweitern], ['Brüche vergleichen und ordnen', bruchZahlenstrahl], ['Dezimalbrüche', stellenwertDezimal], ['Bequeme Prozentsätze', hunderterfeld]],
+  groessen: [['Einheiten und Umrechnungszahlen', einheitenFlaeche], ['Maßstab', massstab]],
+  'gleichungen-56': [['Lösen mit Umkehroperationen', rechenkette]],
+  winkel: [['Grundbegriffe', grundbegriffe], ['Grundbegriffe', winkelBezeichnung], ['Winkelarten', winkelarten], ['Winkel an Geradenkreuzungen', stufenWechsel], ['Abbildungen', abbildungen]],
+  dreiecke: [['Winkelsummen', innenwinkel], ['Dreiecksarten', dreiecksarten], ['Kongruenzsätze', umkreisInkreis], ['Flächeninhalte', parallelogramm], ['Vierecke', hausVierecke]],
+  flaechen: [['Rechteck und Quadrat', umfangFlaeche], ['Quader und Würfel', quaderSchraeg], ['Quader und Würfel', wuerfelNetz]],
+  zuordnungen: [['Darstellungsformen', pfeildarstellung], ['Proportional und antiproportional', graphen]],
+  daten: [['Darstellen', strichSaeule], ['Kenngrößen', mittelMedian]],
+  'rationale-zahlen': [['Zahlengerade, Betrag, Gegenzahl', zahlengerade], ['Addieren und Subtrahieren', bewegung], ['Koordinatensystem mit vier Quadranten', koordinaten], ['Wurzeln', wurzelQuadrat], ['Näherungswerte und Genauigkeit', messintervall], ['Zahlenbereiche', mengen]],
+  terme: [['Termwert und Termstruktur', termbaum], ['Klammern auflösen', flaechenmodell], ['Binomische Formeln', binomQuadrat], ['Mit Variablen beschreiben und beweisen', geradeUngerade]],
+  gleichungen: [['Äquivalenzumformungen', waage], ['Ungleichungen', ungleichungZG]],
+  prozente: [['Grundbegriffe', prozentstreifen], ['Vermehrter und verminderter Grundwert', vermehrt], ['Zinsen', zinseszins], ['Promille und Kreisdiagramme', kreisdiagramm]],
+  zufall: [['Häufigkeiten', stabil], ['Laplace-Versuche', gluecksrad], ['Laplace-Versuche', wuerfeltabelle], ['Ausblick: mehrstufige Versuche', baum]],
+  kreise: [['Begriffe', kreisbegriffe], ['Lagebeziehungen', kreisKreis], ['Umfang und Flächeninhalt', ausschnittRing], ['Zusammengesetzte Figuren', stadion], ['Winkel am Kreis', thales], ['Winkel am Kreis', zentri]],
+};
+LP.ILLMISS = [];
+for (const m of LP.MODS) {
+  for (const [h, f] of ADD[m.id] || []) {
+    const k = `<h3>${h}</h3>`, i = m.sum.indexOf(k);
+    if (i < 0) { LP.ILLMISS.push(m.id + ': ' + h); continue; }
+    let end = m.sum.indexOf('<h3>', i + k.length);
+    if (end < 0) { end = m.sum.indexOf('<div class="fehl">'); if (end < 0) end = m.sum.length; }
+    m.sum = m.sum.slice(0, end) + f() + '\n' + m.sum.slice(end);
+  }
+}
+}
+
+</script>
+<script>
 // "Zum Anfassen": Übungen mit Händen, Bewegung und Material – für jedes Modul
 LP.ACT = {
   'einmaleins': [
