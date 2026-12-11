@@ -2,7 +2,7 @@
 LP.CFG = {
   key: 'physik-lernpfad-7.v1',
   title: 'Physik-Lernpfad Klasse 7',
-  lead: 'Gymnasium Sachsen-Anhalt. Physik beginnt in Klasse 6 – das ist das Fundament. Danach folgt der Stoff aus dem Doppeljahrgang 7/8. Jede Station hat Merkwissen, Aufgaben in drei Stufen und Versuche zum Selbermachen.',
+  lead: 'Gymnasium Sachsen-Anhalt. Physik beginnt in Klasse 6 – das ist das Fundament. Danach folgt der Stoff aus dem Doppeljahrgang 7/8. Jede Station hat Merkwissen, Aufgaben in drei Stufen plus Profi-Stufe und Versuche zum Selbermachen.',
   file: 'Physik-Lernpfad.html',
   sheet: 'Physik-Arbeitsblatt',
   defMod: 'koerper',

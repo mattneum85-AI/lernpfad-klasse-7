@@ -1,5 +1,5 @@
 // Offline-Speicher fÃ¼r die gehostete Version (Tablet / â€žZum Home-Bildschirmâ€œ) â€“ gilt fÃ¼r alle FÃ¤cher
-const CACHE = 'lernpfad7-v15';
+const CACHE = 'lernpfad7-v16';
 const FILES = ['./', './index.html', './mathe/Mathe-Lernpfad.html', './physik/Physik-Lernpfad.html', './chemie/Chemie-Lernpfad.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

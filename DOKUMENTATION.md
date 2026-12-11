@@ -1,8 +1,8 @@
 # Lernpfad Klasse 7 – Dokumentation
 
-Stand: 11.12.2026 · Fächer: Mathematik und Physik (weitere können im selben Aufbau folgen)
+Stand: 11.12.2026 · Fächer: Mathematik, Physik und Chemie (weitere können im selben Aufbau folgen)
 
-Schulbegleitender Lernpfad für die 7. Klasse am Gymnasium in Sachsen-Anhalt. Er fasst den Stoff nach Lehrplan zusammen, bietet Aufgaben in drei Schwierigkeitsstufen und wiederholt dabei laufend den Stoff ab Klasse 5. Grund dafür: Ohne Anwendung werden Regeln und Vorgehensweisen vergessen. Weil Lernen mit den Händen besonders wichtig ist, lassen sich Arbeitsblätter ausdrucken, und zu jedem Thema gibt es Übungen zum Anfassen.
+Schulbegleitender Lernpfad für die 7. Klasse am Gymnasium in Sachsen-Anhalt. Er fasst den Stoff nach Lehrplan zusammen, bietet Aufgaben in drei Schwierigkeitsstufen plus einer Profi-Stufe und wiederholt dabei laufend den Stoff ab Klasse 5. Grund dafür: Ohne Anwendung werden Regeln und Vorgehensweisen vergessen. Weil Lernen mit den Händen besonders wichtig ist, lassen sich Arbeitsblätter ausdrucken, und zu jedem Thema gibt es Übungen zum Anfassen.
 
 ---
 
@@ -10,10 +10,10 @@ Schulbegleitender Lernpfad für die 7. Klasse am Gymnasium in Sachsen-Anhalt. Er
 
 | Ich möchte … | So geht's |
 |---|---|
-| ein Fach auswählen | `index.html` (Zugangsseite) doppelklicken, dann Mathe oder Physik wählen |
-| am Rechner üben, ohne Anmeldung | `mathe/Mathe-Lernpfad.html` oder `physik/Physik-Lernpfad.html` doppelklicken (öffnet im Browser, läuft auch offline) |
+| ein Fach auswählen | `index.html` (Zugangsseite) doppelklicken, dann Mathe, Physik oder Chemie wählen |
+| am Rechner üben, ohne Anmeldung | `mathe/Mathe-Lernpfad.html`, `physik/Physik-Lernpfad.html` oder `chemie/Chemie-Lernpfad.html` doppelklicken (öffnet im Browser, läuft auch offline) |
 | ein Arbeitsblatt drucken | In der Datei oben auf **Arbeitsblatt** → Themen, Stufen, Anzahl wählen → **Drucken**. Im Druckdialog „Hintergrundgrafiken“ einschalten, damit das Karomuster mitgedruckt wird |
-| die Dateien auf einen anderen Rechner bringen | `index.html` sowie die Ordner `mathe/` und `physik/` kopieren. Nötig sind nur die drei Dateien `index.html`, `mathe/Mathe-Lernpfad.html` und `physik/Physik-Lernpfad.html`. Eine einzelne Fachdatei läuft auch allein |
+| die Dateien auf einen anderen Rechner bringen | `index.html` sowie die Ordner `mathe/`, `physik/` und `chemie/` kopieren. Nötig sind nur die vier Dateien `index.html`, `mathe/Mathe-Lernpfad.html`, `physik/Physik-Lernpfad.html` und `chemie/Chemie-Lernpfad.html`. Eine einzelne Fachdatei läuft auch allein |
 | im Internet oder auf dem Tablet üben | https://mattneum85-ai.github.io/lernpfad-klasse-7/ (öffentlich, ohne Anmeldung, siehe Abschnitt 6) |
 | die Claude-Vorschau ansehen | https://claude.ai/artifact/B35qqgRJx4C6bQh37TVXUX (nur mit Claude-Anmeldung; Drucken ist dort gesperrt) |
 
@@ -32,20 +32,20 @@ Alle Quellen mit Links stehen gesammelt in Abschnitt 10.
 
 ## 3. Inhalte
 
-21 Module: 6 aus dem Fundament Klasse 1–4 (Grundschule), 9 aus dem Fundament Klasse 5/6 und 6 aus Klasse 7. Jedes Modul hat **Merkwissen** (Regeln, Beispiele, typische Fehler), **Aufgaben in drei Stufen** und **Übungen zum Anfassen**.
+21 Module: 6 aus dem Fundament Klasse 1–4 (Grundschule), 9 aus dem Fundament Klasse 5/6 und 6 aus Klasse 7. Jedes Modul hat **Merkwissen** (Regeln, Beispiele, typische Fehler), **Aufgaben in drei Stufen plus Profi-Stufe**, **Wissensfragen für das Arbeitsblatt** und **Übungen zum Anfassen**.
 
-Die Spalte „Aufgabentypen“ zählt die verschiedenen Aufgabenarten je Stufe (★ / ★★ / ★★★). Jeder Typ erzeugt bei jedem Aufruf neue Zahlen, die Aufgaben gehen also nie aus.
+Die Spalte „Aufgabentypen“ zählt die verschiedenen Aufgabenarten je Stufe (★ / ★★ / ★★★ / ★★★★). Jeder Typ erzeugt bei jedem Aufruf neue Zahlen, die Aufgaben gehen also nie aus.
 
 ### Fundament Klasse 1–4 (Grundschule)
 
 | Modul | Lehrplan-Bereich (Grundschule) | Baut auf | Aufgabentypen | Zum Anfassen |
 |---|---|---|---|---|
-| Kopfrechnen und Einmaleins | Zahl und Operation | – | 6 / 6 / 6 | 3 |
-| Zahlen bis zur Million | Zahl und Operation | – | 6 / 6 / 6 | 3 |
-| Schriftliche Rechenverfahren | Zahl und Operation | Einmaleins, Zahlen bis 1 Million | 5 / 6 / 6 | 3 |
-| Größen im Alltag: Geld, Zeit, Längen, Gewichte | Größen und Messen | Einmaleins | 5 / 6 / 6 | 4 |
-| Formen, Körper und Symmetrie | Raum und Form | Einmaleins | 6 / 6 / 6 | 3 |
-| Muster, Daten und Zufall | Muster und Strukturen · Daten und Zufall | Einmaleins | 5 / 6 / 6 | 3 |
+| Kopfrechnen und Einmaleins | Zahl und Operation | – | 6 / 6 / 6 / ★★★★ 4 | 3 |
+| Zahlen bis zur Million | Zahl und Operation | – | 6 / 6 / 6 / ★★★★ 4 | 3 |
+| Schriftliche Rechenverfahren | Zahl und Operation | Einmaleins, Zahlen bis 1 Million | 5 / 6 / 6 / ★★★★ 4 | 3 |
+| Größen im Alltag: Geld, Zeit, Längen, Gewichte | Größen und Messen | Einmaleins | 5 / 6 / 6 / ★★★★ 4 | 4 |
+| Formen, Körper und Symmetrie | Raum und Form | Einmaleins | 6 / 6 / 6 / ★★★★ 4 | 3 |
+| Muster, Daten und Zufall | Muster und Strukturen · Daten und Zufall | Einmaleins | 5 / 6 / 6 / ★★★★ 4 | 3 |
 
 Neue Skizzen dafür: Zahlenmauer, Rechendreieck, Karogitter mit Kästchenfiguren, Säulendiagramm, Bauplan für Würfelgebäude.
 
@@ -53,27 +53,27 @@ Neue Skizzen dafür: Zahlenmauer, Rechendreieck, Karogitter mit Kästchenfiguren
 
 | Modul | Lehrplan-Kompetenzschwerpunkt | Baut auf | Aufgabentypen | Zum Anfassen |
 |---|---|---|---|---|
-| Natürliche Zahlen und Teilbarkeit | Natürliche Zahlen | Einmaleins, Zahlen bis 1 Million, Schriftlich rechnen | 6 / 7 / 6 | 3 |
-| Brüche und Dezimalbrüche | Brüche · Gebrochene Zahlen | Teilbarkeit | 6 / 6 / 6 | 3 |
-| Größen und Einheiten | Größen | Brüche, Größen Alltag | 5 / 4 / 3 | 3 |
-| Gleichungen inhaltlich lösen | Gleichungen und Ungleichungen | Teilbarkeit | 3 / 4 / 3 | 2 |
-| Geometrische Grundbegriffe und Winkel | Grundbegriffe und Abbildungen · Winkelbeziehungen | Formen & Körper | 6 / 3 / 4 | 3 |
-| Dreiecke und Vierecke | Dreiecke · Vierecke | Winkel | 5 / 6 / 6 | 3 |
-| Umfang, Flächeninhalt und Volumen | Umfang, Flächeninhalt und Volumen | Größen, Formen & Körper | 3 / 4 / 4 | 3 |
-| Zuordnungen und Dreisatz | Zuordnungen, direkte und indirekte Proportionalität | Brüche | 3 / 4 / 4 | 2 |
-| Daten erfassen und auswerten | Daten erfassen, darstellen, auswerten · Kenngrößen | Brüche, Muster & Daten | 3 / 2 / 3 | 2 |
+| Natürliche Zahlen und Teilbarkeit | Natürliche Zahlen | Einmaleins, Zahlen bis 1 Million, Schriftlich rechnen | 6 / 7 / 6 / ★★★★ 4 | 3 |
+| Brüche und Dezimalbrüche | Brüche · Gebrochene Zahlen | Teilbarkeit | 6 / 6 / 6 / ★★★★ 4 | 3 |
+| Größen und Einheiten | Größen | Brüche, Größen Alltag | 5 / 4 / 3 / ★★★★ 4 | 3 |
+| Gleichungen inhaltlich lösen | Gleichungen und Ungleichungen | Teilbarkeit | 3 / 4 / 3 / ★★★★ 4 | 2 |
+| Geometrische Grundbegriffe und Winkel | Grundbegriffe und Abbildungen · Winkelbeziehungen | Formen & Körper | 6 / 3 / 4 / ★★★★ 4 | 3 |
+| Dreiecke und Vierecke | Dreiecke · Vierecke | Winkel | 5 / 6 / 6 / ★★★★ 4 | 3 |
+| Umfang, Flächeninhalt und Volumen | Umfang, Flächeninhalt und Volumen | Größen, Formen & Körper | 3 / 4 / 4 / ★★★★ 4 | 3 |
+| Zuordnungen und Dreisatz | Zuordnungen, direkte und indirekte Proportionalität | Brüche | 3 / 4 / 4 / ★★★★ 4 | 2 |
+| Daten erfassen und auswerten | Daten erfassen, darstellen, auswerten · Kenngrößen | Brüche, Muster & Daten | 3 / 2 / 3 / ★★★★ 4 | 2 |
 
 ### Klasse 7 (aus dem Doppeljahrgang 7/8)
 
 | Modul | Lehrplan-Kompetenzschwerpunkt | Baut auf | Aufgabentypen | Zum Anfassen |
 |---|---|---|---|---|
 | Rationale Zahlen und Wurzeln | Rationale Zahlen und Wurzeln | Brüche, Teilbarkeit, Daten | 10 / 18 / 8 / ★★★★ 7 | 3 |
-| Terme und Variablen | Arbeiten mit Variablen | Rationale Zahlen, Teilbarkeit, Gleichungen 5/6 | 5 / 7 / 7 | 2 |
-| Gleichungen und Ungleichungen | Gleichungen und Ungleichungen | Terme, Gleichungen 5/6, Rationale Zahlen, Brüche | 4 / 8 / 9 | 2 |
-| Prozent- und Zinsrechnung | Prozentrechnung | Brüche, Zuordnungen, Gleichungen 5/6 | 6 / 8 / 8 | 3 |
-| Zufall und Wahrscheinlichkeit | Zufällige Ereignisse, Häufigkeiten, Wahrscheinlichkeiten | Brüche, Daten, Prozente | 5 / 7 / 6 | 3 |
-| Kreise | Kreise | Fläche & Volumen, Winkel, Dreiecke, Größen | 4 / 7 / 6 | 3 |
-| Körperdarstellung | Körperdarstellung | Fläche & Volumen, Kreise | 5 / 5 / 5 | 4 |
+| Terme und Variablen | Arbeiten mit Variablen | Rationale Zahlen, Teilbarkeit, Gleichungen 5/6 | 5 / 7 / 7 / ★★★★ 4 | 2 |
+| Gleichungen und Ungleichungen | Gleichungen und Ungleichungen | Terme, Gleichungen 5/6, Rationale Zahlen, Brüche | 4 / 8 / 9 / ★★★★ 4 | 2 |
+| Prozent- und Zinsrechnung | Prozentrechnung | Brüche, Zuordnungen, Gleichungen 5/6 | 6 / 8 / 8 / ★★★★ 4 | 3 |
+| Zufall und Wahrscheinlichkeit | Zufällige Ereignisse, Häufigkeiten, Wahrscheinlichkeiten | Brüche, Daten, Prozente | 5 / 7 / 6 / ★★★★ 4 | 3 |
+| Kreise | Kreise | Fläche & Volumen, Winkel, Dreiecke, Größen | 4 / 7 / 6 / ★★★★ 4 | 3 |
+| Körperdarstellung | Körperdarstellung | Fläche & Volumen, Kreise | 5 / 5 / 5 / ★★★★ 4 | 4 |
 
 **Insgesamt:** 379 Aufgabentypen und 63 Übungen zum Anfassen.
 
@@ -84,11 +84,11 @@ Neue Skizzen dafür: Zahlenmauer, Rechendreieck, Karogitter mit Kästchenfiguren
 ### Noch nicht umgesetzt (Doppeljahrgang 7/8)
 Körperberechnung (Prisma, Zylinder), Ähnlichkeit, Satzgruppe des Pythagoras, lineare Funktionen. Mehrstufige Zufallsversuche (Baumdiagramm, Pfadregeln) gibt es bisher nur als Ausblick im Modul „Zufall“.
 
-### Die drei Stufen
+### Die Stufen
 - **★ Grundlagen:** eine Regel direkt anwenden (Bruch kürzen, Winkel berechnen, Prozentwert bestimmen).
 - **★★ Anwenden:** mehrere Schritte verbinden, Formeln umstellen, typische Sachaufgaben.
 - **★★★ Knobeln:** Textaufgaben, Begründen, Rückwärtsrechnen, Themen verknüpfen.
-- **★★★★ Profi (nur in einigen Themen, bisher Rationale Zahlen):** lange Rechenketten, mehrere Rechengesetze auf einmal, Aufgaben wie im Mathe-Wettbewerb, z. B. Summe aller ganzen Zahlen von −54 bis 57, (½ − 1) · (⅓ − 1) · … · (1/n − 1), ein Faktor in drei Schreibweisen (0,75 = ¾). Die Stufe ist ein Extra und zählt nicht für die drei Sterne; nach 6 richtigen steht „Profi geschafft“ im Modulkopf. Sie erscheint als vierter Knopf im Modul und im Arbeitsblatt; Themen ohne Profi-Aufgaben nehmen dort ★★★. Technisch: `gens[4]` im Modul, die Oberfläche blendet die Stufe nur ein, wenn es Aufgaben dafür gibt.
+- **★★★★ Profi (alle Themen in allen drei Fächern):** deutlich schwerer als ★★★. Lange Rechenketten, mehrere Rechengesetze auf einmal, Aufgaben wie im Mathe-Wettbewerb. Vorausgesetzt wird nur Stoff bis zum jeweiligen Thema, nichts aus späteren Klassen. Jedes Thema hat 4 Profi-Aufgabentypen, Rationale Zahlen 7; Physik und Chemie haben je 4 pro Thema (mehrschrittige Rechnungen über mehrere Formeln, Stöchiometrie, knifflige Begründungsfragen). Beispiele aus Mathe: z. B. Summe aller ganzen Zahlen von −54 bis 57, (½ − 1) · (⅓ − 1) · … · (1/n − 1), ein Faktor in drei Schreibweisen (0,75 = ¾). Die Stufe ist ein Extra und zählt nicht für die drei Sterne; nach 6 richtigen steht „Profi geschafft“ im Modulkopf. Sie erscheint als vierter Knopf im Modul und im Arbeitsblatt; Hätte ein Thema keine Profi-Aufgaben, nähme das Arbeitsblatt dort ★★★. Technisch: `gens[4]` im Modul, die Oberfläche blendet die Stufe nur ein, wenn es Aufgaben dafür gibt.
 
 ---
 
@@ -115,7 +115,7 @@ Körperberechnung (Prisma, Zylinder), Ähnlichkeit, Satzgruppe des Pythagoras, l
 | Gase & Motoren | Gasgesetze (Kelvin!), 1. Hauptsatz, Viertaktmotor, Kühlschrank, Wärmepumpe | Druck, Wärmeenergie |
 | Stromkreise | Ohm'sches Gesetz, Reihe und parallel, Widerstand eines Drahts, Leistung, Energiekosten, Elektromagnet, Motor | Strom |
 
-Insgesamt 11 Module mit 250 Aufgabentypen und Skizzen: Spiegel, Diagramme, Linse, Hebel, Schaltpläne, Magnete. Im Merkwissen stehen **47 anschauliche Bilder**, 2–10 pro Thema. Beispiele: Teilchenmodell, Strahlengang an der Linse, Feldlinien, Kraftpfeile, Hebel und Flaschenzug, schiefe Ebene mit Kräftezerlegung, Reibungsarten, Tragfläche, Stromkreis mit Messgeräten, Erwärmungskurve, Hydraulik, Auftrieb, Viertaktmotor und Elektromagnet. Alle sind selbst gezeichnet (SVG), funktionieren offline, drucken scharf und passen sich dem dunklen Modus an. Zu jedem Modul gibt es drei **Versuche zum Selbermachen** mit Dingen aus dem Haushalt. Versuche mit Hitze oder Strom nur mit einem Erwachsenen und nur mit Batterien bis 9 V.
+Insgesamt 11 Module mit 250 Aufgabentypen in drei Stufen, dazu 44 Profi-Aufgabentypen (4 je Thema, `physik/js/profi.js`), und Skizzen: Spiegel, Diagramme, Linse, Hebel, Schaltpläne, Magnete. Im Merkwissen stehen **47 anschauliche Bilder**, 2–10 pro Thema. Beispiele: Teilchenmodell, Strahlengang an der Linse, Feldlinien, Kraftpfeile, Hebel und Flaschenzug, schiefe Ebene mit Kräftezerlegung, Reibungsarten, Tragfläche, Stromkreis mit Messgeräten, Erwärmungskurve, Hydraulik, Auftrieb, Viertaktmotor und Elektromagnet. Alle sind selbst gezeichnet (SVG), funktionieren offline, drucken scharf und passen sich dem dunklen Modus an. Zu jedem Modul gibt es drei **Versuche zum Selbermachen** mit Dingen aus dem Haushalt. Versuche mit Hitze oder Strom nur mit einem Erwachsenen und nur mit Batterien bis 9 V.
 
 **Abgleich mit dem Schulbuch** (Universum Physik 7/8, Cornelsen, ISBN 978-3-06-420234-4): Verglichen wurden nur die Überschriften im Inhaltsverzeichnis, Texte wurden nicht übernommen. Ergänzt in `physik/js/buch.js`, mit 16 neuen Aufgabentypen:
 - Kräfte & Energie: Trägheit, Schwerelosigkeit (ISS, Mond), Energieformen und Energieerhaltung, LED und Energielabel, von der Hypothese zum Gesetz.
@@ -149,7 +149,7 @@ Insgesamt 11 Module mit 250 Aufgabentypen und Skizzen: Spiegel, Diagramme, Linse
 | Neutralisation & Salze | Neutralisation als eine Salzbildungsreaktion erläutern | Neutralisation, Salzformeln, Salzbildung, Salz in der Region (Halle, Bad Dürrenberg, Schönebeck, Staßfurt) |
 | Systematik & Nachweise | Säuren, Basen und Salze vergleichen und systematisieren | genetische Reihen, Nachweisreaktionen, Vergleich der Stoffklassen, Umwelt |
 
-Insgesamt 9 Module mit **182 Aufgabentypen**, **38 Bildern im Merkwissen** und 14 Aufgabenskizzen (GHS, PSE, Atom, Gitter, Branddreieck, Hofmann, Energiediagramm, pH, NaCl-Gitter, Nachweise u. a.). Formeln werden als Auswahl abgefragt, Gleichungen mit einem Zahlenfeld je Stoff ausgeglichen. Zu jedem Modul gibt es **Versuche zum Selbermachen** mit Küchenmitteln, z. B. Rotkohl-Indikator, Chromatografie mit Kaffeefilter, Kristalle züchten. Versuche mit Hitze oder Strom nur mit einem Erwachsenen. Bei der Elektrolyse wird Natron verwendet, kein Kochsalz, weil dabei Chlor entstehen kann.
+Insgesamt 9 Module mit **182 Aufgabentypen** in drei Stufen, dazu 36 Profi-Aufgabentypen (4 je Thema, `chemie/js/profi.js`), **38 Bildern im Merkwissen** und 14 Aufgabenskizzen (GHS, PSE, Atom, Gitter, Branddreieck, Hofmann, Energiediagramm, pH, NaCl-Gitter, Nachweise u. a.). Formeln werden als Auswahl abgefragt, Gleichungen mit einem Zahlenfeld je Stoff ausgeglichen. Zu jedem Modul gibt es **Versuche zum Selbermachen** mit Küchenmitteln, z. B. Rotkohl-Indikator, Chromatografie mit Kaffeefilter, Kristalle züchten. Versuche mit Hitze oder Strom nur mit einem Erwachsenen. Bei der Elektrolyse wird Natron verwendet, kein Kochsalz, weil dabei Chlor entstehen kann.
 
 **Vorgriffe** sind vereinfacht und als „Vorgriff“ markiert, ohne neue Formelgrößen: H₃O⁺, Katalysator, Faktor 10 je pH-Stufe.
 
@@ -181,7 +181,8 @@ Spätere Kapitel des Buchs (Kohlenwasserstoffe, Alkohole, Nährstoffe, Kunststof
 - **Abwechslung:** Die Aufgabentypen eines Themas kommen reihum dran, bevor sich einer wiederholt.
 
 ### Arbeitsblätter zum Ausdrucken
-- **Auswahl:** Themen (mehrere möglich), Stufen, Anzahl (6 bis 20), Wiederholung einmischen, Übung zum Anfassen, Lösungsblatt.
+- **Auswahl:** Themen (mehrere möglich), Stufen (auch ★★★★ Profi), Anzahl (6 bis 60), Wissensabfrage vorab, Wiederholung einmischen, Übung zum Anfassen, Lösungsblatt, kurze Aufgaben platzsparend.
+- **„Das brauchst du“ (Häkchen, voreingestellt):** Ganz oben, vor den Aufgaben, fragt ein Kasten das Wissen und Vorgehen ab, das man für die Aufgaben braucht: Formeln, Regeln, Lösungsschritte (z. B. „Wie berechnest du die Dichte? Wie stellst du nach m und V um?“, „Nenne die drei Schritte des Dreisatzes.“). Bis 10 Aufgaben 3 Fragen, bis 30 Aufgaben 4, darüber 5; sie kommen reihum aus den gewählten Themen, jede hat eine Schreiblinie. Die Musterantworten stehen auf dem Lösungsblatt vor den Aufgabenlösungen. Ziel: erst das Werkzeug klären, dann rechnen. So wird das Vorgehen mitgeübt. Wiederholungsaufgaben aus anderen Themen bekommen keine eigenen Wissensfragen.
 - **Je Aufgabe:**
   - Nummer und Stufe
   - Karo-Rechenfeld mit 5-mm-Kästchen, je nach Stufe 22, 28 oder 46 mm hoch
@@ -191,7 +192,7 @@ Spätere Kapitel des Buchs (Kohlenwasserstoffe, Alkohole, Nährstoffe, Kunststof
 - **Platzsparend (Häkchen, voreingestellt):** Kurze Aufgaben stehen zuerst unter „Kurz und knapp“ in zwei Spalten. Ankreuzaufgaben haben dort kein Rechenfeld, kurze Rechenaufgaben ein kleines (10 mm, bei ★★ 16 mm). Kurz sind Ankreuzaufgaben, ★-Aufgaben mit höchstens zwei Antworten und ★★-Aufgaben mit einer Antwort und sehr kurzem Text, jeweils ohne Bild und ohne Tabelle. Danach folgen „Mit Rechenweg“ die übrigen Aufgaben; die Nummern laufen durch.
 - **Kopf des Blatts:** Name und Datum.
 - **Fuß des Blatts:** „Geschafft“-Kästchen und „Am schwersten fand ich Aufgabe ___“.
-- **Lösungsblatt:** Es steht auf einer eigenen Seite, zweispaltig, mit vollständigen Lösungswegen zum Korrigieren mit dem Rotstift.
+- **Lösungsblatt:** Es steht auf einer eigenen Seite, zweispaltig, zuerst die Antworten zu „Das brauchst du“, dann die Aufgaben mit vollständigen Lösungswegen zum Korrigieren mit dem Rotstift.
 - **Direkt aus dem Modul:** Der Knopf „Arbeitsblatt zu diesem Thema drucken“ wählt das Thema vor.
 
 ### Zum Anfassen (kinästhetisch)
@@ -271,21 +272,21 @@ learning course/
 ├── mathe/
 │   ├── Mathe-Lernpfad.html    fertige Einzeldatei (wird gebaut, nicht von Hand ändern)
 │   ├── index.html             Seite für die Ordner-Version
-│   └── js/  m14.js, m56.js, m7.js (Module), koerper7.js (Körperdarstellung mit eigenen Bildern), ergaenzung.js (Lehrplan-Ergänzungen), bilder.js (Bilder + Aufgabenskizzen LP.MB), praxis.js (Zum Anfassen), fach.js
+│   └── js/  m14.js, m56.js, m7.js (Module), koerper7.js (Körperdarstellung mit eigenen Bildern), ergaenzung.js (Lehrplan-Ergänzungen, Profi-Aufgaben Rationale Zahlen), profi.js (Profi-Stufe aller übrigen Themen), wissen.js (Wissensfragen fürs Arbeitsblatt), bilder.js (Bilder + Aufgabenskizzen LP.MB), praxis.js (Zum Anfassen), fach.js
 ├── physik/
 │   ├── Physik-Lernpfad.html   fertige Einzeldatei (wird gebaut)
 │   ├── index.html
-│   └── js/  p6.js (Klasse 6 + Aufgabenskizzen), p78.js (Klasse 7/8), ergaenzung.js (Lehrplan-Ergänzungen), buch.js (Ergänzungen nach dem Schulbuch-Abgleich), bilder.js (Bilder im Merkwissen), praxis.js (Versuche), fach.js
+│   └── js/  p6.js (Klasse 6 + Aufgabenskizzen), p78.js (Klasse 7/8), ergaenzung.js (Lehrplan-Ergänzungen), buch.js (Ergänzungen nach dem Schulbuch-Abgleich), profi.js (Profi-Stufe), wissen.js (Wissensfragen fürs Arbeitsblatt), bilder.js (Bilder im Merkwissen), praxis.js (Versuche), fach.js
 └── chemie/
     ├── Chemie-Lernpfad.html   fertige Einzeldatei (wird gebaut)
     ├── index.html
-    └── js/  daten.js (Elemente, Ionen, Salze, Gleichungen, Formel-Helfer LP.CHEM), c7.js (Rüstzeug bis Wasser), c8.js (Säuren bis Systematik), bilder.js (Bilder + Skizzen LP.CF), praxis.js (Versuche), ergaenzung.js (Ergänzungen nach dem Schulbuch-Abgleich), fach.js
+    └── js/  daten.js (Elemente, Ionen, Salze, Gleichungen, Formel-Helfer LP.CHEM), c7.js (Rüstzeug bis Wasser), c8.js (Säuren bis Systematik), bilder.js (Bilder + Skizzen LP.CF), praxis.js (Versuche), ergaenzung.js (Ergänzungen nach dem Schulbuch-Abgleich), profi.js (Profi-Stufe), wissen.js (Wissensfragen fürs Arbeitsblatt), fach.js
 ```
 
 Jedes Fach legt in `fach.js` fest:
 - Speicherschlüssel, Titel und Dateiname
 - die Stufen-Zeilen (Fundament und aktuelle Klasse)
-- die Texte zu den drei Stufen
+- die Texte zu den Stufen
 - die Lehrplan-Übersicht
 
 Ein neues Fach bekommt einen eigenen Ordner nach diesem Muster, eine Zeile in `build.ps1` und eine Karte in `index.html`.
@@ -294,12 +295,18 @@ Ein neues Fach bekommt einen eigenen Ordner nach diesem Muster, eine Zeile in `b
 ```powershell
 powershell -ExecutionPolicy Bypass -File build.ps1
 ```
-Das Skript bettet CSS und alle Skripte in `Mathe-Lernpfad.html` und `Physik-Lernpfad.html` ein und bricht mit einer Meldung ab, wenn etwas fehlt.
+Das Skript bettet CSS und alle Skripte in `Mathe-Lernpfad.html`, `Physik-Lernpfad.html` und `Chemie-Lernpfad.html` ein und bricht mit einer Meldung ab, wenn etwas fehlt.
 ### Aufbau eines Moduls (z. B. in `m7.js` oder `p78.js`)
 ```js
 M.push({ id, grade: '1-4' | '5/6' | '7' | '6' | '7/8', short, title, area, ks /* Lehrplan */, needs: [/* Modul-ids */],
   sum: `…Merkwissen als HTML…`,
-  gens: { 1: [generator, …], 2: [...], 3: [...] } });
+  gens: { 1: [generator, …], 2: [...], 3: [...], 4: [/* Profi, optional */] } });
+```
+Die Profi-Aufgaben stehen getrennt in `js/profi.js` jedes Fachs und werden mit `P4('modul-id', [generator, …])` an `gens[4]` angehängt. Die Datei muss nach den Moduldateien geladen werden.
+
+Die Wissensfragen für das Arbeitsblatt stehen in `js/wissen.js` jedes Fachs, je Modul 3 bis 5 Paare aus Frage und Antwort:
+```js
+LP.WISSEN = Object.assign(LP.WISSEN || {}, { 'modul-id': [['Frage?', 'Antwort.'], …] });
 ```
 Ein Generator gibt `{ q, a, sol, hint, fig }` zurück:
 - `q`: Aufgabentext
@@ -310,7 +317,7 @@ Ein Generator gibt `{ q, a, sol, hint, fig }` zurück:
 
 Antworttypen: `num` (mit optionaler Toleranz `tol`), `frac`, `term` (Pflichtform `noparen` oder `paren`), `ineq`, `set`, `pf`, `between`, `choice`.
 
-Ein neues Fach oder Modul folgt demselben Muster. Neue Module erscheinen automatisch auf dem Lernpfad, im Mischtraining und im Arbeitsblatt.
+Ein neues Fach oder Modul folgt demselben Muster. Neue Module erscheinen automatisch auf dem Lernpfad, im Mischtraining und im Arbeitsblatt. Zu jedem neuen Modul gehören außerdem Profi-Aufgaben in `profi.js` und Wissensfragen in `wissen.js`. Neue Skriptdateien in der `index.html` des Fachs eintragen; `build.ps1` bettet sie dann automatisch ein.
 
 ### Qualitätssicherung
 - **Automatischer Test:** Jeder Aufgabentyp wurde 300-mal erzeugt, insgesamt 90 600 Aufgaben. Geprüft wurde dreierlei: keine Programmfehler, kein „NaN/undefined“ im Text, und die eigene Musterlösung wird von der Antwortprüfung als richtig erkannt. Dazu kommen Stichproben für die Eingabeformate. Ergebnis: 0 Fehler.
@@ -320,6 +327,7 @@ Ein neues Fach oder Modul folgt demselben Muster. Neue Module erscheinen automat
   - eine triviale Aufgabe der Form a/b : a/b
   - Aufgaben gleichen Typs direkt hintereinander
 - **Sichtprüfung:** Startseite, Modulseite und Arbeitsblatt wurden im Browser (Edge) angesehen, ein Probe-Arbeitsblatt wurde als PDF gedruckt: 3 Seiten Aufgaben und 1 Lösungsseite.
+- **Profi-Stufe und Wissensfragen (Schritte 18 und 19):** Jeder Profi-Aufgabentyp wurde 200-mal im Browser (Edge, ohne Fenster) erzeugt, insgesamt 34 200 Aufgaben: keine Programmfehler, kein „NaN/undefined“, jede Auswahlaufgabe mit mindestens 3 verschiedenen Antworten. Gefunden und behoben: Bei 1:1-Salzen (z. B. NaNO₃) hatte die Formel-Auswahl nur 2 Antworten. Alle 42 Module haben mindestens 3 Wissensfragen; das Arbeitsblatt wurde in allen drei Fächern angesehen.
 - Die Testskripte lagen im temporären Arbeitsordner der Sitzung und sind nicht Teil des Projekts.
 
 ---
@@ -345,6 +353,8 @@ Ein neues Fach oder Modul folgt demselben Muster. Neue Module erscheinen automat
 | 15 | Arbeitsblatt: bis zu 60 Aufgaben statt 20, kurze Aufgaben platzsparend in zwei Spalten, keine doppelten Aufgaben. Test mit 60 Aufgaben aus allen Stufen in allen drei Fächern: 0 Fehler. Offline-Speicher `lernpfad7-v13`. |
 | 16 | Rationale Zahlen: neuer Abschnitt „Verkettete Aufgaben geschickt lösen“ mit 6 Rechenvorteilen (Minusklammer, Gegenzahlen, Partner zu runden Zahlen, Faktor-Paare, Ausklammern, Vorzeichen zuerst) und 2 Beispielen. 8 neue Aufgabentypen mit mehreren und verschachtelten Klammern, auch mit Brüchen und Dezimalzahlen gemischt. Mathe jetzt 370 Aufgabentypen, 0 Fehler. Offline-Speicher `lernpfad7-v14`. |
 | 17 | Vierte Stufe ★★★★ „Profi“ (gemeinsamer Code, alle Fächer vorbereitet), zuerst für Rationale Zahlen mit 7 Aufgabentypen. ★★★ bei Rationalen Zahlen nachgeschärft: 5 zu leichte Knobel-Aufgaben (Zahlbereich, Abstand, Kubikwurzel, einfache Faktor-Paare) nach ★★ verschoben, 2 schwerere Ketten neu. Mathe jetzt 379 Aufgabentypen, 0 Fehler. Offline-Speicher `lernpfad7-v15`. |
+| 18 | Profi-Stufe für alle Themen in allen drei Fächern (`js/profi.js` je Fach): 4 Aufgabentypen je Thema, zusammen 171 (Mathe 91, Physik 44, Chemie 36). Nur Stoff bis zum jeweiligen Thema. Test: 34 200 erzeugte Aufgaben, 0 Fehler; eine Salzformel-Auswahl mit zu wenigen Antworten behoben. |
+| 19 | Arbeitsblatt: Wissensabfrage „Das brauchst du“ vor den Aufgaben. 169 Wissensfragen (Mathe 87, Physik 45, Chemie 37, `js/wissen.js` je Fach) zu Formeln, Regeln und Lösungsschritten; Antworten auf dem Lösungsblatt; per Häkchen abschaltbar. Veraltete Hinweise „Profi nur bei einigen Themen“ in Oberfläche und Texten entfernt. Offline-Speicher `lernpfad7-v16`. |
 
 ## 9. Mögliche nächste Schritte
 - Themen 7/8 ergänzen: lineare Funktionen, Pythagoras, Körperberechnung, Ähnlichkeit, Baumdiagramme.

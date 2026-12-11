@@ -2,7 +2,7 @@
 LP.CFG = {
   key: 'mathe-lernpfad-7.v1',
   title: 'Mathe-Lernpfad Klasse 7',
-  lead: 'Gymnasium Sachsen-Anhalt. Erst das Fundament aus Klasse 5 und 6, dann der neue Stoff aus Klasse 7. Wer bei den Grundlagen wackelt, startet bei den Grundschul-Stationen. Jede Station hat Merkwissen und Aufgaben in drei Stufen.',
+  lead: 'Gymnasium Sachsen-Anhalt. Erst das Fundament aus Klasse 5 und 6, dann der neue Stoff aus Klasse 7. Wer bei den Grundlagen wackelt, startet bei den Grundschul-Stationen. Jede Station hat Merkwissen und Aufgaben in drei Stufen, dazu eine Profi-Stufe.',
   file: 'Mathe-Lernpfad.html',
   sheet: 'Mathe-Arbeitsblatt',
   defMod: 'brueche',

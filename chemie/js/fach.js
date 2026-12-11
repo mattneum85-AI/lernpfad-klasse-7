@@ -2,7 +2,7 @@
 LP.CFG = {
   key: 'chemie-lernpfad-7.v1',
   title: 'Chemie-Lernpfad Klasse 7',
-  lead: 'Gymnasium Sachsen-Anhalt. Chemie beginnt in Klasse 7 – ganz vorne steht das Rüstzeug aus Physik und Mathe. Danach folgen die acht Themen des Doppeljahrgangs 7/8. Jede Station hat Merkwissen mit Bildern, Aufgaben in drei Stufen und Versuche zum Selbermachen.',
+  lead: 'Gymnasium Sachsen-Anhalt. Chemie beginnt in Klasse 7 – ganz vorne steht das Rüstzeug aus Physik und Mathe. Danach folgen die acht Themen des Doppeljahrgangs 7/8. Jede Station hat Merkwissen mit Bildern, Aufgaben in drei Stufen plus Profi-Stufe und Versuche zum Selbermachen.',
   file: 'Chemie-Lernpfad.html',
   sheet: 'Chemie-Arbeitsblatt',
   defMod: 'stoffe',
