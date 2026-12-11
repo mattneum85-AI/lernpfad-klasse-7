@@ -1,0 +1,295 @@
+# Lernpfad Klasse 7 – Dokumentation
+
+Stand: 11.12.2026 · Fächer: Mathematik und Physik (weitere können im selben Aufbau folgen)
+
+Schulbegleitender Lernpfad für die 7. Klasse am Gymnasium in Sachsen-Anhalt. Er fasst den Stoff nach Lehrplan zusammen, bietet Aufgaben in drei Schwierigkeitsstufen und wiederholt dabei laufend den Stoff ab Klasse 5. Grund dafür: Ohne Anwendung werden Regeln und Vorgehensweisen vergessen. Weil Lernen mit den Händen besonders wichtig ist, lassen sich Arbeitsblätter ausdrucken, und zu jedem Thema gibt es Übungen zum Anfassen.
+
+---
+
+## 1. Schnellstart
+
+| Ich möchte … | So geht's |
+|---|---|
+| ein Fach auswählen | `index.html` (Zugangsseite) doppelklicken, dann Mathe oder Physik wählen |
+| am Rechner üben, ohne Anmeldung | `mathe/Mathe-Lernpfad.html` oder `physik/Physik-Lernpfad.html` doppelklicken (öffnet im Browser, läuft auch offline) |
+| ein Arbeitsblatt drucken | In der Datei oben auf **Arbeitsblatt** → Themen, Stufen, Anzahl wählen → **Drucken**. Im Druckdialog „Hintergrundgrafiken“ einschalten, damit das Karomuster mitgedruckt wird |
+| die Dateien auf einen anderen Rechner bringen | `index.html` sowie die Ordner `mathe/` und `physik/` kopieren. Nötig sind nur die drei Dateien `index.html`, `mathe/Mathe-Lernpfad.html` und `physik/Physik-Lernpfad.html`. Eine einzelne Fachdatei läuft auch allein |
+| die Online-Version ansehen | https://claude.ai/artifact/B35qqgRJx4C6bQh37TVXUX (nur mit Claude-Anmeldung; Drucken ist dort gesperrt) |
+
+---
+
+## 2. Grundlage: der Lehrplan
+
+Alle Quellen mit Links stehen gesammelt in Abschnitt 10.
+
+- **Quelle:** [Fachlehrplan Mathematik Gymnasium, LISA Sachsen-Anhalt (Stand 01.07.2019)](https://www.bildung-lsa.de/files/b45de329c361a40a2f0a7211902d5815/Mathematik_FLP_Gym_01_07_2019.pdf). Inzwischen gibt es die [angepasste Fassung vom 01.08.2022](https://lisa.sachsen-anhalt.de/fileadmin/Bibliothek/Politik_und_Verwaltung/MK/LISA/Unterricht/Lehrplaene/Gym/Anpassung_2022/FLP_Mathe_Gym_010822_swd.pdf); sie wurde noch nicht Punkt für Punkt mit der Fassung von 2019 verglichen.
+- **Grundschule (Klasse 1–4):** [Fachlehrplan Grundschule Mathematik Sachsen-Anhalt, Stand 01.08.2026](https://www.bildung-lsa.de/files/7c5f6ff122fa27b7eb9822ab54ee6396/FLP_GS_Mathe_LT_01082026.pdf) (gilt ab 01.08.2026). Wer die Grundschule vorher besucht hat, lernte nach der Fassung von 2019; die Inhalte sind sehr ähnlich. Kompetenzbereiche: Zahl und Operation, Raum und Form, Muster und Strukturen, Größen und Messen, Daten und Zufall.
+- **Doppeljahrgang:** Der Lehrplan fasst die Klassen 7 und 8 zusammen. Welche Themen in Klasse 7 drankommen, legt jede Schule in ihrem schulinternen Plan fest. Deshalb gibt es in jedem Klasse-7-Modul das Häkchen „Im Unterricht schon behandelt“.
+- **Abgleich mit frustfrei-lernen.de:** Die Themen stimmen weitgehend überein. Die Seite folgt aber keinem Bundesland: Prozente und Wahrscheinlichkeit stehen dort schon in Klasse 6, in Sachsen-Anhalt gehören sie zu 7/8. Maßgeblich ist der Lehrplan von Sachsen-Anhalt. Aus dem Abgleich kamen eigene, neu formulierte Aufgabentypen dazu, zum Beispiel römische Zahlen, schriftliches Rechnen und Bruchgleichungen. Texte von der Seite wurden nicht übernommen (Urheberrecht).
+
+---
+
+## 3. Inhalte
+
+21 Module: 6 aus dem Fundament Klasse 1–4 (Grundschule), 9 aus dem Fundament Klasse 5/6 und 6 aus Klasse 7. Jedes Modul hat **Merkwissen** (Regeln, Beispiele, typische Fehler), **Aufgaben in drei Stufen** und **Übungen zum Anfassen**.
+
+Die Spalte „Aufgabentypen“ zählt die verschiedenen Aufgabenarten je Stufe (★ / ★★ / ★★★). Jeder Typ erzeugt bei jedem Aufruf neue Zahlen, die Aufgaben gehen also nie aus.
+
+### Fundament Klasse 1–4 (Grundschule)
+
+| Modul | Lehrplan-Bereich (Grundschule) | Baut auf | Aufgabentypen | Zum Anfassen |
+|---|---|---|---|---|
+| Kopfrechnen und Einmaleins | Zahl und Operation | – | 6 / 6 / 6 | 3 |
+| Zahlen bis zur Million | Zahl und Operation | – | 6 / 6 / 6 | 3 |
+| Schriftliche Rechenverfahren | Zahl und Operation | Einmaleins, Zahlen bis 1 Million | 5 / 6 / 6 | 3 |
+| Größen im Alltag: Geld, Zeit, Längen, Gewichte | Größen und Messen | Einmaleins | 5 / 6 / 6 | 4 |
+| Formen, Körper und Symmetrie | Raum und Form | Einmaleins | 6 / 6 / 6 | 3 |
+| Muster, Daten und Zufall | Muster und Strukturen · Daten und Zufall | Einmaleins | 5 / 6 / 6 | 3 |
+
+Neue Skizzen dafür: Zahlenmauer, Rechendreieck, Karogitter mit Kästchenfiguren, Säulendiagramm, Bauplan für Würfelgebäude.
+
+### Fundament Klasse 5/6
+
+| Modul | Lehrplan-Kompetenzschwerpunkt | Baut auf | Aufgabentypen | Zum Anfassen |
+|---|---|---|---|---|
+| Natürliche Zahlen und Teilbarkeit | Natürliche Zahlen | Einmaleins, Zahlen bis 1 Million, Schriftlich rechnen | 5 / 6 / 6 | 3 |
+| Brüche und Dezimalbrüche | Brüche · Gebrochene Zahlen | Teilbarkeit | 5 / 5 / 5 | 3 |
+| Größen und Einheiten | Größen | Brüche, Größen Alltag | 3 / 3 / 3 | 3 |
+| Gleichungen inhaltlich lösen | Gleichungen und Ungleichungen | Teilbarkeit | 2 / 3 / 3 | 2 |
+| Geometrische Grundbegriffe und Winkel | Grundbegriffe und Abbildungen · Winkelbeziehungen | Formen & Körper | 4 / 3 / 4 | 3 |
+| Dreiecke und Vierecke | Dreiecke · Vierecke | Winkel | 4 / 5 / 6 | 3 |
+| Umfang, Flächeninhalt und Volumen | Umfang, Flächeninhalt und Volumen | Größen, Formen & Körper | 3 / 3 / 4 | 3 |
+| Zuordnungen und Dreisatz | Zuordnungen, direkte und indirekte Proportionalität | Brüche | 2 / 3 / 4 | 2 |
+| Daten erfassen und auswerten | Daten erfassen, darstellen, auswerten · Kenngrößen | Brüche, Muster & Daten | 3 / 2 / 3 | 2 |
+
+### Klasse 7 (aus dem Doppeljahrgang 7/8)
+
+| Modul | Lehrplan-Kompetenzschwerpunkt | Baut auf | Aufgabentypen | Zum Anfassen |
+|---|---|---|---|---|
+| Rationale Zahlen und Wurzeln | Rationale Zahlen und Wurzeln | Brüche, Teilbarkeit, Daten | 7 / 7 / 6 | 3 |
+| Terme und Variablen | Arbeiten mit Variablen | Rationale Zahlen, Teilbarkeit, Gleichungen 5/6 | 4 / 5 / 5 | 2 |
+| Gleichungen und Ungleichungen | Gleichungen und Ungleichungen | Terme, Gleichungen 5/6, Rationale Zahlen, Brüche | 3 / 6 / 8 | 2 |
+| Prozent- und Zinsrechnung | Prozentrechnung | Brüche, Zuordnungen, Gleichungen 5/6 | 5 / 6 / 7 | 3 |
+| Zufall und Wahrscheinlichkeit | Zufällige Ereignisse, Häufigkeiten, Wahrscheinlichkeiten | Brüche, Daten, Prozente | 4 / 5 / 5 | 3 |
+| Kreise | Kreise | Fläche & Volumen, Winkel, Dreiecke, Größen | 3 / 4 / 5 | 3 |
+
+**Insgesamt:** 302 Aufgabentypen und 59 Übungen zum Anfassen.
+
+### Noch nicht umgesetzt (Doppeljahrgang 7/8)
+Körperdarstellung, Körperberechnung, Ähnlichkeit, Satzgruppe des Pythagoras, lineare Funktionen. Mehrstufige Zufallsversuche (Baumdiagramm, Pfadregeln) gibt es bisher nur als Ausblick im Modul „Zufall“.
+
+### Die drei Stufen
+- **★ Grundlagen:** eine Regel direkt anwenden (Bruch kürzen, Winkel berechnen, Prozentwert bestimmen).
+- **★★ Anwenden:** mehrere Schritte verbinden, Formeln umstellen, typische Sachaufgaben.
+- **★★★ Knobeln:** Textaufgaben, Begründen, Rückwärtsrechnen, Themen verknüpfen.
+
+---
+
+## 3a. Physik
+
+**Grundlage:** [Fachlehrplan Physik Gymnasium Sachsen-Anhalt, Stand 01.08.2022](https://www.bildung-lsa.de/files/b45de329c361a40a2f0a7211902d5815/FLP_Physik_Gym_01082022_swd.pdf). Physik beginnt am Gymnasium in Klasse 6, danach kommt der Doppeljahrgang 7/8. Der Lernpfad nimmt Klasse 6 als Fundament und Klasse 7/8 als aktuellen Stoff. Wie in Mathe gibt es in jedem 7/8-Modul das Häkchen „Im Unterricht schon behandelt“. Gerechnet wird mit g = 9,81 N/kg.
+
+### Fundament Klasse 6
+| Modul | Inhalte | baut auf |
+|---|---|---|
+| Größen & Messen | Größen, Einheiten umrechnen, Mittelwert, Messfehler, Variablenkontrolle, Pendel | – |
+| Licht & Optik | Lichtquellen, Schatten, Finsternisse, Reflexionsgesetz, Brechung, Sammellinse, Lochkamera | Messen |
+| Dichte & Bewegung | Teilchenmodell, Aggregatzustände, Dichte, Geschwindigkeit, s-t-Diagramme | Messen |
+| Temperatur | Celsius, Kelvin, Fahrenheit, Wärmeübertragung, Ausdehnung, Anomalie des Wassers, Abkühlkurven | Dichte & Bewegung |
+| Magnetismus | Pole, Feldlinien, Erdmagnetfeld, Kompass, Elementarmagnete | – |
+
+### Klasse 7/8
+| Modul | Inhalte | baut auf |
+|---|---|---|
+| Kräfte & Energie | Gewichtskraft, Kräfte addieren, Hooke, Hebel, Flaschenzug, schiefe Ebene, Arbeit, Energieerhaltung, Wirkungsgrad | Dichte & Bewegung, Messen |
+| Strom | Ladung, Leiter, Wirkungen des Stroms, Stromstärke, Spannung, Messgeräte, Sicherheit | Magnetismus |
+| Wärmeenergie | Q = c · m · ΔT, Mischtemperatur, Schmelzen und Sieden, Sonnenkollektor | Temperatur, Dichte |
+| Druck & Auftrieb | Auflagedruck, Hydraulik, Schweredruck, Archimedes, Schwimmen und Sinken, Ballon | Kräfte, Dichte |
+| Gase & Motoren | Gasgesetze (Kelvin!), 1. Hauptsatz, Viertaktmotor, Kühlschrank, Wärmepumpe | Druck, Wärmeenergie |
+| Stromkreise | Ohm'sches Gesetz, Reihe und parallel, Widerstand eines Drahts, Leistung, Energiekosten, Elektromagnet, Motor | Strom |
+
+Insgesamt 11 Module mit 168 Aufgabentypen und Skizzen: Spiegel, Diagramme, Linse, Hebel, Schaltpläne, Magnete. Zu jedem Modul gibt es drei **Versuche zum Selbermachen** mit Dingen aus dem Haushalt. Versuche mit Hitze oder Strom nur mit einem Erwachsenen und nur mit Batterien bis 9 V.
+
+**Abgleich mit frustfrei-lernen.de** ([Physik-Übersicht](https://www.frustfrei-lernen.de/physik/physik-uebersicht.html), [Klasse 6](https://www.frustfrei-lernen.de/physik/physik-klasse-6.html), [7](https://www.frustfrei-lernen.de/physik/physik-klasse-7.html), [8](https://www.frustfrei-lernen.de/physik/physik-klasse-8.html)):
+- Die Themen passen zum Lehrplan. Die Reihenfolge ist dort anders, weil die Seite keinem Bundesland folgt.
+- Magnetismus und Temperatur stehen in Sachsen-Anhalt schon in Klasse 6.
+- Die Seite bietet nur wenige Übungsseiten mit je 2–3 Aufgaben (Dichte, Ohm'sches Gesetz, Leistung, Linsen). Zu Hebel, Druck, Auftrieb und Wärmekapazität gibt es dort keine.
+- Alle Aufgaben hier sind selbst geschrieben, Texte wurden nicht übernommen.
+
+---
+
+## 4. Funktionen
+
+### Üben am Bildschirm
+- **Lernpfad (Startseite):** Die Stationen erscheinen als Kreise. Ein gelber Ring zeigt den Fortschritt, darunter stehen Sterne: ein Stern für 6 richtige Aufgaben einer Stufe.
+- **Modulseite:** links das Merkwissen und die Übungen zum Anfassen, rechts das Übungsheft im Karo-Look mit Stufenwahl.
+  - Prüfen per Knopf oder Eingabetaste.
+  - Tipp und kompletter Lösungsweg auf Knopfdruck.
+  - Eine Aufgabe zählt als richtig, wenn sie im 1. oder 2. Versuch ohne Blick in die Lösung gelöst wurde.
+- **Wiederholung einmischen:** In Klasse-7-Modulen und in den 5/6-Modulen mit Vorwissen ist jede 4. Aufgabe eine Wiederholung aus einem Thema, auf dem das Modul aufbaut. Sie ist als „Wiederholung: …“ markiert.
+- **Mischtraining:** 10 Aufgaben. Davon kommen 6 aus den Klasse-7-Themen, die angehakt oder schon geübt sind, und 4 aus den fälligen Fundament-Themen (Klasse 5/6 zuerst, die Grundschul-Themen danach). Die Stufe passt sich an die bereits erreichten Sterne an. Am Ende gibt es eine Auswertung mit Links zum passenden Merkwissen.
+- **Fehlerheft:** Aufgaben, die nicht im ersten Versuch geklappt haben, werden gesammelt (bis zu 40). Wer sie dort im ersten Versuch löst, entfernt sie aus dem Heft.
+- **Zum Wiederholen fällig:** Die Startseite zeigt die 4 Fundament-Themen (aus 1–4 und 5/6), die nie oder lange nicht geübt wurden oder eine Trefferquote unter 70 % haben.
+- **Lehrplan-Übersicht:** alle Kompetenzschwerpunkte aus 1–4, 5/6 und 7/8 mit Inhalten und Verweis auf das passende Modul.
+- **Abwechslung:** Die Aufgabentypen eines Themas kommen reihum dran, bevor sich einer wiederholt.
+
+### Arbeitsblätter zum Ausdrucken
+- **Auswahl:** Themen (mehrere möglich), Stufen, Anzahl (6 bis 20), Wiederholung einmischen, Übung zum Anfassen, Lösungsblatt.
+- **Je Aufgabe:**
+  - Nummer und Stufe
+  - Karo-Rechenfeld mit 5-mm-Kästchen, je nach Stufe 22, 32 oder 46 mm hoch
+  - Antwortzeile mit Einheit, bei Auswahlaufgaben Ankreuzkästchen
+  - Kästchen „☐ richtig“ zum Selbstabhaken
+- **Kopf des Blatts:** Name und Datum.
+- **Fuß des Blatts:** „Geschafft“-Kästchen und „Am schwersten fand ich Aufgabe ___“.
+- **Lösungsblatt:** Es steht auf einer eigenen Seite, zweispaltig, mit vollständigen Lösungswegen zum Korrigieren mit dem Rotstift.
+- **Direkt aus dem Modul:** Der Knopf „Arbeitsblatt zu diesem Thema drucken“ wählt das Thema vor.
+
+### Zum Anfassen (kinästhetisch)
+Zu jedem Modul gibt es zwei bis drei Übungen mit Material und Bewegung, zum Beispiel:
+- eine Zahlengerade auf dem Boden ablaufen
+- Bruchstreifen falten
+- Dreiecksecken abreißen, um die Winkelsumme zu zeigen
+- eine Waage aus Schachteln und Münzen für Gleichungen
+- Algebra-Kacheln aus Pappe
+- eine Reißzwecke werfen, um Häufigkeiten zu sammeln
+- π mit Schnur und Dosen messen
+
+### Eingabe von Antworten
+| Art | Beispiele |
+|---|---|
+| Zahlen | `2,5` · `2.5` · `1.250` · `−4` · `45 €` (die Einheit wird ignoriert) |
+| Brüche | `3/4` · `1 1/2` · bei Wahrscheinlichkeiten auch `0,25` oder `25 %` |
+| Terme | `3x^2 - 2x + 1` · `3(2x + 3)` · Malpunkt darf fehlen (`12xy`) · `x²` geht auch |
+| Ungleichungen | `x < 3` · `x >= -2` · `x ≤ 2` · auch `-3 > x` |
+| mehrere Lösungen | `2; -6` |
+| Primfaktoren | `2·2·3` · `2^2·3` |
+
+Eine Antwort, die im Wert stimmt, aber unfertig ist, wird mit Hinweis zurückgegeben: zum Beispiel ein nicht gekürzter Bruch, ein Term, der noch Klammern enthält oder sich weiter zusammenfassen lässt, oder ein fehlendes Ausklammern.
+
+---
+
+## 5. Speicherung und Datenschutz
+
+- Fortschritt, Fehlerheft und Einstellungen speichert der **Browser auf dem jeweiligen Gerät** (localStorage, Schlüssel `mathe-lernpfad-7.v1`). Nichts wird an einen Server geschickt.
+- **Folge:** Ein anderer Rechner oder Browser beginnt bei null. Wer den Browserverlauf samt Websitedaten löscht, löscht auch den Fortschritt.
+- Die Seite enthält keine persönlichen Daten.
+
+---
+
+## 6. Tablet (vorbereitet, noch nicht umgesetzt)
+
+Eine eigene App für iOS oder Android wird **nicht** empfohlen: Sie bräuchte Entwicklerkonten bei Apple und Google, verursacht Kosten und laufenden Pflegeaufwand und bringt keinen Vorteil. Die Seite ist stattdessen als **Web-App** vorbereitet (`manifest.webmanifest`, `sw.js`, App-Symbole in `icons/`).
+
+**Offener Schritt:** den ganzen Projektordner (Zugangsseite und beide Fächer) bei einem kostenlosen Anbieter hochladen, etwa GitHub Pages oder Netlify. Dann auf dem Tablet die Adresse öffnen und „Zum Home-Bildschirm“ wählen. Die Seite startet dann wie eine App und funktioniert nach dem ersten Laden auch offline.
+- Die Seite ist dann für jeden mit dem Link erreichbar. Sie enthält keine persönlichen Daten.
+- Dafür ist ein eigenes Konto bei dem Anbieter nötig. Die Entscheidung liegt noch bei Ihnen.
+
+---
+
+## 7. Technik (für spätere Änderungen)
+
+### Dateien
+```
+learning course/
+├── DOKUMENTATION.md           diese Datei
+├── index.html                 Zugangsseite für alle Fächer (zeigt auch den Fortschritt je Fach)
+├── build.ps1                  baut für jedes Fach die Einzeldatei
+├── manifest.webmanifest       Web-App für das Tablet (gilt für alle Fächer)
+├── sw.js                      Offline-Speicher (nur bei https-Hosting aktiv)
+├── icons/                     App-Symbole 180/192/512 px
+├── gemeinsam/
+│   ├── core.js                Zahlformat, Brüche, Term-Parser, Antwortprüfung, Skizzen (SVG)
+│   ├── app.js                 Oberfläche: Lernpfad, Übungsheft, Mischtraining, Fehlerheft, Arbeitsblatt, Lehrplan
+│   └── app.css                Gestaltung inkl. Druck-Layout (A4); Physik bekommt Petrol statt Blau
+├── mathe/
+│   ├── Mathe-Lernpfad.html    fertige Einzeldatei (wird gebaut, nicht von Hand ändern)
+│   ├── index.html             Seite für die Ordner-Version
+│   └── js/  m14.js, m56.js, m7.js (Module), praxis.js (Zum Anfassen), fach.js (Einstellungen + Lehrplan)
+└── physik/
+    ├── Physik-Lernpfad.html   fertige Einzeldatei (wird gebaut)
+    ├── index.html
+    └── js/  p6.js (Klasse 6 + Skizzen), p78.js (Klasse 7/8), praxis.js (Versuche), fach.js
+```
+
+Jedes Fach legt in `fach.js` fest:
+- Speicherschlüssel, Titel und Dateiname
+- die Stufen-Zeilen (Fundament und aktuelle Klasse)
+- die Texte zu den drei Stufen
+- die Lehrplan-Übersicht
+
+Ein neues Fach bekommt einen eigenen Ordner nach diesem Muster, eine Zeile in `build.ps1` und eine Karte in `index.html`.
+
+### Nach jeder Änderung die Einzeldateien neu bauen
+```powershell
+powershell -ExecutionPolicy Bypass -File build.ps1
+```
+Das Skript bettet CSS und alle Skripte in `Mathe-Lernpfad.html` und `Physik-Lernpfad.html` ein und bricht mit einer Meldung ab, wenn etwas fehlt.
+### Aufbau eines Moduls (z. B. in `m7.js` oder `p78.js`)
+```js
+M.push({ id, grade: '1-4' | '5/6' | '7' | '6' | '7/8', short, title, area, ks /* Lehrplan */, needs: [/* Modul-ids */],
+  sum: `…Merkwissen als HTML…`,
+  gens: { 1: [generator, …], 2: [...], 3: [...] } });
+```
+Ein Generator gibt `{ q, a, sol, hint, fig }` zurück:
+- `q`: Aufgabentext
+- `a`: Antwortfelder oder Auswahl
+- `sol`: Lösungsweg
+- `hint`: Tipp
+- `fig`: optionale Skizze
+
+Antworttypen: `num` (mit optionaler Toleranz `tol`), `frac`, `term` (Pflichtform `noparen` oder `paren`), `ineq`, `set`, `pf`, `between`, `choice`.
+
+Ein neues Fach oder Modul folgt demselben Muster. Neue Module erscheinen automatisch auf dem Lernpfad, im Mischtraining und im Arbeitsblatt.
+
+### Qualitätssicherung
+- **Automatischer Test:** Jeder Aufgabentyp wurde 300-mal erzeugt, insgesamt 90 600 Aufgaben. Geprüft wurde dreierlei: keine Programmfehler, kein „NaN/undefined“ im Text, und die eigene Musterlösung wird von der Antwortprüfung als richtig erkannt. Dazu kommen Stichproben für die Eingabeformate. Ergebnis: 0 Fehler.
+- **Dabei gefunden und behoben:**
+  - eine Endlosschleife bei der Noten-Durchschnittsaufgabe
+  - periodische Grammzahlen bei der Rezeptaufgabe (jetzt auf ganze Gramm gerundet)
+  - eine triviale Aufgabe der Form a/b : a/b
+  - Aufgaben gleichen Typs direkt hintereinander
+- **Sichtprüfung:** Startseite, Modulseite und Arbeitsblatt wurden im Browser (Edge) angesehen, ein Probe-Arbeitsblatt wurde als PDF gedruckt: 3 Seiten Aufgaben und 1 Lösungsseite.
+- Die Testskripte lagen im temporären Arbeitsordner der Sitzung und sind nicht Teil des Projekts.
+
+---
+
+## 8. Verlauf
+
+| Schritt | Inhalt |
+|---|---|
+| 1 | Lehrplan Sachsen-Anhalt ausgewertet. 15 Module mit Merkwissen und Aufgaben in drei Stufen, Wiederholung einmischen, Mischtraining, Fehlerheft, Lehrplan-Übersicht. Online-Version bei Claude veröffentlicht. |
+| 2 | Abgleich mit frustfrei-lernen.de. Neue Aufgabentypen: römische Zahlen, schriftliches Multiplizieren und Dividieren, teilerfremd, verschachtelte Klammern, Aufzug und Stockwerke, Definitionslücken von Bruchtermen, Gleichungen durch Überlegen lösen, einfache Bruchgleichungen. |
+| 3 | Offline-Einzeldatei ohne Anmeldung, Arbeitsblatt-Generator mit Lösungsblatt, Übungen „Zum Anfassen“, Vorbereitung als Tablet-App. |
+| 4 | Fundament Klasse 1–4 nach dem Grundschul-Lehrplan (Stand 01.08.2026): 6 Module, 105 neue Aufgabentypen, 19 Übungen zum Anfassen, neue Skizzen. Die 5/6-Module mischen jetzt passende Grundschul-Wiederholung ein. |
+| 5 | Physik nach dem Fachlehrplan 2022: 5 Module Klasse 6, 6 Module Klasse 7/8, 168 Aufgabentypen, 33 Versuche zum Selbermachen, Skizzen. Gemeinsamer Kern für alle Fächer (`gemeinsam/`), Zugangsseite `index.html`. Test: 168 Physik- und 302 Mathe-Aufgabentypen je 300-mal erzeugt, 0 Fehler. |
+
+## 9. Mögliche nächste Schritte
+- Themen 7/8 ergänzen: lineare Funktionen, Pythagoras, Körper, Ähnlichkeit, Baumdiagramme.
+- Mit dem Stoffverteilungsplan der Schule abgleichen und die Reihenfolge der Klasse-7-Module anpassen.
+- Die Gymnasial-Fassung von 2022 mit der Grundlage von 2019 vergleichen und Abweichungen einarbeiten.
+- Tablet-Version hosten (siehe Abschnitt 6).
+- Weitere Fächer im selben Aufbau anlegen, zum Beispiel Biologie oder Chemie.
+- Physik mit dem Stoffverteilungsplan der Schule abgleichen: Welche 7/8-Themen kommen in Klasse 7?
+
+---
+
+## 10. Quellen
+
+Alle Links wurden am 11.12.2026 geprüft und waren erreichbar. Dieselbe Übersicht steht auch auf der Zugangsseite (`index.html`, Abschnitt „Quellen“) und unten auf der Seite „Lehrplan“ jedes Fachs. Dort hat jeder Lehrplan-Abschnitt zusätzlich einen Link „Im Lehrplan nachlesen“. Beim Ausdrucken der Lehrplan-Seite werden die Adressen mitgedruckt.
+
+### Lehrpläne Sachsen-Anhalt (verbindlich)
+| Fach | Dokument | Verwendet für |
+|---|---|---|
+| Mathematik | [Fachlehrplan Gymnasium, Stand 01.07.2019 (PDF)](https://www.bildung-lsa.de/files/b45de329c361a40a2f0a7211902d5815/Mathematik_FLP_Gym_01_07_2019.pdf) | Klassen 5/6 und 7/8 |
+| Mathematik | [Fachlehrplan Gymnasium, angepasste Fassung 01.08.2022 (PDF)](https://lisa.sachsen-anhalt.de/fileadmin/Bibliothek/Politik_und_Verwaltung/MK/LISA/Unterricht/Lehrplaene/Gym/Anpassung_2022/FLP_Mathe_Gym_010822_swd.pdf) | aktuelle Fassung, Vergleich mit 2019 steht noch aus |
+| Mathematik | [Fachlehrplan Grundschule, Stand 01.08.2026 (PDF)](https://www.bildung-lsa.de/files/7c5f6ff122fa27b7eb9822ab54ee6396/FLP_GS_Mathe_LT_01082026.pdf) | Fundament Klasse 1–4 |
+| Physik | [Fachlehrplan Gymnasium, Stand 01.08.2022 (PDF)](https://www.bildung-lsa.de/files/b45de329c361a40a2f0a7211902d5815/FLP_Physik_Gym_01082022_swd.pdf) | Klasse 6 und 7/8, Schülerexperimente |
+
+### Zum Abgleich (keine Texte übernommen)
+| Fach | Seiten |
+|---|---|
+| Mathematik | [Übersicht](https://www.frustfrei-lernen.de/mathematik/mathematik-uebersicht.html) · [Klasse 5](https://www.frustfrei-lernen.de/mathematik/mathematik-5-klasse.html) · [Klasse 6](https://www.frustfrei-lernen.de/mathematik/mathematik-6-klasse.html) · [Klasse 7](https://www.frustfrei-lernen.de/mathematik/mathematik-7-klasse.html) · [Aufgaben und Übungen](https://www.frustfrei-lernen.de/mathematik/mathematik-aufgaben-uebungen.html) |
+| Physik | [Übersicht](https://www.frustfrei-lernen.de/physik/physik-uebersicht.html) · [Klasse 6](https://www.frustfrei-lernen.de/physik/physik-klasse-6.html) · [Klasse 7](https://www.frustfrei-lernen.de/physik/physik-klasse-7.html) · [Klasse 8](https://www.frustfrei-lernen.de/physik/physik-klasse-8.html) |
+
+Ändert das Land einen Lehrplan, wechselt meist die Adresse. Dann die Links in `mathe/js/fach.js`, `physik/js/fach.js`, `index.html` und hier anpassen und neu bauen.
