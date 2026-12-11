@@ -42,6 +42,7 @@ function card(host, ctx) {
   const next = () => { task = ctx.next(); tries = 0; shown = false; done = false; draw(); };
   const fb = (t, cls) => { const e = host.querySelector('.fb'); e.className = 'fb ' + cls; e.innerHTML = t; };
   function finish(ok) {
+    const bsy = host.querySelector('#bsay'); if (bsy) bsy.hidden = false;
     if (done) return; done = true;
     const first = ok && tries === 1 && !shown;
     if (ctx.kind === 'err') { if (first) S.err = S.err.filter(e => e.id !== task.id); save(); }
@@ -69,11 +70,11 @@ function card(host, ctx) {
     if (ok) { fb(tries === 1 ? '✓ Richtig!' : '✓ Richtig, im ' + tries + '. Versuch.', 'ok'); finish(true); }
     else fb('✗ Noch nicht. ' + msgs.join(' ') + (tries >= 2 ? ' Tipp oder Lösung helfen weiter.' : ' Versuch es noch einmal.'), 'bad');
   }
-  function showSol() { shown = true; host.querySelector('.sol').hidden = false; }
+  function showSol() { shown = true; host.querySelector('.sol').hidden = false; const bsy = host.querySelector('#bsay'); if (bsy) bsy.hidden = false; }
   function draw() {
     if (!task) { host.innerHTML = ctx.empty(); return; }
     const fields = Array.isArray(task.a)
-      ? `<div class="fields">${task.a.map((f, i) => `<label class="fld"><span class="fl">${f.l || 'Antwort'}</span><span class="iw"><input id="ans-${i}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(f.ph || '')}">${f.u ? `<span class="un">${f.u}</span>` : ''}</span></label>`).join('')}</div>`
+      ? `<div class="fields">${task.a.map((f, i) => `<label class="fld${f.wide ? ' wide' : ''}"><span class="fl">${f.l || 'Antwort'}</span><span class="iw"><input id="ans-${i}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(f.ph || '')}">${f.u ? `<span class="un">${f.u}</span>` : ''}</span></label>`).join('')}</div>`
       : `<div class="opts">${task.a.o.map((o, i) => `<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>`;
     host.innerHTML = `${ctx.head()}
       <div class="paper">
@@ -84,10 +85,12 @@ function card(host, ctx) {
         <div class="fb" aria-live="polite"></div>
         <p class="hint" hidden>Tipp: ${task.hint || 'Lies dir das Merkwissen zu diesem Thema noch einmal durch.'}</p>
         <div class="sol" hidden><b>Lösungsweg</b><div>${task.sol}</div></div>
-        <div class="btns"><button class="b pri" id="bcheck">${Array.isArray(task.a) ? 'Prüfen' : 'Überspringen'}</button><button class="b" id="bhint">Tipp</button><button class="b" id="bsol">Lösung zeigen</button></div>
+        <div class="btns"><button class="b pri" id="bcheck">${Array.isArray(task.a) ? 'Prüfen' : 'Überspringen'}</button><button class="b" id="bhint">Tipp</button><button class="b" id="bsol">Lösung zeigen</button>${task.listen && CAN_SPEAK ? '<button class="b" id="blisten">Anhören</button>' : ''}${task.say && CAN_SPEAK ? '<button class="b" id="bsay" hidden>Satz anhören</button>' : ''}</div>
       </div>`;
     ctx.bind && ctx.bind(host, () => { ctx.reset && ctx.reset(); next(); });
     host.querySelector('#bcheck').onclick = () => { if (!Array.isArray(task.a) && !done) { done = true; next(); return; } check(); };
+    const bs = host.querySelector('#bsay'); if (bs) bs.onclick = () => speak(task.say);
+    const bl = host.querySelector('#blisten'); if (bl) bl.onclick = () => speak(task.listen);
     host.querySelector('#bhint').onclick = () => { host.querySelector('.hint').hidden = false; };
     host.querySelector('#bsol').onclick = () => { showSol(); if (!done) { if (Array.isArray(task.a)) fb('Schau dir den Lösungsweg an und versuche die nächste Aufgabe.', 'neu'); finish(false); } };
     host.querySelectorAll('.opt').forEach(b => b.onclick = () => { if (!done) check(+b.dataset.i); });
@@ -286,7 +289,7 @@ function viewPrint() {
         ${k && !Array.isArray(t.a) ? '' : `<div class="tk-work ${k ? 'w0 wl' + t.lvl : 'w' + t.lvl}"></div>`}${ans(t)}</li>`;
     const acts = P.act ? L.shuffle(mods).slice(0, 2).map(m => [m.short, L.pick((L.ACT || {})[m.id] || [''])]).filter(a => a[1]) : [];
     const ans = t => Array.isArray(t.a)
-      ? `<div class="tk-ans">${t.a.map(f => `<span>${f.l || 'Antwort'}: <i class="ln"></i>${f.u ? ' ' + f.u : ''}</span>`).join('')}</div>`
+      ? `<div class="tk-ans">${t.a.map(f => `<span${f.wide ? ' class="wd"' : ''}>${f.l || 'Antwort'}: <i class="ln"></i>${f.u ? ' ' + f.u : ''}</span>`).join('')}</div>`
       : `<div class="tk-opt">${t.a.o.map(o => `<span>☐ ${o}</span>`).join('')}</div>`;
     // Wissensabfrage: je nach Blattgröße 3 bis 5 Fragen, reihum aus den gewählten Themen
     const pools = P.wis ? mods.map(m => L.shuffle(((L.WISSEN || {})[m.id] || []).slice())).filter(p => p.length) : [], wis = [];
@@ -318,6 +321,9 @@ function viewLP() {
       ${(C.quellen || []).length ? `<h2 id="quellen">Quellen</h2><p class="note">Maßgeblich sind die Lehrpläne von Sachsen-Anhalt. Die übrigen Seiten dienten nur zum Abgleich; alle Aufgaben und Texte im Lernpfad sind selbst geschrieben.</p>${C.quellen.map(g => `<h3>${g.h}</h3><ul class="quellen">${g.items.map(([t, u, n]) => `<li>${ext(t, u)}${n ? `<small>${n}</small>` : ''}</li>`).join('')}</ul>`).join('')}` : ''}
     </div>`;
 }
+// Vorlesen (Englisch) mit der Sprachausgabe des Browsers; offline nur, wenn das Gerät eine englische Stimme hat
+const CAN_SPEAK = typeof speechSynthesis !== 'undefined';
+function speak(t) { try { const u = new SpeechSynthesisUtterance(String(t).replace(/<[^>]+>/g, '').replace(/_+/g, ' ')); u.lang = 'en-GB'; u.rate = .9; const vs = speechSynthesis.getVoices(); const v = vs.find(x => /^en[-_]GB/i.test(x.lang)) || vs.find(x => /^en/i.test(x.lang)); if (v) u.voice = v; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
 function route() {
   const h = decodeURIComponent(location.hash.slice(1)) || 'start';
   const v = byId[h] ? 'mod' : ['lehrplan', 'mix', 'fehlerheft', 'drucken'].includes(h) ? h : 'start';

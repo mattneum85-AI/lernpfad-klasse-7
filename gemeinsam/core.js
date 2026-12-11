@@ -32,7 +32,15 @@ L.A = {
   term: (e, o = {}) => ({ t: 'term', e, ...o }),
   // Fachbegriff: Liste erlaubter Schreibweisen (z. B. Einzahl und Mehrzahl)
   word: (w, o = {}) => ({ t: 'word', w: [].concat(w), ...o }),
+  // Fremdsprachlicher Text (Englisch): Liste erlaubter Antworten; Kurz- und Langformen gelten gleich
+  text: (w, o = {}) => ({ t: 'text', w: [].concat(w), wide: true, ...o }),
 };
+// Englisch vergleichen: Groß/klein und Satzzeichen egal; Langformen werden zu Kurzformen (do not = don't, he is = he's)
+const CONTR = [[/\bcan ?not\b/g, "can't"], [/\bwill not\b/g, "won't"], [/\bshall not\b/g, "shan't"], [/\b(do|does|did|is|are|was|were|has|have|had|could|would|should|must|need|might) not\b/g, "$1n't"],
+  [/\bi am\b/g, "i'm"], [/\b(you|we|they|there) are\b/g, "$1're"], [/\b(he|she|it|that|there|what|who|where|here) (is|has)\b/g, "$1's"], [/\b(i|you|we|they|who) have\b/g, "$1've"],
+  [/\b(i|you|he|she|it|we|they|that|there|who) will\b/g, "$1'll"], [/\b(i|you|he|she|it|we|they|there|who) (would|had)\b/g, "$1'd"], [/\blet us\b/g, "let's"],
+  [/\b(he|she|it|that|there|what|who)'s not\b/g, "$1 isn't"], [/\b(you|we|they)'re not\b/g, "$1 aren't"], [/\b(i|you|we|they)'ve not\b/g, "$1 haven't"], [/\b(i|you|he|she|it|we|they)'ll not\b/g, "$1 won't"]];
+L.normE = s => { let x = String(s).toLowerCase().replace(/[’‘`´]/g, "'").replace(/[.,!?;:"“”„()]/g, ' ').replace(/\s+/g, ' ').trim(); for (const [r, t] of CONTR) x = x.replace(r, t); return x; };
 // Wörter vergleichen: Groß/klein egal, ä = ae, ß = ss, Bindestriche und Leerzeichen egal
 L.normW = s => String(s).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]/g, '');
 const lev = (a, b) => { const d = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t; } } return d[b.length]; };
@@ -129,6 +137,12 @@ L.check = (sp, raw) => {
     const a = [...new Set(xs.map(v => L.round(v)))].sort((p, q) => p - q), b = sp.v.map(v => L.round(v)).sort((p, q) => p - q);
     if (a.length < b.length && a.every(v => b.includes(v))) return { ok: false, msg: 'Richtig, aber es fehlt noch mindestens eine Lösung.' };
     return { ok: a.length === b.length && a.every((v, i) => v === b[i]) };
+  }
+  if (sp.t === 'text') {
+    const x = L.normE(raw), ws = sp.w.map(L.normE);
+    if (ws.includes(x)) return { ok: true };
+    if (ws.some(y => y.length >= 5 && lev(x, y) <= 1)) return { ok: false, msg: 'Fast richtig – prüfe die Rechtschreibung.' };
+    return { ok: false };
   }
   if (sp.t === 'word') {
     const x = L.normW(raw.replace(/^(der|die|das|ein|eine)\s+/i, ''));

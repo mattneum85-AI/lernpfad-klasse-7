@@ -1,6 +1,6 @@
 # Lernpfad Klasse 7 – Dokumentation
 
-Stand: 11.12.2026 · Fächer: Mathematik, Physik, Chemie und Biologie (weitere können im selben Aufbau folgen)
+Stand: 11.12.2026 · Fächer: Mathematik, Physik, Chemie, Biologie und Englisch (weitere können im selben Aufbau folgen)
 
 Schulbegleitender Lernpfad für die 7. Klasse am Gymnasium in Sachsen-Anhalt. Er fasst den Stoff nach Lehrplan zusammen, bietet Aufgaben in drei Schwierigkeitsstufen plus einer Profi-Stufe und wiederholt dabei laufend den Stoff ab Klasse 5. Grund dafür: Ohne Anwendung werden Regeln und Vorgehensweisen vergessen. Weil Lernen mit den Händen besonders wichtig ist, lassen sich Arbeitsblätter ausdrucken, und zu jedem Thema gibt es Übungen zum Anfassen.
 
@@ -10,10 +10,10 @@ Schulbegleitender Lernpfad für die 7. Klasse am Gymnasium in Sachsen-Anhalt. Er
 
 | Ich möchte … | So geht's |
 |---|---|
-| ein Fach auswählen | `index.html` (Zugangsseite) doppelklicken, dann Mathe, Physik, Chemie oder Biologie wählen |
-| am Rechner üben, ohne Anmeldung | `mathe/Mathe-Lernpfad.html`, `physik/Physik-Lernpfad.html`, `chemie/Chemie-Lernpfad.html` oder `biologie/Biologie-Lernpfad.html` doppelklicken (öffnet im Browser, läuft auch offline) |
+| ein Fach auswählen | `index.html` (Zugangsseite) doppelklicken, dann Mathe, Physik, Chemie, Biologie oder Englisch wählen |
+| am Rechner üben, ohne Anmeldung | `mathe/Mathe-Lernpfad.html`, `physik/Physik-Lernpfad.html`, `chemie/Chemie-Lernpfad.html`, `biologie/Biologie-Lernpfad.html` oder `englisch/Englisch-Lernpfad.html` doppelklicken (öffnet im Browser, läuft auch offline) |
 | ein Arbeitsblatt drucken | In der Datei oben auf **Arbeitsblatt** → Themen, Stufen, Anzahl wählen → **Drucken**. Im Druckdialog „Hintergrundgrafiken“ einschalten, damit das Karomuster mitgedruckt wird |
-| die Dateien auf einen anderen Rechner bringen | `index.html` sowie die Ordner `mathe/`, `physik/`, `chemie/` und `biologie/` kopieren. Nötig sind nur die fünf Dateien `index.html`, `mathe/Mathe-Lernpfad.html`, `physik/Physik-Lernpfad.html`, `chemie/Chemie-Lernpfad.html` und `biologie/Biologie-Lernpfad.html`. Eine einzelne Fachdatei läuft auch allein |
+| die Dateien auf einen anderen Rechner bringen | `index.html` sowie die Ordner `mathe/`, `physik/`, `chemie/`, `biologie/` und `englisch/` kopieren. Nötig sind nur die sechs Dateien `index.html`, `mathe/Mathe-Lernpfad.html`, `physik/Physik-Lernpfad.html`, `chemie/Chemie-Lernpfad.html`, `biologie/Biologie-Lernpfad.html` und `englisch/Englisch-Lernpfad.html`. Eine einzelne Fachdatei läuft auch allein |
 | im Internet oder auf dem Tablet üben | https://mattneum85-ai.github.io/lernpfad-klasse-7/ (öffentlich, ohne Anmeldung, siehe Abschnitt 6) |
 | die Claude-Vorschau ansehen | https://claude.ai/artifact/B35qqgRJx4C6bQh37TVXUX (nur mit Claude-Anmeldung; Drucken ist dort gesperrt) |
 
@@ -25,7 +25,7 @@ Alle Quellen mit Links stehen gesammelt in Abschnitt 10.
 
 - **Quelle:** [Fachlehrplan Mathematik Gymnasium, LISA Sachsen-Anhalt (Stand 01.07.2019)](https://www.bildung-lsa.de/files/b45de329c361a40a2f0a7211902d5815/Mathematik_FLP_Gym_01_07_2019.pdf). Inzwischen gibt es die [angepasste Fassung vom 01.08.2022](https://lisa.sachsen-anhalt.de/fileadmin/Bibliothek/Politik_und_Verwaltung/MK/LISA/Unterricht/Lehrplaene/Gym/Anpassung_2022/FLP_Mathe_Gym_010822_swd.pdf); sie wurde noch nicht Punkt für Punkt mit der Fassung von 2019 verglichen.
 - **Grundschule (Klasse 1–4):** [Fachlehrplan Grundschule Mathematik Sachsen-Anhalt, Stand 01.08.2026](https://www.bildung-lsa.de/files/7c5f6ff122fa27b7eb9822ab54ee6396/FLP_GS_Mathe_LT_01082026.pdf) (gilt ab 01.08.2026). Wer die Grundschule vorher besucht hat, lernte nach der Fassung von 2019; die Inhalte sind sehr ähnlich. Kompetenzbereiche: Zahl und Operation, Raum und Form, Muster und Strukturen, Größen und Messen, Daten und Zufall.
-- **Andere Fächer:** Physik, Chemie und Biologie folgen den Fachlehrplänen Gymnasium von 2022; Einzelheiten in den Abschnitten 3a bis 3c.
+- **Andere Fächer:** Physik, Chemie, Biologie und Englisch folgen den Fachlehrplänen Gymnasium von 2022; Einzelheiten in den Abschnitten 3a bis 3d.
 - **Doppeljahrgang:** Der Lehrplan fasst die Klassen 7 und 8 zusammen. Welche Themen in Klasse 7 drankommen, legt jede Schule in ihrem schulinternen Plan fest. Deshalb gibt es in jedem Klasse-7-Modul das Häkchen „Im Unterricht schon behandelt“.
 - **Abgleich mit frustfrei-lernen.de:** Die Themen stimmen weitgehend überein. Die Seite folgt aber keinem Bundesland: Prozente und Wahrscheinlichkeit stehen dort schon in Klasse 6, in Sachsen-Anhalt gehören sie zu 7/8. Maßgeblich ist der Lehrplan von Sachsen-Anhalt. Aus dem Abgleich kamen eigene, neu formulierte Aufgabentypen dazu, zum Beispiel römische Zahlen, schriftliches Rechnen und Bruchgleichungen. Texte von der Seite wurden nicht übernommen (Urheberrecht).
 
@@ -193,6 +193,35 @@ Sexualkunde steht sachlich drin: biologische Fakten, schematische Bilder, Aufgab
 
 **Abgleich mit dem Schulbuch** (Biosphäre Sekundarstufe I 7/8, Gymnasium Sachsen-Anhalt, Cornelsen, ISBN 978-3-06-011705-5): Online gibt es nur die sieben Kapitelüberschriften. Jedes Kapitel hat ein Modul. Für einen genauen Abgleich wie bei Mathe und Physik fehlen noch Fotos des Inhaltsverzeichnisses.
 
+## 3d. Englisch
+
+**Grundlage:** [Fachlehrplan Englisch Gymnasium Sachsen-Anhalt, Stand 01.08.2022](https://lisa.sachsen-anhalt.de/fileadmin/Bibliothek/Politik_und_Verwaltung/MK/LISA/Unterricht/Lehrplaene/Gym/Anpassung_2022/FLP_Englisch_Gym_010822_swd.pdf) (Lizenz CC BY-SA 3.0). Zielniveau Ende Klasse 6: A2, Ende Klasse 8: A2+ (teils B1). Der Lernpfad deckt die sprachlichen Mittel (Grammatik), Redemittel und Landeskunde ab. Hören, Lesen und freies Schreiben übt man besser mit echten Texten und dem Schulbuch.
+
+Englisch funktioniert anders als die anderen Fächer: Das Merkwissen ist auf Deutsch, die Beispiele auf Englisch. Antworten werden als englischer Text getippt (siehe „Eingabe von Antworten“). Nach dem Lösen kann man sich den Satz vorlesen lassen (Knopf „Satz anhören“, britische Stimme des Browsers).
+
+| Modul | Inhalte |
+|---|---|
+| Gegenwart (F) | simple present, present progressive, Verneinung und Fragen mit do/does, Signalwörter |
+| Vergangenheit (F) | simple past, unregelmäßige Verben (Tabelle), present perfect, since/for |
+| Zukunft (F) | will, going to, if-Sätze Typ I |
+| Nomen & Pronomen (F) | Plural, Pronomen und Begleiter, s-Genitiv, some/any, much/many, Präpositionen der Zeit |
+| Modalverben (F) | can, must, mustn’t, needn’t, may, should, Ersatzformen |
+| Present perfect progressive | Bildung, Dauer bis jetzt, Unterschied zum simple, Zustandsverben |
+| Past progressive & perfect | Hintergrund und Ereignis, when/while, Vorvergangenheit |
+| Adjektive & Adverbien | Steigerung, than / as … as, Adverbien auf -ly, Adjektiv nach look/feel/taste |
+| Passiv | Passiv in vier Zeiten und mit Modalverben, by-agent, Aktiv → Passiv |
+| If-Sätze I und II | real und gedacht, If I were you |
+| Relativsätze | who, which, that, whose, Kontaktsätze, Definitionen |
+| Indirekte Rede | backshift, Pronomen, Zeit- und Ortsangaben, Fragen, Aufforderungen |
+| Question tags | Regel und Sonderfälle (aren’t I, shall we, will you) |
+| Gerundium | -ing nach Verben und Präpositionen, to-Infinitiv |
+| Britain & Ireland | UK, Great Britain, British Isles; Hauptstädte, Schutzheilige, Symbole, Sprachen, Wales und Irland, britisches und amerikanisches Englisch |
+| Redemittel | Meinung, Zustimmung, Widerspruch, unterwegs, E-Mail und Brief, Sprachmittlung, falsche Freunde |
+
+**Umfang:** 150 Aufgabentypen in den Stufen ★ bis ★★★, dazu 64 Profi-Aufgabentypen (gemischte Zeiten im Zusammenhang, Fehler finden, freie Übersetzung). Außerdem 11 Skizzen (Zeitstrahlen, Steigerung, Aktiv/Passiv, Backshift, Mengenbild UK), 48 Übungen zum Anfassen (Leitner-Box, Pantomime, Rollenspiele, Treppen-Verben) und 59 Wissensfragen.
+
+**Abgleich mit dem Schulbuch** (Green Line 3, Klett, ISBN 978-3-12-864031-0): Online gibt es nur die Kapitelüberschriften (The British Isles, Unit 1 The weekend workshop, Unit 2 Welcome to Wales, Unit 3 The Emerald Isle, Unit 4 Faces of Britain). Welche Grammatik in welcher Unit steht, ist noch offen; dafür werden Fotos des Inhaltsverzeichnisses gebraucht. Ein Vokabeltrainer nach Units folgt später. Wortlisten aus dem Buch bleiben privat und kommen nicht auf die öffentliche Website.
+
 ---
 
 ## 4. Funktionen
@@ -246,6 +275,7 @@ In Physik, Chemie und Biologie heißen sie „Versuche“ und nutzen Dinge aus H
 | Ungleichungen | `x < 3` · `x >= -2` · `x ≤ 2` · auch `-3 > x` |
 | mehrere Lösungen | `2; -6` |
 | Primfaktoren | `2·2·3` · `2^2·3` |
+| Englische Sätze und Wörter | `doesn't like` = `does not like` · `I'm` = `I am` · Groß-/Kleinschreibung und Satzzeichen egal · bei einem Tippfehler (Wörter ab 5 Buchstaben) kommt „Fast richtig – prüfe die Rechtschreibung“, gezählt wird es aber nicht |
 | Fachbegriffe (Biologie) | `Darmzotten` · `die Darmzotten` · `darmzotten` · `Darmzoten` (bei Wörtern ab 7 Buchstaben zählt ein Tippfehler noch als richtig) · `Haemoglobin` statt `Hämoglobin` |
 
 Eine Antwort, die im Wert stimmt, aber unfertig ist, wird mit Hinweis zurückgegeben: zum Beispiel ein nicht gekürzter Bruch, ein Term, der noch Klammern enthält oder sich weiter zusammenfassen lässt, oder ein fehlendes Ausklammern.
@@ -318,6 +348,10 @@ learning course/
     ├── Biologie-Lernpfad.html fertige Einzeldatei (wird gebaut)
     ├── index.html
     └── js/  b56.js (Fundament 5/6, Helfer LP.BIO), b78a.js (Zelle, Mikroorganismen, Wirbellose), b78b.js (Mensch, Stoffwechsel der Pflanzen), bilder.js (Skizzen), praxis.js (Versuche), profi.js (Profi-Stufe), wissen.js (Wissensfragen), fach.js
+└── englisch/
+    ├── Englisch-Lernpfad.html fertige Einzeldatei (wird gebaut)
+    ├── index.html
+    └── js/  e56.js (Fundament 5/6, Verbtabellen und Helfer LP.EN), e78a.js (Zeiten, Adjektive, Passiv, if-Sätze), e78b.js (Relativsätze, indirekte Rede, tags, Gerundium, Landeskunde, Redemittel), bilder.js (Zeitstrahlen), praxis.js (Zum Anfassen), profi.js (Profi-Stufe), wissen.js (Wissensfragen), fach.js
 ```
 
 Jedes Fach legt in `fach.js` fest:
@@ -332,7 +366,7 @@ Ein neues Fach bekommt einen eigenen Ordner nach diesem Muster, eine Zeile in `b
 ```powershell
 powershell -ExecutionPolicy Bypass -File build.ps1
 ```
-Das Skript bettet CSS und alle Skripte in `Mathe-Lernpfad.html`, `Physik-Lernpfad.html`, `Chemie-Lernpfad.html` und `Biologie-Lernpfad.html` ein und bricht mit einer Meldung ab, wenn etwas fehlt.
+Das Skript bettet CSS und alle Skripte in `Mathe-Lernpfad.html`, `Physik-Lernpfad.html`, `Chemie-Lernpfad.html`, `Biologie-Lernpfad.html` und `Englisch-Lernpfad.html` ein und bricht mit einer Meldung ab, wenn etwas fehlt.
 ### Aufbau eines Moduls (z. B. in `m7.js` oder `p78.js`)
 ```js
 M.push({ id, grade: '1-4' | '5/6' | '7' | '6' | '7/8', short, title, area, ks /* Lehrplan */, needs: [/* Modul-ids */],
@@ -366,6 +400,7 @@ Ein neues Fach oder Modul folgt demselben Muster. Neue Module erscheinen automat
 - **Sichtprüfung:** Startseite, Modulseite und Arbeitsblatt wurden im Browser (Edge) angesehen, ein Probe-Arbeitsblatt wurde als PDF gedruckt: 3 Seiten Aufgaben und 1 Lösungsseite.
 - **Profi-Stufe und Wissensfragen (Schritte 18 und 19):** Jeder Profi-Aufgabentyp wurde 200-mal im Browser (Edge, ohne Fenster) erzeugt, insgesamt 34 200 Aufgaben: keine Programmfehler, kein „NaN/undefined“, jede Auswahlaufgabe mit mindestens 3 verschiedenen Antworten. Gefunden und behoben: Bei 1:1-Salzen (z. B. NaNO₃) hatte die Formel-Auswahl nur 2 Antworten. Alle 42 Module haben mindestens 3 Wissensfragen; das Arbeitsblatt wurde in allen drei Fächern angesehen.
 - **Biologie (Schritt 20):** Jeder Aufgabentyp aller Stufen wurde 200-mal erzeugt, insgesamt 51 600 Aufgaben: keine Programmfehler, kein „NaN/undefined“, jede Auswahlaufgabe mit verschiedenen Antworten und gültiger Lösung. Fachbegriff-Prüfung mit Stichproben (Artikel, Kleinschreibung, Tippfehler, falscher Begriff). Alle 51 Skizzen sind an ihrem Abschnitt eingefügt (keine fehlende Überschrift) und wurden auf Screenshots angesehen; abgeschnittene und überlappende Beschriftungen wurden korrigiert. Vorher behoben: mehrdeutige Aufgaben (z. B. Mimose als Beispiel für Bewegung, Nahrungsketten mit zwei möglichen Antworten). Startseite, Modulseite, Lehrplan und Arbeitsblatt-Seite öffnen ohne Fehler. Ein gedrucktes Biologie-Arbeitsblatt wurde noch nicht angesehen.
+- **Englisch (Schritt 21):** Jeder Aufgabentyp aller Stufen wurde 200-mal erzeugt, insgesamt 42 800 Aufgaben: keine Programmfehler, kein „NaN/undefined“, jede Auswahlaufgabe mit verschiedenen Antworten, jede Musterlösung wird von der Textprüfung als richtig erkannt. Stichproben für Kurz- und Langformen und den Tippfehler-Hinweis. Gefunden und behoben: sieben fehlende unregelmäßige Verben (z. B. „were breaked“), Leerzeichen vor Satzzeichen, überlappende Beschriftungen in den Zeitstrahlen.
 - Die Testskripte lagen im temporären Arbeitsordner der Sitzung und sind nicht Teil des Projekts.
 
 ---
@@ -394,6 +429,7 @@ Ein neues Fach oder Modul folgt demselben Muster. Neue Module erscheinen automat
 | 18 | Profi-Stufe für alle Themen in allen drei Fächern (`js/profi.js` je Fach): 4 Aufgabentypen je Thema, zusammen 171 (Mathe 91, Physik 44, Chemie 36). Nur Stoff bis zum jeweiligen Thema. Test: 34 200 erzeugte Aufgaben, 0 Fehler; eine Salzformel-Auswahl mit zu wenigen Antworten behoben. |
 | 19 | Arbeitsblatt: Wissensabfrage „Das brauchst du“ vor den Aufgaben. 169 Wissensfragen (Mathe 87, Physik 45, Chemie 37, `js/wissen.js` je Fach) zu Formeln, Regeln und Lösungsschritten; Antworten auf dem Lösungsblatt; per Häkchen abschaltbar. Veraltete Hinweise „Profi nur bei einigen Themen“ in Oberfläche und Texten entfernt. Offline-Speicher `lernpfad7-v16`. |
 | 20 | Biologie nach dem Fachlehrplan 2022: 4 Fundament-Module (5/6) und 8 Module für 7/8, 210 Aufgabentypen plus 48 Profi, 51 Skizzen, 44 Versuche, 56 Wissensfragen, Lehrplan-Seite mit den verbindlichen Schülerexperimenten. Neuer Antworttyp „Fachbegriff“ im gemeinsamen Code. Karte auf der Zugangsseite, Offline-Speicher `lernpfad7-v17`. Test: 51 600 erzeugte Aufgaben, 0 Fehler. |
+| 21 | Englisch nach dem Fachlehrplan 2022: 5 Fundament-Module (5/6) und 11 Module für 7/8, 150 Aufgabentypen plus 64 Profi, 11 Skizzen, 48 Übungen zum Anfassen, 59 Wissensfragen. Im gemeinsamen Code neu: Antworttyp „englischer Text“ (Kurz-/Langformen, Tippfehler-Hinweis), breite Eingabefelder und Vorlesen per Browser-Sprachausgabe („Anhören“, „Satz anhören“). Karte auf der Zugangsseite, Offline-Speicher `lernpfad7-v18`. Test: 42 800 erzeugte Aufgaben, 0 Fehler. |
 
 ## 9. Mögliche nächste Schritte
 - Themen 7/8 ergänzen: lineare Funktionen, Pythagoras, Körperberechnung, Ähnlichkeit, Baumdiagramme.
@@ -402,6 +438,7 @@ Ein neues Fach oder Modul folgt demselben Muster. Neue Module erscheinen automat
 - Biologie mit Fotos des Inhaltsverzeichnisses (Biosphäre 7/8) genauer abgleichen.
 - Physik, Chemie und Biologie mit dem Stoffverteilungsplan der Schule abgleichen: Welche 7/8-Themen kommen in Klasse 7?
 - Ein Biologie-Arbeitsblatt ausdrucken und auf Papier prüfen.
+- Englisch: Grammatik den Units von Green Line 3 zuordnen (Fotos des Inhaltsverzeichnisses), Vokabeltrainer mit Wiederholung in Abständen; Wortlisten nur lokal, nicht öffentlich.
 
 ---
 
@@ -420,6 +457,7 @@ Alle Links wurden am 11.12.2026 geprüft und waren erreichbar. Dieselbe Übersic
 | Chemie | [Fachlehrplan Gymnasium, Stand 01.07.2019 (PDF)](https://www.bildung-lsa.de/files/b45de329c361a40a2f0a7211902d5815/Chemie_FLP_Gym_01_07_2019.pdf) | Vergleich |
 | Chemie | [Ergänzende fachspezifische Hinweise 2025 (PDF)](https://www.bildung-lsa.de/files/4c5b6a56e524f226b482155fa029bd4f/Erg_nzende_fachspezifische_Hinweise_2025_Chemie.pdf) | aktuelle Hinweise |
 | Biologie | [Fachlehrplan Gymnasium, Stand 01.08.2022 (PDF)](https://www.bildung-lsa.de/files/b45de329c361a40a2f0a7211902d5815/FLP_Biologie_Gym_01082022_swd.pdf) | Klasse 5/6 und 7/8, Schülerexperimente |
+| Englisch | [Fachlehrplan Gymnasium, Stand 01.08.2022 (PDF)](https://lisa.sachsen-anhalt.de/fileadmin/Bibliothek/Politik_und_Verwaltung/MK/LISA/Unterricht/Lehrplaene/Gym/Anpassung_2022/FLP_Englisch_Gym_010822_swd.pdf) | Klasse 5/6 und 7/8, Lizenz CC BY-SA 3.0 |
 
 ### Zum Abgleich (keine Texte übernommen)
 | Fach | Seiten |
@@ -429,4 +467,4 @@ Alle Links wurden am 11.12.2026 geprüft und waren erreichbar. Dieselbe Übersic
 | Chemie | [Übersicht](https://www.frustfrei-lernen.de/chemie/chemie-uebersicht.html) |
 | Biologie | [Übersicht](https://www.frustfrei-lernen.de/biologie/biologie-uebersicht.html) |
 
-Ändert das Land einen Lehrplan, wechselt meist die Adresse. Dann die Links in `mathe/js/fach.js`, `physik/js/fach.js`, `chemie/js/fach.js`, `biologie/js/fach.js`, `index.html` und hier anpassen und neu bauen.
+Ändert das Land einen Lehrplan, wechselt meist die Adresse. Dann die Links in `mathe/js/fach.js`, `physik/js/fach.js`, `chemie/js/fach.js`, `biologie/js/fach.js`, `englisch/js/fach.js`, `index.html` und hier anpassen und neu bauen.

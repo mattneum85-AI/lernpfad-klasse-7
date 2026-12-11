@@ -6,6 +6,7 @@ Schulbegleitender Lernpfad für die 7. Klasse am Gymnasium in Sachsen-Anhalt, au
 - **Physik:** Fundament Klasse 6, dazu Klasse 7/8
 - **Chemie:** Rüstzeug aus Physik und Mathe, dazu Klasse 7/8
 - **Biologie:** Fundament Klasse 5/6, dazu Klasse 7/8
+- **Englisch:** Fundament Klasse 5/6 (Grammatik), dazu Klasse 7/8 mit Landeskunde und Redemitteln; Antworten werden getippt, Sätze lassen sich vorlesen
 
 Jedes Fach bietet:
 - Merkwissen
