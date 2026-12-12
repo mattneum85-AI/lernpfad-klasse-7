@@ -12,6 +12,7 @@ Jedes Fach bietet:
 - Merkwissen
 - Aufgaben in drei Stufen mit Selbstkontrolle, dazu die Profi-Stufe ★★★★ für sehr schwere Aufgaben
 - Mischtraining und Fehlerheft
+- Fortschrittsseite für Kind und Eltern (je Thema und Stufe, letzte 14 Tage, druckbar); die Zugangsseite zeigt den Stand aller Fächer
 - Arbeitsblätter zum Ausdrucken mit Wissensabfrage („Das brauchst du“) und Lösungsblatt
 - Übungen zum Anfassen bzw. Versuche zum Selbermachen
 

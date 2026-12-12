@@ -49,6 +49,32 @@ h3{margin:44px 0 10px;font-size:20px}
 .quellen li{padding:8px 0;border-bottom:1px solid var(--line)}
 .quellen small{display:block;color:var(--mut);font-size:14px}
 .qintro{color:var(--mut);max-width:75ch;margin:0 0 8px}
+#fortschritt{scroll-margin-top:16px}
+.pgintro{color:var(--mut);max-width:75ch;margin:0 0 14px}
+.pgall{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.pgall>div{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column}
+.pgall b{font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}
+.pgall span{color:var(--mut);font-size:14px}
+.pgdays{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;max-width:720px;margin:6px 0 4px}
+.pgdays>div{display:flex;flex-direction:column;align-items:center;font-variant-numeric:tabular-nums}
+.pgdays b{font-size:13px;min-height:1.3em}
+.pgdays small{color:var(--mut);font-size:11px;line-height:1.2;text-align:center}
+.pgcol{width:100%;height:70px;background:var(--grid);border-radius:5px;overflow:hidden;display:flex;flex-direction:column-reverse}
+.pgcol i{display:block;width:100%}
+.pgleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut);margin:4px 0 18px}
+.pgleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.pgf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.pgf>div{--c:#1d3fc4;border:1.5px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:12px 16px}
+.pgf .physik{--c:#0b6b61}.pgf .chemie{--c:#5b2d8e}.pgf .biologie{--c:#2f6b2f}.pgf .englisch{--c:#1f3a6e}
+.pgf h4{margin:0 0 6px;font-size:18px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.pgf h4 a{font-size:14px;font-weight:600;color:light-dark(var(--c),#fff)}
+.pgbar{height:10px;border-radius:99px;background:var(--grid);overflow:hidden;margin:2px 0 6px}
+.pgbar i{display:block;height:100%;background:var(--c)}
+.pgf p{margin:3px 0;font-size:14px}
+.pgf .m{color:var(--mut)}
+.pgf .w{color:light-dark(#cc1f36,#ff8392)}
+.pgbtn{font:inherit;font-weight:600;font-size:15px;min-height:42px;padding:0 16px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;margin-top:14px}
+@media print{.pgbtn,.cards,.tips,.quellen,.qintro,#quellen,.tiph{display:none!important}.pgf>div,.pgall,.pgdays{break-inside:avoid}}
 footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--mut);font-size:14px}
 @media print{.quellen a[href^=http]::after{content:" (" attr(href) ")";font-size:10px;word-break:break-all}header{background:#fff;color:#000}header p{color:#000}.card .body{background:#fff}}
 </style>
@@ -126,7 +152,12 @@ footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--mut);fon
     <div class="card soon"><p><b>Weitere Fächer</b><br>folgen nach und nach.</p></div>
   </div>
 
-  <h3>So klappt es am besten</h3>
+  <h3 id="fortschritt">Lernfortschritt aller Fächer</h3>
+  <p class="pgintro">Für dich und deine Eltern: was schon sitzt, woran du arbeiten solltest und wie oft geübt wurde. Die Einzelheiten zu jedem Thema stehen im Fach unter „Fortschritt“. Alles liegt nur in diesem Browser auf diesem Gerät.</p>
+  <div id="pg"><p class="pgintro">Noch nichts geübt. Sobald du in einem Fach Aufgaben löst, erscheint hier dein Stand.</p></div>
+  <button class="pgbtn" id="pgpr" type="button">Übersicht drucken</button>
+
+  <h3 class="tiph">So klappt es am besten</h3>
   <div class="tips">
     <p><b>Drucken zuerst.</b> In jedem Fach gibt es unter „Arbeitsblatt“ A4-Blätter mit Lösungsblatt. Auf Papier rechnen, danach selbst kontrollieren.</p>
     <p><b>Mit den Händen.</b> Jedes Thema hat Übungen zum Anfassen: falten, messen, wiegen, bauen. Erst ausprobieren, dann rechnen.</p>
@@ -192,6 +223,53 @@ for (const el of document.querySelectorAll('.stand')) {
     el.textContent = `${n} Aufgaben richtig gelöst` + (last ? ` · zuletzt ${d === 0 ? 'heute' : d === 1 ? 'gestern' : `vor ${d} Tagen`}` : '');
   } catch (e) { /* ohne Speicher */ }
 }
+// Gesamtübersicht: Jedes Fach legt beim Üben eine Zusammenfassung ab (lernpfad7.sum.<fach>)
+(() => {
+  const F = [['mathe', 'Mathematik', 'mathe/Mathe-Lernpfad.html', '#1d3fc4'], ['physik', 'Physik', 'physik/Physik-Lernpfad.html', '#0b6b61'], ['chemie', 'Chemie', 'chemie/Chemie-Lernpfad.html', '#5b2d8e'], ['biologie', 'Biologie', 'biologie/Biologie-Lernpfad.html', '#2f6b2f'], ['englisch', 'Englisch', 'englisch/Englisch-Lernpfad.html', '#5b7fc4']];
+  const get = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+  const dk = t => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+  const ago = t => { if (!t) return '–'; const d = Math.floor((Date.now() - t) / 864e5); return d <= 0 ? 'heute' : d === 1 ? 'gestern' : `vor ${d} Tagen`; };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const voc = get('lernpfad7.sum.vokabeln');
+  const D = F.map(([f, name, file, col]) => ({ f, name, file, col, s: get('lernpfad7.sum.' + f), old: get(f + '-lernpfad-7.v1') }));
+  if (!D.some(x => x.s && x.s.mods.some(m => m.n)) && !(voc && voc.tot && voc.tot.a)) return;
+  const days = [...Array(14)].map((_, i) => { const t = new Date(Date.now() - (13 - i) * 864e5); return { k: dk(t), w: t.toLocaleDateString('de-DE', { weekday: 'short' }).slice(0, 2), d: t.getDate() }; });
+  const per = x => days.map(d => ((x && x.days && x.days[d.k]) || { a: 0 }).a);
+  const series = [...D.map(x => ({ name: x.name, col: x.col, v: per(x.s) })), { name: 'Vokabeln', col: '#9db4e8', v: per(voc) }].filter(x => x.v.some(Boolean));
+  const tot = days.map((_, i) => series.reduce((s, x) => s + x.v[i], 0)), mx = Math.max(5, ...tot);
+  let n = 0, ok = 0, st = 0, stMax = 0, full = 0, mods = 0;
+  for (const x of D) if (x.s) for (const m of x.s.mods) { st += m.st; stMax += 3; mods++; if (m.st === 3) full++; }
+  for (const x of D) if (x.old && x.old.p) for (const m of Object.values(x.old.p)) for (const v of Object.values(m)) { n += v.a || 0; ok += v.c || 0; }
+  const wk = tot.slice(7).reduce((a, b) => a + b, 0), act = tot.filter(Boolean).length;
+  let h = `<div class="pgall">
+    <div><b>${act} von 14</b><span>Tagen geübt</span></div>
+    <div><b>${wk}</b><span>Aufgaben und Karten in den letzten 7 Tagen</span></div>
+    <div><b>${ok}</b><span>Aufgaben richtig${n ? ` (${Math.round(ok / n * 100)} %)` : ''}</span></div>
+    <div><b>${full} von ${mods}</b><span>Themen mit ★★★</span></div>
+  </div>
+  <div class="pgdays" role="img" aria-label="Aufgaben pro Tag in den letzten 14 Tagen, nach Fach">${days.map((d, i) => `<div title="${d.d}.: ${series.map(x => x.v[i] ? x.name + ' ' + x.v[i] : '').filter(Boolean).join(', ') || 'nichts'}"><span class="pgcol">${series.map(x => x.v[i] ? `<i style="height:${x.v[i] / mx * 100}%;background:${x.col}"></i>` : '').join('')}</span><b>${tot[i] || ''}</b><small>${d.w}<br>${d.d}.</small></div>`).join('')}</div>
+  <div class="pgleg">${series.map(x => `<span><i style="background:${x.col}"></i>${x.name}</span>`).join('')}</div>
+  <div class="pgf">`;
+  for (const x of D) {
+    const s = x.s, link = `<a href="${x.file}#fortschritt">Details →</a>`;
+    if (!s) { h += `<div class="${x.f}"><h4>${x.name} ${x.old ? link : ''}</h4><p class="m">${x.old ? 'Fach einmal öffnen, dann erscheint hier der Stand.' : 'Noch nicht begonnen.'}</p></div>`; continue; }
+    const ms = s.mods, sum = ms.reduce((a, m) => a + m.st, 0), nn = ms.reduce((a, m) => a + m.n, 0), last = Math.max(0, ...ms.map(m => m.last));
+    const cur = s.rows.find(r => r.cur), curM = ms.filter(m => cur && m.g === cur.g), fund = ms.filter(m => !cur || m.g !== cur.g);
+    const wack = ms.filter(m => m.k === 'wack').map(m => m.s), due = ms.filter(m => m.k === 'due').map(m => m.s);
+    const nm = (a, k) => a.length ? `${a.slice(0, k).map(esc).join(', ')}${a.length > k ? ` und ${a.length - k} weitere` : ''}` : '';
+    h += `<div class="${x.f}"><h4>${x.name} ${link}</h4>
+      <div class="pgbar" title="${sum} von ${ms.length * 3} Sternen"><i style="width:${Math.round(sum / (ms.length * 3) * 100)}%"></i></div>
+      <p>${sum} von ${ms.length * 3} Sternen · ${ms.filter(m => m.st === 3).length} von ${ms.length} Themen mit ★★★</p>
+      ${cur ? `<p class="m">${esc(cur.t)}: ${curM.filter(m => m.st === 3).length} von ${curM.length} Themen mit ★★★, ${curM.filter(m => m.n).length} angefangen · Fundament: ${fund.filter(m => m.st === 3).length} von ${fund.length}</p>` : ''}
+      <p class="m">${nn ? `${nn} Aufgaben · zuletzt ${ago(last)}` : 'noch keine Aufgaben'}${s.err ? ` · ${s.err} im Fehlerheft` : ''}</p>
+      ${wack.length ? `<p class="w">Daran arbeiten: ${nm(wack, 4)}</p>` : ''}
+      ${due.length ? `<p class="m">Mal wiederholen: ${nm(due, 4)}</p>` : ''}
+      ${x.f === 'englisch' && voc && voc.gr ? (() => { const g = Object.values(voc.gr), w = g.reduce((a, y) => a + y.n, 0), se = g.reduce((a, y) => a + y.seen, 0), si = g.reduce((a, y) => a + y.sitzt, 0), b = g.reduce((a, y) => a + y.bad, 0); return `<p class="m">Vokabeln: ${se} von ${w} Wörtern geübt, ${si} sitzen${b ? `, <span class="w">${b} Fehlerwörter</span>` : ''}</p>`; })() : ''}
+    </div>`;
+  }
+  document.getElementById('pg').innerHTML = h + '</div>';
+})();
+document.getElementById('pgpr').onclick = () => { try { window.print(); } catch (e) { /* gesperrt */ } };
 try { if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) { /* nicht verfügbar */ }
 </script>
 </body>

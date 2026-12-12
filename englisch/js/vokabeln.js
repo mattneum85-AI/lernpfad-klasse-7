@@ -836,8 +836,21 @@ const GAP = [2, 5, 12, 30, 80];
 const KEY = 'englisch-vokabeln.v1';
 let V = {};
 try { V = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { V = {}; }
-V.lv = V.lv || 2; V.gr = V.gr || { gs: 1, 5: 1, 6: 1, 7: 1, own: 1 }; V.it = V.it || {}; V.step = V.step || 0; V.own = V.own || []; V.tot = V.tot || { c: 0, a: 0 }; V.only = !!V.only;
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(V)); } catch (e) { /* ohne Speicher weiter */ } };
+V.days = V.days || {}; V.lv = V.lv || 2; V.gr = V.gr || { gs: 1, 5: 1, 6: 1, 7: 1, own: 1 }; V.it = V.it || {}; V.step = V.step || 0; V.own = V.own || []; V.tot = V.tot || { c: 0, a: 0 }; V.only = !!V.only;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(V)); localStorage.setItem('lernpfad7.sum.vokabeln', JSON.stringify(vsum())); } catch (e) { /* ohne Speicher weiter */ } };
+const dayKey = (t = new Date()) => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+// Stand je Klassenstufe: Wörter gesehen, sitzen (Fach 4 oder 5), Fehlerwörter
+function vstat() {
+  if (!W.length) build();
+  const by = {};
+  for (const w of W) {
+    const g = by[w.g] = by[w.g] || { n: 0, seen: 0, sitzt: 0, bad: 0 };
+    const rs = (w.kind === 'v' ? ['v'] : ['ed', 'de']).map(d => V.it[w.id + '>' + d]).filter(Boolean);
+    g.n++; if (rs.length) g.seen++; if (rs.some(r => r.b >= 3)) g.sitzt++; if (rs.some(r => r.bad)) g.bad++;
+  }
+  return by;
+}
+const vsum = () => ({ at: Date.now(), tot: V.tot, days: V.days, gr: vstat() });
 
 /* ---------- Wörter aufbereiten ---------- */
 const expand = s => { const m = s.match(/\(([^()]*)\)/); if (!m) return [s]; const a = s.slice(0, m.index), b = s.slice(m.index + m[0].length); return [...expand(a + m[1] + b), ...expand(a + b)]; };
@@ -953,6 +966,8 @@ function record(it, res) {
   if (res === 'bad') { r.b = 0; r.w++; r.s = 0; r.bad = 1; }
   else if (res === 'ok') { r.b = Math.min(4, r.b + 1); r.s++; if (r.s >= 2) delete r.bad; }
   V.tot.a++; if (res !== 'bad') V.tot.c++;
+  const dk = dayKey(), dd = V.days[dk] = V.days[dk] || { a: 0, c: 0 }; dd.a++; if (res !== 'bad') dd.c++;
+  const old = dayKey(new Date(Date.now() - 90 * 864e5)); for (const k of Object.keys(V.days)) if (k < old) delete V.days[k];
   save();
 }
 
@@ -1105,6 +1120,15 @@ function drawStat() {
   host.querySelector('#vk-only').onclick = () => { V.only = !V.only; save(); hist = []; next(); };
 }
 
+// Abschnitt auf der Fortschrittsseite
+LP.CFG.progExtra = () => {
+  const by = vstat(), rows = GR.filter(([g]) => by[g] && by[g].n);
+  return `<h2>Vokabeln</h2>
+    <p class="note">Aus dem <a href="#vokabeln">Vokabeltrainer</a>: ${V.tot.c} von ${V.tot.a} Karten richtig${V.tot.a ? ` (${Math.round(V.tot.c / V.tot.a * 100)} %)` : ''}. „Sitzt“ heißt: in Fach 4 oder 5 des Karteikastens.</p>
+    <div class="scroll"><table class="t pg-t stack"><thead><tr><th>Wortschatz</th><th>Wörter</th><th>schon geübt</th><th>sitzt</th><th>Fehlerwörter</th></tr></thead><tbody>
+    ${rows.map(([g, t]) => { const x = by[g]; return `<tr><td data-l="Wortschatz">${t}</td><td data-l="Wörter">${x.n}</td><td data-l="schon geübt"><span class="pg-lvs"><span class="pg-lv" style="width:80px"><i style="width:${Math.round(x.seen / x.n * 100)}%"></i></span></span> ${x.seen}</td><td data-l="sitzt">${x.sitzt}</td><td data-l="Fehlerwörter">${x.bad ? `<span class="pg-k" style="background:color-mix(in srgb,var(--red) 18%,var(--bg))">${x.bad}</span>` : '0'}</td></tr>`; }).join('')}
+    </tbody></table></div>`;
+};
 LP.CFG.views = Object.assign(LP.CFG.views || {}, { vokabeln: viewVok });
 LP.CFG.acts = (LP.CFG.acts || '') + '<a class="act" href="#vokabeln"><b>Vokabeltrainer</b><span>Englisch ↔ Deutsch, endlos; Fehlerwörter kommen wieder</span></a>';
 LP.VOK = { W: () => W, build, judge, pool, pickNext, record, LVS, V: () => V };

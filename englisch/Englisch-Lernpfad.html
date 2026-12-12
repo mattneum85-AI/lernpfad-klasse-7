@@ -289,6 +289,48 @@ body{background:#fff}
 .vk-file{cursor:pointer}
 .lnk{font:inherit;background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;cursor:pointer}
 .vk [hidden],.vk-stat [hidden]{display:none!important}
+/* Fortschritt (Kind und Eltern) */
+.pgw{max-width:1100px;padding:clamp(20px,3vw,36px) max(5vw,16px) 48px}
+.pgw h2{margin:34px 0 12px}
+.pg-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.pg-tiles>div{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;background:var(--tint)}
+.pg-tiles b{font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}
+.pg-tiles span{color:var(--mut);font-size:14px}
+.pg-days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;max-width:720px}
+.pg-days>div{display:flex;flex-direction:column;align-items:center;font-variant-numeric:tabular-nums}
+.pg-days b{font-size:13px;min-height:1.3em}
+.pg-days small{color:var(--mut);font-size:11px;line-height:1.2;text-align:center}
+.pg-col{position:relative;width:100%;height:80px;background:var(--grid);border-radius:5px;overflow:hidden}
+.pg-col i{position:absolute;left:0;right:0;bottom:0}
+.pg-col i.a{background:color-mix(in srgb,var(--blue) 30%,var(--bg))}
+.pg-col i.c{background:var(--blue)}
+.pg-three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:22px 0 8px}
+.pg-box{border:1.5px solid var(--line);border-radius:12px;padding:4px 16px 10px;border-top-width:6px}
+.pg-box.good{border-top-color:var(--blue)}
+.pg-box.wack{border-top-color:var(--red)}
+.pg-box.due{border-top-color:var(--hlk)}
+.pg-box h3{margin:10px 0 4px;font-size:17px}
+.pg-ul{list-style:none;margin:0;padding:0}
+.pg-ul li{padding:6px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column}
+.pg-ul li:last-child{border-bottom:0}
+.pg-ul span{color:var(--mut);font-size:13px}
+.pg-t{width:100%;font-size:15px}
+.pg-t th{font-size:13px;color:var(--mut);font-weight:600}
+.pg-st{color:light-dark(#b88a00,var(--hlk));letter-spacing:2px;white-space:nowrap}
+.pg-lvs{display:inline-flex;gap:4px}
+.pg-lv{display:inline-block;width:30px;height:10px;border-radius:99px;background:var(--grid);overflow:hidden}
+.pg-lv i{display:block;height:100%;background:color-mix(in srgb,var(--blue) 55%,var(--bg))}
+.pg-lv.full i{background:var(--blue)}
+.pg-k{font-size:13px;border-radius:99px;padding:2px 10px;white-space:nowrap;background:var(--grid)}
+.pg-gut .pg-k,.pg-profi .pg-k{background:color-mix(in srgb,var(--blue) 18%,var(--bg))}
+.pg-wack .pg-k{background:color-mix(in srgb,var(--red) 18%,var(--bg))}
+.pg-due .pg-k{background:var(--hl)}
+.pg-neu td{color:var(--mut)}
+.pg-ok{color:var(--blue);font-size:12px;white-space:nowrap}
+.pg-help li{margin:4px 0;max-width:80ch}
+@media print{.pgw{padding:0}.pg-t{font-size:10pt}.pg-days,.pg-tiles,.pg-three,.pg-t tr{break-inside:avoid}.mhead{background:#fff!important;color:#000!important}.mhead a{color:#000!important}}
+.pg-t td[data-l=Zuletzt]{white-space:nowrap}
+.pg-t .pg-lvs{margin-right:6px;vertical-align:middle}
 
 </style>
 <meta name="theme-color" content="#1f3a6e">
@@ -303,6 +345,7 @@ body{background:#fff}
       <a href="#start">Lernpfad</a>
       <a href="#mix">Mischtraining</a>
       <a href="#vokabeln">Vokabeln</a>
+      <a href="#fortschritt">Fortschritt</a>
       <a href="#fehlerheft">Fehlerheft <span class="errn">0</span></a>
       <a href="#drucken">Arbeitsblatt</a>
       <a href="#lehrplan">Lehrplan</a>
@@ -2828,8 +2871,21 @@ const GAP = [2, 5, 12, 30, 80];
 const KEY = 'englisch-vokabeln.v1';
 let V = {};
 try { V = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { V = {}; }
-V.lv = V.lv || 2; V.gr = V.gr || { gs: 1, 5: 1, 6: 1, 7: 1, own: 1 }; V.it = V.it || {}; V.step = V.step || 0; V.own = V.own || []; V.tot = V.tot || { c: 0, a: 0 }; V.only = !!V.only;
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(V)); } catch (e) { /* ohne Speicher weiter */ } };
+V.days = V.days || {}; V.lv = V.lv || 2; V.gr = V.gr || { gs: 1, 5: 1, 6: 1, 7: 1, own: 1 }; V.it = V.it || {}; V.step = V.step || 0; V.own = V.own || []; V.tot = V.tot || { c: 0, a: 0 }; V.only = !!V.only;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(V)); localStorage.setItem('lernpfad7.sum.vokabeln', JSON.stringify(vsum())); } catch (e) { /* ohne Speicher weiter */ } };
+const dayKey = (t = new Date()) => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+// Stand je Klassenstufe: Wörter gesehen, sitzen (Fach 4 oder 5), Fehlerwörter
+function vstat() {
+  if (!W.length) build();
+  const by = {};
+  for (const w of W) {
+    const g = by[w.g] = by[w.g] || { n: 0, seen: 0, sitzt: 0, bad: 0 };
+    const rs = (w.kind === 'v' ? ['v'] : ['ed', 'de']).map(d => V.it[w.id + '>' + d]).filter(Boolean);
+    g.n++; if (rs.length) g.seen++; if (rs.some(r => r.b >= 3)) g.sitzt++; if (rs.some(r => r.bad)) g.bad++;
+  }
+  return by;
+}
+const vsum = () => ({ at: Date.now(), tot: V.tot, days: V.days, gr: vstat() });
 
 /* ---------- Wörter aufbereiten ---------- */
 const expand = s => { const m = s.match(/\(([^()]*)\)/); if (!m) return [s]; const a = s.slice(0, m.index), b = s.slice(m.index + m[0].length); return [...expand(a + m[1] + b), ...expand(a + b)]; };
@@ -2945,6 +3001,8 @@ function record(it, res) {
   if (res === 'bad') { r.b = 0; r.w++; r.s = 0; r.bad = 1; }
   else if (res === 'ok') { r.b = Math.min(4, r.b + 1); r.s++; if (r.s >= 2) delete r.bad; }
   V.tot.a++; if (res !== 'bad') V.tot.c++;
+  const dk = dayKey(), dd = V.days[dk] = V.days[dk] || { a: 0, c: 0 }; dd.a++; if (res !== 'bad') dd.c++;
+  const old = dayKey(new Date(Date.now() - 90 * 864e5)); for (const k of Object.keys(V.days)) if (k < old) delete V.days[k];
   save();
 }
 
@@ -3097,6 +3155,15 @@ function drawStat() {
   host.querySelector('#vk-only').onclick = () => { V.only = !V.only; save(); hist = []; next(); };
 }
 
+// Abschnitt auf der Fortschrittsseite
+LP.CFG.progExtra = () => {
+  const by = vstat(), rows = GR.filter(([g]) => by[g] && by[g].n);
+  return `<h2>Vokabeln</h2>
+    <p class="note">Aus dem <a href="#vokabeln">Vokabeltrainer</a>: ${V.tot.c} von ${V.tot.a} Karten richtig${V.tot.a ? ` (${Math.round(V.tot.c / V.tot.a * 100)} %)` : ''}. „Sitzt“ heißt: in Fach 4 oder 5 des Karteikastens.</p>
+    <div class="scroll"><table class="t pg-t stack"><thead><tr><th>Wortschatz</th><th>Wörter</th><th>schon geübt</th><th>sitzt</th><th>Fehlerwörter</th></tr></thead><tbody>
+    ${rows.map(([g, t]) => { const x = by[g]; return `<tr><td data-l="Wortschatz">${t}</td><td data-l="Wörter">${x.n}</td><td data-l="schon geübt"><span class="pg-lvs"><span class="pg-lv" style="width:80px"><i style="width:${Math.round(x.seen / x.n * 100)}%"></i></span></span> ${x.seen}</td><td data-l="sitzt">${x.sitzt}</td><td data-l="Fehlerwörter">${x.bad ? `<span class="pg-k" style="background:color-mix(in srgb,var(--red) 18%,var(--bg))">${x.bad}</span>` : '0'}</td></tr>`; }).join('')}
+    </tbody></table></div>`;
+};
 LP.CFG.views = Object.assign(LP.CFG.views || {}, { vokabeln: viewVok });
 LP.CFG.acts = (LP.CFG.acts || '') + '<a class="act" href="#vokabeln"><b>Vokabeltrainer</b><span>Englisch ↔ Deutsch, endlos; Fehlerwörter kommen wieder</span></a>';
 LP.VOK = { W: () => W, build, judge, pool, pickNext, record, LVS, V: () => V };
@@ -3115,14 +3182,23 @@ const has4 = m => !!(m && m.gens[4] && m.gens[4].length), lvOf = m => (has4(m) ?
 const LV4TXT = 'Für Profis: lange Aufgabenketten, mehrere Regeln und Gesetze auf einmal, Aufgaben wie im Wettbewerb. Zählt nicht für die Sterne, ist ein Extra.';
 let S = {};
 try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; }
-S.p = S.p || {}; S.last = S.last || {}; S.err = S.err || []; S.lv = S.lv || {}; S.done7 = S.done7 || {}; if (S.mix === undefined) S.mix = true;
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ohne Speicher weiter */ } };
+S.p = S.p || {}; S.last = S.last || {}; S.err = S.err || []; S.lv = S.lv || {}; S.done7 = S.done7 || {}; S.days = S.days || {}; if (S.mix === undefined) S.mix = true;
+// Jedes Fach legt zusätzlich eine kleine Zusammenfassung ab; die Zugangsseite zeigt daraus den Fortschritt aller Fächer
+const FACH = KEY.split('-')[0], SUMKEY = 'lernpfad7.sum.' + FACH;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); localStorage.setItem(SUMKEY, JSON.stringify(summary())); } catch (e) { /* ohne Speicher weiter */ } };
+const dayKey = (t = new Date()) => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
 const stat = (id, l) => (S.p[id] || {})[l] || { c: 0, a: 0 };
 const stars = id => [1, 2, 3].filter(l => stat(id, l).c >= GOAL).length;
 const prog = id => [1, 2, 3].reduce((s, l) => s + Math.min(stat(id, l).c, GOAL), 0) / (3 * GOAL);
 const acc = id => { let c = 0, a = 0; for (const l of [1, 2, 3]) { c += stat(id, l).c; a += stat(id, l).a; } return a ? c / a : null; };
 const days = id => (S.last[id] ? (Date.now() - S.last[id]) / 864e5 : Infinity);
-const record = (id, l, ok) => { const p = S.p[id] = S.p[id] || {}; const s = p[l] = p[l] || { c: 0, a: 0 }; s.a++; if (ok) s.c++; S.last[id] = Date.now(); save(); };
+const record = (id, l, ok) => {
+  const p = S.p[id] = S.p[id] || {}; const s = p[l] = p[l] || { c: 0, a: 0 }; s.a++; if (ok) s.c++; S.last[id] = Date.now();
+  // Übungstage merken (für die Fortschrittsseite), nur die letzten 90 Tage
+  const dk = dayKey(), dd = S.days[dk] = S.days[dk] || { a: 0, c: 0 }; dd.a++; if (ok) dd.c++;
+  const old = dayKey(new Date(Date.now() - 90 * 864e5)); for (const k of Object.keys(S.days)) if (k < old) delete S.days[k];
+  save();
+};
 const starTxt = n => '★'.repeat(n) + '☆'.repeat(Math.max(0, 3 - n));
 const profi = id => stat(id, 4).c >= GOAL;
 const due = () => MODS.filter(m => m.grade !== CUR.g).map(m => {
@@ -3130,6 +3206,22 @@ const due = () => MODS.filter(m => m.grade !== CUR.g).map(m => {
   const why = d === Infinity ? 'noch nicht geübt' : a !== null && a < .7 ? `Trefferquote ${Math.round(a * 100)} %` : d < 1 ? 'heute geübt' : `zuletzt vor ${Math.floor(d)} ${Math.floor(d) === 1 ? 'Tag' : 'Tagen'}`;
   return { m, why, score: (d === Infinity ? (rowOf(m.grade).due || 60) : Math.min(d, 60)) + (a !== null && a < .7 ? 40 : 0) };
 }).sort((x, y) => y.score - x.score);
+const tries = id => [1, 2, 3, 4].reduce((n, l) => n + stat(id, l).a, 0);
+const errOf = id => S.err.filter(e => e.mod === id).length;
+// Stand eines Themas in Worten (für Kind und Eltern)
+const state = m => {
+  const n = tries(m.id), a = acc(m.id), s = stars(m.id);
+  if (!n) return { k: 'neu', t: 'noch nicht geübt' };
+  if (a !== null && a < .7 && n >= 5) return { k: 'wack', t: 'wackelig – noch üben' };
+  if (profi(m.id)) return { k: 'profi', t: 'Profi' };
+  if (s === 3) return m.grade !== CUR.g && days(m.id) > 30 ? { k: 'due', t: 'sitzt – mal wiederholen' } : { k: 'gut', t: 'sitzt' };
+  return { k: 'weg', t: s ? 'auf gutem Weg' : 'angefangen' };
+};
+function summary() {
+  return { t: C.title, file: C.file, at: Date.now(), err: S.err.length, days: S.days,
+    rows: C.rows.map(r => ({ g: r.g, t: r.short, cur: !!r.cur })),
+    mods: MODS.map(m => ({ id: m.id, s: m.short, g: m.grade, st: stars(m.id), pr: profi(m.id), acc: acc(m.id), n: tries(m.id), last: S.last[m.id] || 0, err: errOf(m.id), k: state(m).k, done: !!S.done7[m.id] })) };
+}
 const k7active = () => MODS.filter(m => m.grade === CUR.g && (S.done7[m.id] || S.last[m.id]));
 
 // Aufgabentypen eines Themas reihum (gemischt) ausgeben, damit sich nichts direkt wiederholt
@@ -3417,6 +3509,57 @@ function viewPrint() {
   build();
 }
 
+/* ---------- Fortschritt (für Kind und Eltern) ---------- */
+const ago = t => { if (!t) return '–'; const d = Math.floor((Date.now() - t) / 864e5); return d <= 0 ? 'heute' : d === 1 ? 'gestern' : `vor ${d} Tagen`; };
+const pct = a => (a === null ? '–' : Math.round(a * 100) + ' %');
+function viewProg() {
+  const all = MODS, n = all.reduce((x, m) => x + tries(m.id), 0), ok = all.reduce((x, m) => x + [1, 2, 3, 4].reduce((y, l) => y + stat(m.id, l).c, 0), 0);
+  const st = all.reduce((x, m) => x + stars(m.id), 0), full = all.filter(m => stars(m.id) === 3).length;
+  const dl = [...Array(14)].map((_, i) => { const t = new Date(Date.now() - (13 - i) * 864e5); return { k: dayKey(t), w: t.toLocaleDateString('de-DE', { weekday: 'short' }).slice(0, 2), d: t.getDate() }; });
+  const dv = dl.map(x => S.days[x.k] || { a: 0, c: 0 }), dmx = Math.max(5, ...dv.map(x => x.a)), act = dv.filter(x => x.a).length;
+  const by = k => all.filter(m => state(m).k === k);
+  const wack = by('wack'), dueL = due().filter(x => x.m.grade !== CUR.g && tries(x.m.id) && state(x.m).k !== 'wack').slice(0, 4).map(x => x.m);
+  const good = all.filter(m => ['gut', 'profi', 'due'].includes(state(m).k)), errM = all.filter(m => errOf(m.id)).sort((a, b) => errOf(b.id) - errOf(a.id));
+  const li = (ms, f) => ms.length ? `<ul class="pg-ul">${ms.map(m => `<li><a href="#${m.id}">${m.title}</a>${f ? `<span>${f(m)}</span>` : ''}</li>`).join('')}</ul>` : '<p class="note">– keine –</p>';
+  const lvCell = (m, l) => { const c = Math.min(stat(m.id, l).c, GOAL); return `<span class="pg-lv${c >= GOAL ? ' full' : ''}" title="${LV[l - 1]}: ${stat(m.id, l).c} richtig von ${stat(m.id, l).a}"><i style="width:${Math.round(c / GOAL * 100)}%"></i></span>`; };
+  main.innerHTML = `<section class="band mhead"><div class="wrap"><p class="crumb"><a href="#start">Lernpfad</a></p><h1>Mein Fortschritt</h1>
+    <p class="ks">${C.title} · Stand ${new Date().toLocaleDateString('de-DE')} · gespeichert in diesem Browser</p></div></section>
+    <div class="wrap pgw">
+      <div class="pg-tiles">
+        <div><b>${full} von ${all.length}</b><span>Themen mit ★★★</span></div>
+        <div><b>${st} von ${all.length * 3}</b><span>Sterne</span></div>
+        <div><b>${ok}</b><span>Aufgaben richtig${n ? ` (von ${n})` : ''}</span></div>
+        <div><b>${n ? pct(ok / n) : '–'}</b><span>Trefferquote</span></div>
+        <div><b>${S.err.length}</b><span>im <a href="#fehlerheft">Fehlerheft</a></span></div>
+        <div><b>${act} von 14</b><span>Tagen geübt</span></div>
+      </div>
+      <h2>Die letzten 14 Tage</h2>
+      <div class="pg-days" role="img" aria-label="Aufgaben pro Tag in den letzten 14 Tagen">${dl.map((x, i) => `<div title="${x.d}.: ${dv[i].a} Aufgaben, ${dv[i].c} richtig"><span class="pg-col"><i class="a" style="height:${Math.round(dv[i].a / dmx * 100)}%"></i><i class="c" style="height:${Math.round(dv[i].c / dmx * 100)}%"></i></span><b>${dv[i].a || ''}</b><small>${x.w}<br>${x.d}.</small></div>`).join('')}</div>
+      <p class="note">Hell: bearbeitete Aufgaben, kräftig: davon richtig. Kurz und oft ist besser als selten und lang.</p>
+      <div class="pg-three">
+        <div class="pg-box good"><h3>Das sitzt schon</h3>${li(good, m => starTxt(stars(m.id)) + (profi(m.id) ? ' · Profi' : ''))}</div>
+        <div class="pg-box wack"><h3>Daran arbeiten</h3>${li([...new Set([...wack, ...errM.slice(0, 4)])], m => [tries(m.id) ? 'Treffer ' + pct(acc(m.id)) : '', errOf(m.id) ? errOf(m.id) + '× im Fehlerheft' : ''].filter(Boolean).join(' · '))}</div>
+        <div class="pg-box due"><h3>Mal wieder wiederholen</h3>${li(dueL, m => 'zuletzt ' + ago(S.last[m.id]))}</div>
+      </div>
+      ${C.rows.map(r => { const ms = all.filter(m => m.grade === r.g); return `
+      <h2>${r.t}</h2>
+      <div class="scroll"><table class="t pg-t stack"><thead><tr><th>Thema</th><th>Sterne</th><th>Stufen ★ bis ${any4 ? '★★★★' : '★★★'}</th><th>Treffer</th><th>Aufgaben</th><th>Zuletzt</th><th>Stand</th></tr></thead><tbody>
+      ${ms.map(m => { const z = state(m); return `<tr class="pg-${z.k}"><td data-l="Thema"><a href="#${m.id}">${m.title}</a>${r.cur && S.done7[m.id] ? ' <small class="pg-ok" title="Im Unterricht schon behandelt">✓ Unterricht</small>' : ''}</td><td data-l="Sterne" class="pg-st">${starTxt(stars(m.id))}</td><td data-l="Stufen"><span class="pg-lvs">${lvOf(m).map(l => lvCell(m, l)).join('')}</span></td><td data-l="Treffer">${pct(acc(m.id))}</td><td data-l="Aufgaben">${tries(m.id) || '–'}</td><td data-l="Zuletzt">${ago(S.last[m.id])}</td><td data-l="Stand"><span class="pg-k">${z.t}</span></td></tr>`; }).join('')}
+      </tbody></table></div>`; }).join('')}
+      ${C.progExtra ? C.progExtra() : ''}
+      <h2>Für Eltern: so liest man die Übersicht</h2>
+      <ul class="pg-help">
+        <li><b>Sterne:</b> Je Stufe gibt es einen Stern für ${GOAL} richtige Aufgaben (Grundlagen, Anwenden, Knobeln). ★★★ heißt: Das Thema wurde in allen drei Stufen geübt.${any4 ? ' Die Profi-Stufe ist ein Extra für sehr schwere Aufgaben.' : ''}</li>
+        <li><b>Treffer:</b> Anteil der Aufgaben, die richtig gelöst wurden (höchstens zwei Versuche, ohne Lösung anzusehen). Unter 70 % gilt ein Thema als wackelig.</li>
+        <li><b>Mal wieder wiederholen:</b> Grundlagen-Themen, die länger nicht geübt wurden. Sie kommen auch im Mischtraining dran.</li>
+        <li><b>✓ Unterricht:</b> im Thema angehakt, dass es in der Schule schon dran war.</li>
+        <li>Der Fortschritt liegt nur in diesem Browser auf diesem Gerät. Auf einem anderen Gerät beginnt er bei null.</li>
+      </ul>
+      <div class="btns noprint"><button class="b pri" id="pgpr">Drucken</button><a class="b" href="#mix">Mischtraining starten</a></div>
+    </div>`;
+  main.querySelector('#pgpr').onclick = () => { try { window.print(); } catch (e) { /* in der Vorschau gesperrt */ } };
+}
+
 const ext = (t, u) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
 function viewLP() {
   const tab = rows => `<div class="scroll"><table class="lp stack"><thead><tr><th>Kompetenzschwerpunkt</th><th>Inhalte</th><th>Im Lernpfad</th></tr></thead><tbody>${rows.map(([k, t, id, x]) => `<tr><td><b>${k}</b></td><td>${t}</td><td>${id ? `<a href="#${id}">${byId[id].short}</a>${x ? ' (' + x + ')' : ''}` : '<span class="mut">folgt</span>'}</td></tr>`).join('')}</tbody></table></div>`;
@@ -3436,15 +3579,16 @@ L.speak = speak; L.CAN_SPEAK = CAN_SPEAK; L.esc = esc;
 const XV = C.views || {};
 function route() {
   const h = decodeURIComponent(location.hash.slice(1)) || 'start';
-  const v = byId[h] ? 'mod' : ['lehrplan', 'mix', 'fehlerheft', 'drucken'].includes(h) || XV[h] ? h : 'start';
+  const v = byId[h] ? 'mod' : ['lehrplan', 'mix', 'fehlerheft', 'drucken', 'fortschritt'].includes(h) || XV[h] ? h : 'start';
   if (XV[v]) XV[v](main);
-  else ({ start: viewStart, lehrplan: viewLP, mix: viewMix, fehlerheft: viewErr, drucken: viewPrint, mod: () => viewMod(byId[h]) })[v]();
+  else ({ start: viewStart, lehrplan: viewLP, mix: viewMix, fehlerheft: viewErr, drucken: viewPrint, fortschritt: viewProg, mod: () => viewMod(byId[h]) })[v]();
   document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + (v === 'mod' ? 'start' : v)));
   document.querySelectorAll('.errn').forEach(e => e.textContent = S.err.length);
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
 route();
+save(); // Zusammenfassung für die Zugangsseite auf den neuen Stand bringen
 // Offline-Nutzung auf dem Tablet, wenn die Seite über https gehostet wird
 if ('serviceWorker' in navigator && location.protocol === 'https:' && !inFrame) { try { navigator.serviceWorker.register(C.sw || 'sw.js', { scope: C.swScope || './' }).catch(() => {}); } catch (e) { /* nicht verfügbar */ } }
 }
