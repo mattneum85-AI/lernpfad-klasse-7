@@ -1,6 +1,6 @@
 # Lernpfad Klasse 7 – Dokumentation
 
-Stand: 11.12.2026 · Fächer: Mathematik, Physik, Chemie, Biologie und Englisch (weitere können im selben Aufbau folgen)
+Stand: 12.12.2026 · Fächer: Mathematik, Physik, Chemie, Biologie und Englisch (weitere können im selben Aufbau folgen)
 
 Schulbegleitender Lernpfad für die 7. Klasse am Gymnasium in Sachsen-Anhalt. Er fasst den Stoff nach Lehrplan zusammen, bietet Aufgaben in drei Schwierigkeitsstufen plus einer Profi-Stufe und wiederholt dabei laufend den Stoff ab Klasse 5. Grund dafür: Ohne Anwendung werden Regeln und Vorgehensweisen vergessen. Weil Lernen mit den Händen besonders wichtig ist, lassen sich Arbeitsblätter ausdrucken, und zu jedem Thema gibt es Übungen zum Anfassen.
 
@@ -220,7 +220,27 @@ Englisch funktioniert anders als die anderen Fächer: Das Merkwissen ist auf Deu
 
 **Umfang:** 150 Aufgabentypen in den Stufen ★ bis ★★★, dazu 64 Profi-Aufgabentypen (gemischte Zeiten im Zusammenhang, Fehler finden, freie Übersetzung). Außerdem 11 Skizzen (Zeitstrahlen, Steigerung, Aktiv/Passiv, Backshift, Mengenbild UK), 48 Übungen zum Anfassen (Leitner-Box, Pantomime, Rollenspiele, Treppen-Verben) und 59 Wissensfragen.
 
-**Abgleich mit dem Schulbuch** (Green Line 3, Klett, ISBN 978-3-12-864031-0): Online gibt es nur die Kapitelüberschriften (The British Isles, Unit 1 The weekend workshop, Unit 2 Welcome to Wales, Unit 3 The Emerald Isle, Unit 4 Faces of Britain). Welche Grammatik in welcher Unit steht, ist noch offen; dafür werden Fotos des Inhaltsverzeichnisses gebraucht. Ein Vokabeltrainer nach Units folgt später. Wortlisten aus dem Buch bleiben privat und kommen nicht auf die öffentliche Website.
+**Abgleich mit dem Schulbuch** (Green Line 3, Klett, ISBN 978-3-12-864031-0): Online gibt es nur die Kapitelüberschriften (The British Isles, Unit 1 The weekend workshop, Unit 2 Welcome to Wales, Unit 3 The Emerald Isle, Unit 4 Faces of Britain). Welche Grammatik in welcher Unit steht, ist noch offen; dafür werden Fotos des Inhaltsverzeichnisses gebraucht. Wortlisten aus dem Buch bleiben privat und kommen nicht auf die öffentliche Website; man fügt sie im Vokabeltrainer selbst ein (siehe unten).
+
+### Vokabeltrainer (Menüpunkt „Vokabeln“, nur am Bildschirm)
+
+Der Trainer läuft endlos, eine Karte nach der anderen. Die Antwort wird getippt und sofort geprüft. Er steckt in `englisch/js/vokabeln.js` und kommt nicht auf Arbeitsblätter.
+
+- **Wortschatz:** 803 selbst zusammengestellte Karten aus dem Grundwortschatz, nach Klassen und Themen geordnet. Klasse 3/4: 148 Wörter, Klasse 5: 187, Klasse 6: 186, Klasse 7: 200 zu den Themen von Green Line 3, aber nicht aus dem Buch übernommen. Dazu 82 unregelmäßige Verben. Oben wählt man die Klassen aus. Neue Wörter aus Klasse 7 und eigene Wörter kommen etwas häufiger, frühere Klassen laufen dazwischen mit.
+- **Schwierigkeitsgrade:**
+
+| Stufe | Richtung | Hilfe | Versuche |
+|---|---|---|---|
+| ★ Leicht | Englisch → Deutsch | Anfangsbuchstabe und Länge stehen dabei | 2; kleine Tippfehler gelten mit Hinweis |
+| ★★ Mittel | beide Richtungen | Knopf „Hilfe“ (zählt als Hilfe) | 2 |
+| ★★★ Schwer | meist Deutsch → Englisch, dazu die drei Formen unregelmäßiger Verben | Knopf „Hilfe“ | 1, bei Tippfehler ein zweiter |
+| ★★★★ Profi | Deutsch → Englisch und Verbformen | keine | 1, Tippfehler zählt als Fehler |
+
+- **Prüfung:** Groß-/Kleinschreibung und Satzzeichen sind egal, ebenso ae/oe/ue/ss statt ä/ö/ü/ß. Artikel (der Hund, a dog) und „to“ beim Verb dürfen fehlen; ein falscher deutscher Artikel wird angemerkt. Kurz- und Langformen gelten beide (What's = What is). Gleichbedeutende Wörter aus der Liste zählen als richtig, mit Hinweis auf das gesuchte Wort (groß → tall statt big).
+- **Fehlerwörter:** Ist ein Wort falsch, steht die Lösung da und muss einmal abgeschrieben werden. Danach kommt das Wort nach wenigen Karten wieder (frühestens nach zwei, im Test nach fünf). Es bleibt ein Fehlerwort, bis es zweimal hintereinander richtig war. Etwa 4 von 10 Karten sind Fehlerwörter; bei 8 und mehr offenen Fehlern kommen kaum neue Wörter dazu. Der Knopf „Nur Fehlerwörter üben“ übt nur diese.
+- **Karteikasten:** 5 Fächer. Richtig im ersten Versuch ohne Hilfe heißt ein Fach weiter; die Karte kommt nach 2, 5, 12, 30 und 80 Karten wieder. Mit Hilfe oder im zweiten Versuch bleibt sie im Fach. Bei einem Fehler geht sie zurück in Fach 1. Darunter stehen die Fehlerwörter und eine Statistik (heute, Serie, insgesamt).
+- **Eigene Wörter (z. B. aus dem Schulbuch):** unter „Eigene Wörter“ eintippen, einfügen oder als Textdatei laden. Eine Zeile je Wort: `englisch = deutsch`, auch mit Tabulator oder `|` getrennt, also direkt aus einer Tabelle kopierbar. Mehrere Bedeutungen trennt man mit `;`. Eine Zeile `# Unit 1` setzt die Überschrift für die folgenden Wörter. Die Wörter bleiben nur im Browser und kommen nie auf die Website. Die Datei dafür am besten privat in `share/` ablegen.
+- **Vorlesen:** Lautsprecher-Knopf am englischen Wort; nach dem Lösen „Anhören“.
 
 ---
 
@@ -284,7 +304,7 @@ Eine Antwort, die im Wert stimmt, aber unfertig ist, wird mit Hinweis zurückgeg
 
 ## 5. Speicherung und Datenschutz
 
-- Fortschritt, Fehlerheft und Einstellungen speichert der **Browser auf dem jeweiligen Gerät** (localStorage, Schlüssel `mathe-lernpfad-7.v1`). Nichts wird an einen Server geschickt.
+- Fortschritt, Fehlerheft und Einstellungen speichert der **Browser auf dem jeweiligen Gerät** (localStorage, ein Schlüssel je Fach, z. B. `mathe-lernpfad-7.v1`; der Vokabeltrainer nutzt `englisch-vokabeln.v1`, dort liegen auch die eigenen Wörter). Nichts wird an einen Server geschickt.
 - **Folge:** Ein anderer Rechner oder Browser beginnt bei null. Wer den Browserverlauf samt Websitedaten löscht, löscht auch den Fortschritt.
 - Die Seite enthält keine persönlichen Daten.
 
@@ -351,7 +371,7 @@ learning course/
 └── englisch/
     ├── Englisch-Lernpfad.html fertige Einzeldatei (wird gebaut)
     ├── index.html
-    └── js/  e56.js (Fundament 5/6, Verbtabellen und Helfer LP.EN), e78a.js (Zeiten, Adjektive, Passiv, if-Sätze), e78b.js (Relativsätze, indirekte Rede, tags, Gerundium, Landeskunde, Redemittel), bilder.js (Zeitstrahlen), praxis.js (Zum Anfassen), profi.js (Profi-Stufe), wissen.js (Wissensfragen), fach.js
+    └── js/  e56.js (Fundament 5/6, Verbtabellen und Helfer LP.EN), e78a.js (Zeiten, Adjektive, Passiv, if-Sätze), e78b.js (Relativsätze, indirekte Rede, tags, Gerundium, Landeskunde, Redemittel), bilder.js (Zeitstrahlen), praxis.js (Zum Anfassen), profi.js (Profi-Stufe), wissen.js (Wissensfragen), fach.js, vokabeln.js (Vokabeltrainer mit Wortlisten, Zusatzseite #vokabeln)
 ```
 
 Jedes Fach legt in `fach.js` fest:
@@ -359,6 +379,8 @@ Jedes Fach legt in `fach.js` fest:
 - die Stufen-Zeilen (Fundament und aktuelle Klasse)
 - die Texte zu den Stufen
 - die Lehrplan-Übersicht
+
+Zusatzseiten wie den Vokabeltrainer hängt ein Fach über `LP.CFG.views` (Name → Funktion, die die Seite zeichnet) und `LP.CFG.acts` (Knopf auf der Startseite) an; den Menüpunkt trägt man in `index.html` des Fachs ein.
 
 Ein neues Fach bekommt einen eigenen Ordner nach diesem Muster, eine Zeile in `build.ps1` und eine Karte in `index.html`.
 
@@ -401,6 +423,7 @@ Ein neues Fach oder Modul folgt demselben Muster. Neue Module erscheinen automat
 - **Profi-Stufe und Wissensfragen (Schritte 18 und 19):** Jeder Profi-Aufgabentyp wurde 200-mal im Browser (Edge, ohne Fenster) erzeugt, insgesamt 34 200 Aufgaben: keine Programmfehler, kein „NaN/undefined“, jede Auswahlaufgabe mit mindestens 3 verschiedenen Antworten. Gefunden und behoben: Bei 1:1-Salzen (z. B. NaNO₃) hatte die Formel-Auswahl nur 2 Antworten. Alle 42 Module haben mindestens 3 Wissensfragen; das Arbeitsblatt wurde in allen drei Fächern angesehen.
 - **Biologie (Schritt 20):** Jeder Aufgabentyp aller Stufen wurde 200-mal erzeugt, insgesamt 51 600 Aufgaben: keine Programmfehler, kein „NaN/undefined“, jede Auswahlaufgabe mit verschiedenen Antworten und gültiger Lösung. Fachbegriff-Prüfung mit Stichproben (Artikel, Kleinschreibung, Tippfehler, falscher Begriff). Alle 51 Skizzen sind an ihrem Abschnitt eingefügt (keine fehlende Überschrift) und wurden auf Screenshots angesehen; abgeschnittene und überlappende Beschriftungen wurden korrigiert. Vorher behoben: mehrdeutige Aufgaben (z. B. Mimose als Beispiel für Bewegung, Nahrungsketten mit zwei möglichen Antworten). Startseite, Modulseite, Lehrplan und Arbeitsblatt-Seite öffnen ohne Fehler. Ein gedrucktes Biologie-Arbeitsblatt wurde noch nicht angesehen.
 - **Englisch (Schritt 21):** Jeder Aufgabentyp aller Stufen wurde 200-mal erzeugt, insgesamt 42 800 Aufgaben: keine Programmfehler, kein „NaN/undefined“, jede Auswahlaufgabe mit verschiedenen Antworten, jede Musterlösung wird von der Textprüfung als richtig erkannt. Stichproben für Kurz- und Langformen und den Tippfehler-Hinweis. Gefunden und behoben: sieben fehlende unregelmäßige Verben (z. B. „were breaked“), Leerzeichen vor Satzzeichen, überlappende Beschriftungen in den Zeitstrahlen.
+- **Vokabeltrainer (Schritt 22):** Alle Musterlösungen der 803 Karten in allen 4 Stufen und beiden Richtungen geprüft (auch jede Variante mit und ohne Klammerteil): 0 Fehler. Stichproben für Artikel, Umlaute, Kurzformen, gleichbedeutende Wörter, Tippfehler und Verbformen. Simulation mit 1500 Karten je Stufe (davon einige anfangs fast immer falsch beantwortet): keine Karte zweimal direkt hintereinander, Fehlerwörter kommen regelmäßig wieder, neue Wörter kommen weiter dazu.
 - Die Testskripte lagen im temporären Arbeitsordner der Sitzung und sind nicht Teil des Projekts.
 
 ---
@@ -430,6 +453,7 @@ Ein neues Fach oder Modul folgt demselben Muster. Neue Module erscheinen automat
 | 19 | Arbeitsblatt: Wissensabfrage „Das brauchst du“ vor den Aufgaben. 169 Wissensfragen (Mathe 87, Physik 45, Chemie 37, `js/wissen.js` je Fach) zu Formeln, Regeln und Lösungsschritten; Antworten auf dem Lösungsblatt; per Häkchen abschaltbar. Veraltete Hinweise „Profi nur bei einigen Themen“ in Oberfläche und Texten entfernt. Offline-Speicher `lernpfad7-v16`. |
 | 20 | Biologie nach dem Fachlehrplan 2022: 4 Fundament-Module (5/6) und 8 Module für 7/8, 210 Aufgabentypen plus 48 Profi, 51 Skizzen, 44 Versuche, 56 Wissensfragen, Lehrplan-Seite mit den verbindlichen Schülerexperimenten. Neuer Antworttyp „Fachbegriff“ im gemeinsamen Code. Karte auf der Zugangsseite, Offline-Speicher `lernpfad7-v17`. Test: 51 600 erzeugte Aufgaben, 0 Fehler. |
 | 21 | Englisch nach dem Fachlehrplan 2022: 5 Fundament-Module (5/6) und 11 Module für 7/8, 150 Aufgabentypen plus 64 Profi, 11 Skizzen, 48 Übungen zum Anfassen, 59 Wissensfragen. Im gemeinsamen Code neu: Antworttyp „englischer Text“ (Kurz-/Langformen, Tippfehler-Hinweis), breite Eingabefelder und Vorlesen per Browser-Sprachausgabe („Anhören“, „Satz anhören“). Karte auf der Zugangsseite, Offline-Speicher `lernpfad7-v18`. Test: 42 800 erzeugte Aufgaben, 0 Fehler. |
+| 22 | Englisch: Vokabeltrainer (`englisch/js/vokabeln.js`, Seite „Vokabeln“): 803 eigene Karten aus Klasse 3/4 bis 7 und unregelmäßige Verben, 4 Schwierigkeitsgrade, beide Richtungen, Karteikasten mit 5 Fächern, Fehlerwörter mit Abschreiben und baldiger Wiederholung, eigene Wörter einfügbar (bleiben im Browser). Im gemeinsamen Code neu: Zusatzseiten je Fach (`LP.CFG.views`). Offline-Speicher `lernpfad7-v19`. |
 
 ## 9. Mögliche nächste Schritte
 - Themen 7/8 ergänzen: lineare Funktionen, Pythagoras, Körperberechnung, Ähnlichkeit, Baumdiagramme.
@@ -438,7 +462,7 @@ Ein neues Fach oder Modul folgt demselben Muster. Neue Module erscheinen automat
 - Biologie mit Fotos des Inhaltsverzeichnisses (Biosphäre 7/8) genauer abgleichen.
 - Physik, Chemie und Biologie mit dem Stoffverteilungsplan der Schule abgleichen: Welche 7/8-Themen kommen in Klasse 7?
 - Ein Biologie-Arbeitsblatt ausdrucken und auf Papier prüfen.
-- Englisch: Grammatik den Units von Green Line 3 zuordnen (Fotos des Inhaltsverzeichnisses), Vokabeltrainer mit Wiederholung in Abständen; Wortlisten nur lokal, nicht öffentlich.
+- Englisch: Grammatik den Units von Green Line 3 zuordnen (Fotos des Inhaltsverzeichnisses). Die Buch-Wortlisten als Textdatei in `share/` anlegen und im Vokabeltrainer laden, nicht öffentlich.
 
 ---
 

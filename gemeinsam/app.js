@@ -129,6 +129,7 @@ function viewStart() {
           <a class="act pri" href="#mix"><b>Mischtraining</b><span>10 Aufgaben: ${CUR.short} und fällige Wiederholung</span></a>
           ${lastM ? `<a class="act" href="#${lastM.id}"><b>Weiter mit ${lastM.short}</b><span>${starTxt(stars(lastM.id))} · zuletzt geübt</span></a>` : ''}
           <a class="act" href="#fehlerheft"><b>Fehlerheft</b><span><span class="errn">${S.err.length}</span> Aufgaben zum Nachüben</span></a>
+          ${C.acts || ''}
         </div>
         <p class="note">${act.length ? `Im Mischtraining aus ${CUR.short}: ${act.map(m => m.short).join(', ')}.` : `Tipp: Hake in jedem Modul aus ${CUR.short} an, ob das Thema im Unterricht schon dran war. Dann kommt es ins Mischtraining.`}</p>
       </div>
@@ -324,10 +325,14 @@ function viewLP() {
 // Vorlesen (Englisch) mit der Sprachausgabe des Browsers; offline nur, wenn das Gerät eine englische Stimme hat
 const CAN_SPEAK = typeof speechSynthesis !== 'undefined';
 function speak(t) { try { const u = new SpeechSynthesisUtterance(String(t).replace(/<[^>]+>/g, '').replace(/_+/g, ' ')); u.lang = 'en-GB'; u.rate = .9; const vs = speechSynthesis.getVoices(); const v = vs.find(x => /^en[-_]GB/i.test(x.lang)) || vs.find(x => /^en/i.test(x.lang)); if (v) u.voice = v; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
+// Zusatzseiten eines Fachs (z. B. Vokabeltrainer): LP.CFG.views = { name: main => … }
+L.speak = speak; L.CAN_SPEAK = CAN_SPEAK; L.esc = esc;
+const XV = C.views || {};
 function route() {
   const h = decodeURIComponent(location.hash.slice(1)) || 'start';
-  const v = byId[h] ? 'mod' : ['lehrplan', 'mix', 'fehlerheft', 'drucken'].includes(h) ? h : 'start';
-  ({ start: viewStart, lehrplan: viewLP, mix: viewMix, fehlerheft: viewErr, drucken: viewPrint, mod: () => viewMod(byId[h]) })[v]();
+  const v = byId[h] ? 'mod' : ['lehrplan', 'mix', 'fehlerheft', 'drucken'].includes(h) || XV[h] ? h : 'start';
+  if (XV[v]) XV[v](main);
+  else ({ start: viewStart, lehrplan: viewLP, mix: viewMix, fehlerheft: viewErr, drucken: viewPrint, mod: () => viewMod(byId[h]) })[v]();
   document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + (v === 'mod' ? 'start' : v)));
   document.querySelectorAll('.errn').forEach(e => e.textContent = S.err.length);
   window.scrollTo(0, 0);

@@ -261,6 +261,34 @@ body{background:#fff}
 @media(max-width:600px){.lvls,.lvls.l4{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:repeat(3,minmax(0,1fr))}.st:nth-child(3n)::before{right:50%}.st:nth-child(3n+1)::before{left:50%}.brand{font-size:16px}.nav a{padding:6px 9px;font-size:14px}.q{font-size:17px}.iw input{width:9em}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td:last-child{white-space:normal}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mut)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Vokabeltrainer (Englisch) */
+.vk-set{margin-bottom:18px}
+.vk-seg{grid-template-columns:repeat(4,minmax(0,1fr))}
+.vk-gr{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px}
+.vk-ask{margin:4px 0;color:var(--mut);background:var(--bg);display:inline-block}
+.vk-word{font-size:clamp(26px,4vw,34px);font-weight:700;line-height:1.25;margin:6px 0 4px;background:var(--bg);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.vk-ctx{font-size:16px;font-weight:400;color:var(--mut)}
+.vk-spk{min-height:40px;padding:0 10px;font-size:18px}
+.vk-bad{background:color-mix(in srgb,var(--red) 18%,var(--bg))}
+.vk-note{font-family:Lexend,system-ui,sans-serif;font-size:15px;font-weight:400;color:var(--mut)}
+.vk-sol .vk-solt{font-weight:700;font-size:18px}
+.vk-cpl{margin-top:10px}
+.vk-stat{margin:22px 0}
+.vk-stat h3{margin:18px 0 6px}
+.vk-box{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:460px}
+.vk-box>div{display:flex;flex-direction:column;align-items:center;font-variant-numeric:tabular-nums}
+.vk-box small{color:var(--mut);font-size:12px}
+.vk-bar{width:100%;height:70px;background:var(--grid);border-radius:6px;display:flex;align-items:flex-end;overflow:hidden}
+.vk-bar i{display:block;width:100%;background:var(--blue);min-height:2px}
+.vk-list{list-style:none;padding:0;margin:0}
+.vk-list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.vk-list small{color:var(--red);font-size:13px}
+.vk-own{margin:24px 0;border:1.5px solid var(--line);border-radius:12px;padding:12px 16px}
+.vk-own summary{cursor:pointer}
+.vk-own textarea{width:100%;box-sizing:border-box;font:15px/1.5 ui-monospace,Consolas,monospace;padding:10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.vk-file{cursor:pointer}
+.lnk{font:inherit;background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;cursor:pointer}
+.vk [hidden],.vk-stat [hidden]{display:none!important}
 
 </style>
 <meta name="theme-color" content="#0b6b61">
@@ -2350,6 +2378,7 @@ function viewStart() {
           <a class="act pri" href="#mix"><b>Mischtraining</b><span>10 Aufgaben: ${CUR.short} und fällige Wiederholung</span></a>
           ${lastM ? `<a class="act" href="#${lastM.id}"><b>Weiter mit ${lastM.short}</b><span>${starTxt(stars(lastM.id))} · zuletzt geübt</span></a>` : ''}
           <a class="act" href="#fehlerheft"><b>Fehlerheft</b><span><span class="errn">${S.err.length}</span> Aufgaben zum Nachüben</span></a>
+          ${C.acts || ''}
         </div>
         <p class="note">${act.length ? `Im Mischtraining aus ${CUR.short}: ${act.map(m => m.short).join(', ')}.` : `Tipp: Hake in jedem Modul aus ${CUR.short} an, ob das Thema im Unterricht schon dran war. Dann kommt es ins Mischtraining.`}</p>
       </div>
@@ -2545,10 +2574,14 @@ function viewLP() {
 // Vorlesen (Englisch) mit der Sprachausgabe des Browsers; offline nur, wenn das Gerät eine englische Stimme hat
 const CAN_SPEAK = typeof speechSynthesis !== 'undefined';
 function speak(t) { try { const u = new SpeechSynthesisUtterance(String(t).replace(/<[^>]+>/g, '').replace(/_+/g, ' ')); u.lang = 'en-GB'; u.rate = .9; const vs = speechSynthesis.getVoices(); const v = vs.find(x => /^en[-_]GB/i.test(x.lang)) || vs.find(x => /^en/i.test(x.lang)); if (v) u.voice = v; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
+// Zusatzseiten eines Fachs (z. B. Vokabeltrainer): LP.CFG.views = { name: main => … }
+L.speak = speak; L.CAN_SPEAK = CAN_SPEAK; L.esc = esc;
+const XV = C.views || {};
 function route() {
   const h = decodeURIComponent(location.hash.slice(1)) || 'start';
-  const v = byId[h] ? 'mod' : ['lehrplan', 'mix', 'fehlerheft', 'drucken'].includes(h) ? h : 'start';
-  ({ start: viewStart, lehrplan: viewLP, mix: viewMix, fehlerheft: viewErr, drucken: viewPrint, mod: () => viewMod(byId[h]) })[v]();
+  const v = byId[h] ? 'mod' : ['lehrplan', 'mix', 'fehlerheft', 'drucken'].includes(h) || XV[h] ? h : 'start';
+  if (XV[v]) XV[v](main);
+  else ({ start: viewStart, lehrplan: viewLP, mix: viewMix, fehlerheft: viewErr, drucken: viewPrint, mod: () => viewMod(byId[h]) })[v]();
   document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + (v === 'mod' ? 'start' : v)));
   document.querySelectorAll('.errn').forEach(e => e.textContent = S.err.length);
   window.scrollTo(0, 0);
