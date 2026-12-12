@@ -13,6 +13,8 @@ Schulbegleitender Lernpfad für die 7. Klasse am Gymnasium in Sachsen-Anhalt. Er
 | ein Fach auswählen | `index.html` (Zugangsseite) doppelklicken, dann Mathe, Physik, Chemie, Biologie oder Englisch wählen |
 | am Rechner üben, ohne Anmeldung | `mathe/Mathe-Lernpfad.html`, `physik/Physik-Lernpfad.html`, `chemie/Chemie-Lernpfad.html`, `biologie/Biologie-Lernpfad.html` oder `englisch/Englisch-Lernpfad.html` doppelklicken (öffnet im Browser, läuft auch offline) |
 | ein Arbeitsblatt drucken | In der Datei oben auf **Arbeitsblatt** → Themen, Stufen, Anzahl wählen → **Drucken**. Im Druckdialog „Hintergrundgrafiken“ einschalten, damit das Karomuster mitgedruckt wird |
+| Vokabeln üben | Im Englisch-Lernpfad oben auf **Vokabeln** → Stufe und Klassen wählen, Übersetzung tippen, Enter. Eigene Wörter (z. B. aus dem Buch) unter „Eigene Wörter“ einfügen oder als Textdatei laden |
+| den Lernstand ansehen (Kind und Eltern) | Alle Fächer: auf der Zugangsseite `index.html` unter **Lernfortschritt aller Fächer**. Einzelheiten je Thema: im Fach oben auf **Fortschritt**, dort auch **Drucken** |
 | die Dateien auf einen anderen Rechner bringen | `index.html` sowie die Ordner `mathe/`, `physik/`, `chemie/`, `biologie/` und `englisch/` kopieren. Nötig sind nur die sechs Dateien `index.html`, `mathe/Mathe-Lernpfad.html`, `physik/Physik-Lernpfad.html`, `chemie/Chemie-Lernpfad.html`, `biologie/Biologie-Lernpfad.html` und `englisch/Englisch-Lernpfad.html`. Eine einzelne Fachdatei läuft auch allein |
 | im Internet oder auf dem Tablet üben | https://mattneum85-ai.github.io/lernpfad-klasse-7/ (öffentlich, ohne Anmeldung, siehe Abschnitt 6) |
 | die Claude-Vorschau ansehen | https://claude.ai/artifact/B35qqgRJx4C6bQh37TVXUX (nur mit Claude-Anmeldung; Drucken ist dort gesperrt) |
