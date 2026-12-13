@@ -3,6 +3,7 @@
 // als „Eigene Wörter“ einfügen; sie bleiben nur im Browser (localStorage) und kommen nie in diese Datei.
 // Zeilenformat: englisch | deutsch. „ / “ trennt englische Varianten, „;“ deutsche Bedeutungen,
 // (…) ist ein Wortteil, der fehlen darf, […] ein Hinweis, der nur angezeigt wird.
+// Beispielsätze zu den Wörtern stehen in vokbsp.js (LP.VOKBSP), eigene Wörter bringen ihren Satz als dritte Spalte mit.
 {
 const L = LP;
 const VOK = {
@@ -787,7 +788,14 @@ wear | wore | worn | tragen [Kleidung]
 win | won | won | gewinnen
 break | broke | broken | brechen
 drive | drove | driven | fahren [Auto]
-teach | taught | taught | unterrichten; lehren`,
+teach | taught | taught | unterrichten; lehren
+cost | cost | cost | kosten
+cut | cut | cut | schneiden
+show | showed | shown | zeigen
+ring | rang | rung | klingeln; läuten
+feed | fed | fed | füttern
+fight | fought | fought | kämpfen; (sich) streiten
+dream | dreamt / dreamed | dreamt / dreamed | träumen`,
   7: `become | became | become | werden
 bite | bit | bitten | beißen
 blow | blew | blown | blasen; wehen
@@ -819,7 +827,13 @@ steal | stole | stolen | stehlen
 understand | understood | understood | verstehen
 wake | woke | woken | aufwachen; wecken
 forgive | forgave | forgiven | vergeben; verzeihen
-freeze | froze | frozen | frieren; gefrieren`,
+freeze | froze | frozen | frieren; gefrieren
+beat | beat | beaten | schlagen; besiegen
+bet | bet | bet | wetten
+deal | dealt | dealt | sich befassen (mit); umgehen (mit) [deal with]
+fit | fit / fitted | fit / fitted | passen
+smell | smelt / smelled | smelt / smelled | riechen; duften
+spell | spelt / spelled | spelt / spelled | buchstabieren`,
 };
 const GR = [['gs', 'Klasse 3/4'], ['5', 'Klasse 5'], ['6', 'Klasse 6'], ['7', 'Klasse 7'], ['own', 'Eigene Wörter']];
 const GN = Object.fromEntries(GR);
@@ -865,18 +879,22 @@ const deV = w => w._de || (w._de = uniq(deAlt(w).flatMap(expand).map(nDe)));
 const lev = (a, b) => { const d = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t; } } return d[b.length]; };
 const near = (x, ts) => { const xs = x.replace(/ /g, ''); return ts.some(t => { const s = t.replace(/ /g, ''); return s.length >= 4 && lev(xs, s) <= (s.length >= 10 ? 2 : 1); }); };
 
+// Beispielsätze: englisches Wort → Satz
+const BSP = new Map();
+for (const l of String(LP.VOKBSP || '').split('\n')) { const i = l.indexOf(' | '); if (i > 0) BSP.set(l.slice(0, i).trim(), l.slice(i + 3).trim()); }
+
 let W = [], enIdx, deIdx;
 function build() {
   W = [];
   for (const [g, topics] of Object.entries(VOK)) for (const [topic, txt] of topics) for (const line of txt.split('\n')) {
     const p = line.split('|').map(s => s.trim());
-    if (p.length >= 2 && p[0] && p[1]) W.push({ id: g + ':' + p[0] + '=' + p[1].split(';')[0], g, topic, en: p[0], de: p[1], kind: 'w' });
+    if (p.length >= 2 && p[0] && p[1]) W.push({ id: g + ':' + p[0] + '=' + p[1].split(';')[0], g, topic, en: p[0], de: p[1], ex: BSP.get(p[0]) || p[2] || '', kind: 'w' });
   }
   for (const [g, txt] of Object.entries(IRR)) for (const line of txt.split('\n')) {
     const p = line.split('|').map(s => s.trim());
     if (p.length === 4) W.push({ id: 'v:' + p[0], g, topic: 'Unregelmäßige Verben', en: p.slice(0, 3).join(' – '), de: p[3], kind: 'v', slots: p.slice(0, 3).map(s => s.split(/\s*\/\s*/).map(t => t.toLowerCase())) });
   }
-  V.own.forEach(o => W.push({ id: 'o:' + o.en + '=' + o.de, g: 'own', topic: o.topic || 'Eigene Wörter', en: o.en, de: o.de, kind: 'w' }));
+  V.own.forEach(o => W.push({ id: 'o:' + o.en + '=' + o.de, g: 'own', topic: o.topic || 'Eigene Wörter', en: o.en, de: o.de, ex: o.ex || '', kind: 'w' }));
   // Gleichbedeutende Wörter gelten auch (groß → big oder tall)
   enIdx = new Map(); deIdx = new Map();
   const add = (m, k, v) => { if (!m.has(k)) m.set(k, new Set()); m.get(k).add(v); };
@@ -978,6 +996,45 @@ const enSay = w => (w.kind === 'v' ? w.slots.map(a => a[0]).join(', ') : clean(e
 const solTxt = it => (it.dir === 'ed' ? it.w.de : it.w.en);
 const firstOf = it => (it.dir === 'v' ? it.w.slots.map(a => a[0]) : [it.dir === 'ed' ? clean(deAlt(it.w)[0]).trim().replace(/^(der|die|das) /i, '') : expand(enAlt(it.w)[0]).pop().trim().replace(/^to /, '')]);
 const helpTxt = it => firstOf(it).map(s => s.split(' ').map(p => p[0] + ' _'.repeat(Math.max(0, p.length - 1))).join('   ')).join('  –  ');
+// Beispielsatz mit hervorgehobenem Wort (gap: Wort durch Lücke ersetzen; null, wenn das Wort im Satz nicht zu finden ist)
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// Suchmuster je Wort: Formen von be, unregelmäßige Formen aus IRR, sonst Wortstamm mit Endung; * steht für eingeschobene Wörter (sb, sth, …)
+let IRRF = null;
+const irrForms = t => {
+  if (!IRRF) { IRRF = new Map(); for (const txt of Object.values(IRR)) for (const l of txt.split('\n')) { const p = l.split('|').map(x => x.trim()); if (p.length === 4) { const f = uniq(p.slice(0, 3).flatMap(x => x.split(/\s*\/\s*/)).map(x => x.toLowerCase())); IRRF.set(f[0], f); } } }
+  return IRRF.get(t.toLowerCase()) || [];
+};
+const wordRe = t => {
+  const tl = t.toLowerCase();
+  if (tl === 'be') return "(?:\\b(?:be|am|is|are|was|were|been|being|isn't|aren't|wasn't|weren't)\\b|'(?:m|s|re)\\b)";
+  if (tl === 'not') return "(?:\\bnot\\b|\\b\\w*n't\\b)";
+  const stem = t.length > 3 ? t.replace(/(e|y)$/, '') : t;
+  return '\\b(?:' + [...irrForms(t).map(reEsc), reEsc(stem) + '[a-z]*'].join('|') + ')\\b';
+};
+const FILL = n => `((?:\\s+[\\w'’,]+){0,${n}}?\\s+)`;
+function exMark(w, gap) {
+  const s = w.ex; if (!s) return null;
+  const heads = uniq(enAlt(w).flatMap(expand).map(x => clean(x).replace(/\b(sb|sth|oneself|one's)\b|\.\.\.|…/g, ' * ').replace(/[\/?!.,]/g, ' ').replace(/^\s*to\s+/, '').replace(/\s+/g, ' ').replace(/^(\* )+|( \*)+$/g, '').trim())).flatMap(h => (/^be \S/.test(h) ? [h, h.slice(3)] : [h])).filter(h => h && h !== '*').sort((a, b) => b.length - a.length);
+  for (const h of heads) {
+    const tk = h.split(' ').reduce((a, t) => (t === '*' && a[a.length - 1] === '*' ? a : [...a, t]), []);
+    const kinds = []; let re = '', nw = 0;
+    tk.forEach((t, i) => {
+      if (t === '*') return;
+      if (nw++) { re += tk[i - 1] === '*' ? FILL(8) : nw === 2 ? FILL(3) : '(\\s+)'; kinds.push(0); }
+      re += '(' + wordRe(t) + ')'; kinds.push(1);
+    });
+    const m = s.match(new RegExp(re, 'i')); if (!m) continue;
+    // Abschnitte: 1 = Wort der Vokabel, 0 = Zwischenraum oder eingeschobene Wörter; reine Leerzeichen zwischen zwei Vokabelwörtern gehören zur Vokabel
+    const seg = kinds.map((k, i) => ({ k, t: m[i + 1] || '' }));
+    seg.forEach((x, i) => { if (!x.k && /^\s+$/.test(x.t) && seg[i - 1] && seg[i - 1].k && seg[i + 1] && seg[i + 1].k) x.k = 1; });
+    let html = '', run = '';
+    const flush = () => { if (run) html += gap ? '<span class="gap">______</span>' : '<b>' + esc(run) + '</b>'; run = ''; };
+    for (const x of seg) { if (x.k) run += x.t; else { flush(); html += esc(x.t); } }
+    flush();
+    return esc(s.slice(0, m.index)) + html + esc(s.slice(m.index + m[0].length));
+  }
+  return gap ? null : esc(s);
+}
 let ses = { c: 0, a: 0, run: 0, best: 0 }, cur = null, st = {};
 
 function viewVok(main) {
@@ -993,8 +1050,8 @@ function viewVok(main) {
       <div id="vk-card"></div>
       <div id="vk-stat"></div>
       <details class="vk-own"${V.own.length ? '' : ' open'}><summary><b>Eigene Wörter</b> (z. B. aus dem Schulbuch): <span id="vk-on">${V.own.length}</span></summary>
-        <p class="note">Eine Zeile je Wort: <code>englisch = deutsch</code> (auch mit Tabulator oder | getrennt, also direkt aus einer Tabelle kopierbar). Mehrere deutsche Bedeutungen mit „;“ trennen. Eine Zeile <code># Unit 1</code> setzt eine Überschrift für die folgenden Wörter. Die Wörter bleiben nur in diesem Browser und werden nirgends hochgeladen.</p>
-        <textarea id="vk-ta" rows="6" spellcheck="false" placeholder="# Unit 1&#10;workshop = der Workshop&#10;(to) rehearse = proben"></textarea>
+        <p class="note">Eine Zeile je Wort: <code>englisch = deutsch</code> (auch mit Tabulator oder | getrennt, also direkt aus einer Tabelle kopierbar). Mehrere deutsche Bedeutungen mit „;“ trennen. Ein Beispielsatz kommt dahinter: <code>englisch = deutsch | Beispielsatz</code>. Eine Zeile <code># Unit 1</code> setzt eine Überschrift für die folgenden Wörter. Die Wörter bleiben nur in diesem Browser und werden nirgends hochgeladen.</p>
+        <textarea id="vk-ta" rows="6" spellcheck="false" placeholder="# Unit 1&#10;workshop = der Workshop | We had a great workshop.&#10;(to) rehearse = proben"></textarea>
         <div class="btns"><button class="b pri" id="vk-add">Wörter übernehmen</button><label class="b vk-file">Textdatei laden<input type="file" id="vk-fi" accept=".txt,.csv,.tsv,text/plain" hidden></label><button class="b" id="vk-del">Eigene Wörter löschen</button></div>
         <p class="note" id="vk-om"></p>
       </details>
@@ -1005,19 +1062,20 @@ function viewVok(main) {
   main.querySelectorAll('[data-g]').forEach(c => c.onchange = () => { V.gr[c.dataset.g] = c.checked ? 1 : 0; set(); });
   const om = main.querySelector('#vk-om');
   const addTxt = txt => {
-    let topic = '', n = 0, skip = 0;
+    let topic = '', n = 0, nx = 0, skip = 0;
     for (let line of String(txt).replace(/^﻿/, '').split(/\r?\n/)) {
       line = line.trim(); if (!line) continue;
       if (line[0] === '#') { topic = line.replace(/^#+\s*/, ''); continue; }
       const m = line.match(/^(.+?)\s*(?:\t|=|\|)\s*(.+)$/);
       if (!m) { skip++; continue; }
-      const en = m[1].trim(), de = m[2].split(/\t/)[0].trim();
-      if (V.own.some(o => o.en === en && o.de === de)) continue;
-      V.own.push({ en, de, topic: topic || 'Eigene Wörter' }); n++;
+      const en = m[1].trim(), rest = m[2].split(/\t|\s*\|\s*/), de = rest[0].trim(), ex = (rest[1] || '').trim();
+      const o0 = V.own.find(o => o.en === en && o.de === de);
+      if (o0) { if (ex && o0.ex !== ex) { o0.ex = ex; nx++; } continue; }
+      V.own.push(ex ? { en, de, topic: topic || 'Eigene Wörter', ex } : { en, de, topic: topic || 'Eigene Wörter' }); n++;
     }
     V.gr.own = 1; save(); build(); main.querySelector('[data-g=own]').checked = true;
     main.querySelector('#vk-on').textContent = V.own.length;
-    om.textContent = `${n} Wörter übernommen.${skip ? ` ${skip} ${skip === 1 ? 'Zeile' : 'Zeilen'} ohne „=“ oder Tabulator übersprungen.` : ''}`;
+    om.textContent = `${n} Wörter übernommen.${nx ? ` Bei ${nx} vorhandenen Wörtern den Beispielsatz ergänzt.` : ''}${skip ? ` ${skip} ${skip === 1 ? 'Zeile' : 'Zeilen'} ohne „=“ oder Tabulator übersprungen.` : ''}`;
     hist = []; next();
   };
   main.querySelector('#vk-add').onclick = () => { const ta = main.querySelector('#vk-ta'); addTxt(ta.value); ta.value = ''; };
@@ -1047,15 +1105,19 @@ function drawCard() {
     return;
   }
   const it = cur, w = it.w, lv = LVS[V.lv - 1], r = R(it.k), enQ = it.dir === 'ed';
+  const exGap = w.kind === 'w' ? exMark(w, true) : null, spkEx = L.CAN_SPEAK ? ' <button class="b vk-spk vk-exspk" title="Satz anhören" aria-label="Satz anhören">🔊</button>' : '';
   host.innerHTML = `<div class="paper vk">
     <div class="tmeta"><span>${DIRL[it.dir]}</span><span class="tag">${GN[w.g]} · ${esc(w.topic)}</span>${r && r.bad ? '<span class="tag vk-bad">Fehlerwort</span>' : ''}<span class="lv" title="Fach im Karteikasten">${r ? 'Fach ' + (r.b + 1) : 'neu'}</span></div>
     <p class="vk-ask">${ASK[it.dir]}</p>
     <p class="vk-word" lang="${enQ ? 'en' : 'de'}">${show(enQ ? w.en : w.de)}${enQ && L.CAN_SPEAK ? ' <button class="b vk-spk" id="vk-ear" title="Anhören" aria-label="Anhören">🔊</button>' : ''}</p>
+    ${enQ && w.ex ? `<p class="vk-ex" lang="en"><span>${exMark(w)}</span>${spkEx}</p>` : ''}
     <p class="hint vk-help"${st.help ? '' : ' hidden'}>${esc(helpTxt(it))}</p>
+    ${it.dir === 'de' && exGap ? `<p class="vk-ex vk-help" lang="en"${st.help ? '' : ' hidden'}><span>${exGap}</span></p>` : ''}
     <div class="fields"><label class="fld wide"><span class="fl">${it.dir === 'ed' ? 'Deutsch' : 'Englisch'}</span><span class="iw"><input id="vk-in" lang="${enQ ? 'de' : 'en'}" autocomplete="off" autocapitalize="off" spellcheck="false"${it.dir === 'v' ? ' placeholder="Grundform – simple past – past participle"' : ''}></span></label></div>
     <div class="fb" aria-live="polite"></div>
     <div class="sol vk-sol" hidden><b>Richtig ist:</b> <span class="vk-solt">${show(solTxt(it))}</span>
       <label class="fld wide vk-cpl"><span class="fl">Schreib es einmal richtig ab (Enter):</span><span class="iw"><input id="vk-cp" autocomplete="off" autocapitalize="off" spellcheck="false"></span></label></div>
+    ${it.dir === 'de' && w.ex ? `<p class="vk-ex vk-exsol" lang="en" hidden><span>${exMark(w)}</span>${spkEx}</p>` : ''}
     <div class="btns"><button class="b pri" id="vk-go">Prüfen</button>${lv.help ? '<button class="b" id="vk-hlp">Hilfe</button>' : ''}<button class="b" id="vk-skip">Weiß ich nicht</button>${L.CAN_SPEAK ? '<button class="b" id="vk-say" hidden>Anhören</button>' : ''}</div>
   </div>`;
   const $ = s => host.querySelector(s), inp = $('#vk-in');
@@ -1065,6 +1127,7 @@ function drawCard() {
     ses.a++; if (res !== 'bad') { ses.c++; ses.run++; ses.best = Math.max(ses.best, ses.run); } else ses.run = 0;
     inp.readOnly = true; $('#vk-go').textContent = 'Weiter'; const s = $('#vk-say'); if (s) s.hidden = false;
     const h = $('#vk-hlp'); if (h) h.hidden = true; $('#vk-skip').hidden = true;
+    const xs = $('.vk-exsol'); if (xs) xs.hidden = false;
     if (res === 'bad') { st.copy = true; $('.vk-sol').hidden = false; $('#vk-go').textContent = 'Abschrift prüfen'; $('#vk-cp').focus(); }
     drawStat();
   };
@@ -1095,11 +1158,12 @@ function drawCard() {
   $('#vk-go').onclick = check;
   inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); check(); } };
   $('#vk-cp').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); if (st.copy) copyCheck(); else next(); } };
-  const h = $('#vk-hlp'); if (h) h.onclick = () => { st.used = true; $('.vk-help').hidden = false; inp.focus(); };
+  const h = $('#vk-hlp'); if (h) h.onclick = () => { st.used = true; host.querySelectorAll('.vk-help').forEach(e => e.hidden = false); inp.focus(); };
   $('#vk-skip').onclick = () => { if (st.done) return; fb('Kein Problem – schau es dir an.', 'neu'); finish('bad'); };
   const say = () => L.speak && L.speak(enSay(w));
   const s = $('#vk-say'); if (s) s.onclick = say;
   const ear = $('#vk-ear'); if (ear) ear.onclick = say;
+  host.querySelectorAll('.vk-exspk').forEach(b => b.onclick = () => L.speak && L.speak(w.ex));
   inp.focus({ preventScroll: true });
 }
 function drawStat() {
@@ -1131,5 +1195,5 @@ LP.CFG.progExtra = () => {
 };
 LP.CFG.views = Object.assign(LP.CFG.views || {}, { vokabeln: viewVok });
 LP.CFG.acts = (LP.CFG.acts || '') + '<a class="act" href="#vokabeln"><b>Vokabeltrainer</b><span>Englisch ↔ Deutsch, endlos; Fehlerwörter kommen wieder</span></a>';
-LP.VOK = { W: () => W, build, judge, pool, pickNext, record, LVS, V: () => V };
+LP.VOK = { W: () => W, build, judge, pool, pickNext, record, LVS, V: () => V, exMark };
 }

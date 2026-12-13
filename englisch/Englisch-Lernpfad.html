@@ -269,6 +269,9 @@ body{background:#fff}
 .vk-word{font-size:clamp(26px,4vw,34px);font-weight:700;line-height:1.25;margin:6px 0 4px;background:var(--bg);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .vk-ctx{font-size:16px;font-weight:400;color:var(--mut)}
 .vk-spk{min-height:40px;padding:0 10px;font-size:18px}
+.vk-ex{margin:2px 0 10px;font-size:18px;font-style:italic;background:var(--bg);display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.vk-ex b{font-style:normal}
+.vk-ex .vk-spk{min-height:34px;font-size:15px;font-style:normal}
 .vk-bad{background:color-mix(in srgb,var(--red) 18%,var(--bg))}
 .vk-note{font-family:Lexend,system-ui,sans-serif;font-size:15px;font-weight:400;color:var(--mut)}
 .vk-sol .vk-solt{font-weight:700;font-size:18px}
@@ -1180,6 +1183,8 @@ ${tbl(['Pronomen', 'wofür?', 'Beispiel'], [['<b>who</b>', 'Personen', 'the girl
 <div class="merk">Ist das Relativpronomen <b>Objekt</b> des Relativsatzes, darf es wegfallen: <i>The book (which) <b>I</b> am reading is great.</i> – nach dem Pronomen folgt gleich ein neues Subjekt (I).<br>Ist es <b>Subjekt</b>, muss es bleiben: <i>The boy <b>who sits</b> next to me …</i> – nach who folgt gleich das Verb.</div>
 <h3>Definitionen formulieren</h3>
 <p>Hilfreich, wenn dir ein Wort fehlt: <i>It’s a person who …, It’s a thing which …, It’s a place where …</i></p>
+<h3>Zusatzinformation zum ganzen Satz: , which …</h3>
+<div class="merk">Manchmal bezieht sich der Relativsatz nicht auf ein Nomen, sondern auf den <b>ganzen Satz</b> davor. Dann steht <b>immer which</b> und davor <b>ein Komma</b>: <i>It rained all day, <b>which was annoying</b>.</i> (= und das ist ärgerlich)<br>Nicht <i>what</i> und nicht <i>that</i>: <s>…, what is annoying</s>.</div>
 <div class="fehl"><b>Typische Fehler:</b> <i>the man which</i> (→ who); <i>the boy who’s bike</i> (→ whose); Komma vor dem notwendigen Relativsatz; Subjektpronomen weglassen (<i>the boy sits next to me is …</i>).</div>`,
 gens: {
 1: [
@@ -1194,6 +1199,12 @@ PK([
   ['Verbinde: „This is the cake. I made it yesterday.“', 'This is the cake I made yesterday.', ['This is the cake which I made it yesterday.', 'This is the cake who I made yesterday.', 'This is the cake I made it yesterday.'], 'Kontaktsatz; it fällt weg, weil das Relativpronomen es ersetzt.'],
   ['Verbinde: „That’s the boy. His sister is in my class.“', 'That’s the boy whose sister is in my class.', ['That’s the boy who’s sister is in my class.', 'That’s the boy which sister is in my class.', 'That’s the boy who his sister is in my class.'], 'his sister → whose sister.'],
 ], 'Das Relativpronomen ersetzt he/she/it/his.'),
+PK([
+  ['Verbinde: „It rained all weekend. That was disappointing.“', 'It rained all weekend, which was disappointing.', ['It rained all weekend which was disappointing.', 'It rained all weekend, what was disappointing.', 'It rained all weekend, that was disappointing.'], 'Bezieht sich auf den ganzen Satz → Komma + which.'],
+  ['Verbinde: „Tom passed the test. That surprised everyone.“', 'Tom passed the test, which surprised everyone.', ['Tom passed the test, who surprised everyone.', 'Tom passed the test, what surprised everyone.', 'Tom passed the test which surprised everyone.'], 'Nicht Tom überrascht, sondern dass er bestanden hat → , which.'],
+  ['Verbinde: „My brother always eats my crisps. That is really annoying.“', 'My brother always eats my crisps, which is really annoying.', ['My brother always eats my crisps, who is really annoying.', 'My brother always eats my crisps, what is really annoying.', 'My brother always eats my crisps that is really annoying.'], 'Ganzer Satz → Komma + which.'],
+  ['Verbinde: „We are flying to Dublin next weekend. That is exciting.“', 'We are flying to Dublin next weekend, which is exciting.', ['We are flying to Dublin next weekend, that is exciting.', 'We are flying to Dublin next weekend which is exciting.', 'We are flying to Dublin next weekend, what is exciting.'], 'Ganzer Satz → Komma + which.'],
+], 'Bezieht sich der Zusatz auf den ganzen Satz? Dann Komma + which.'),
 () => { const p = pick([['a baker', 'a person', 'who', 'makes bread', ['a person who makes bread', 'someone who makes bread', 'a person that makes bread']], ['a library', 'a place', 'where', 'you can borrow books', ['a place where you can borrow books', 'a building where you can borrow books']], ['a key', 'a thing', 'which', 'opens a door', ['a thing which opens a door', 'a thing that opens a door', 'a thing which opens doors', 'a thing that opens doors', 'something which opens a door', 'something that opens a door']], ['a nurse', 'a person', 'who', 'looks after sick people', ['a person who looks after sick people', 'someone who looks after sick people', 'a person that looks after sick people', 'a person who helps sick people', 'someone who helps sick people']]]); return TX(`Erkläre auf Englisch: <b>${p[0]}</b> is …`, p[4].map(x => x), `<i>${p[0][0].toUpperCase() + p[0].slice(1)} is ${p[4][0]}.</i>`, `Beginne mit „${p[1]} ${p[2]} …“.`); },
 ],
 3: [
@@ -1202,12 +1213,109 @@ PT([
   ['Übersetze: Der Film, den wir gesehen haben, war lustig.', ['The film we saw was funny.', 'The film which we saw was funny.', 'The film that we saw was funny.', 'The film we have seen was funny.', 'The film that we have seen was funny.', 'The film which we have seen was funny.'], 'den = Objekt → which/that oder Kontaktsatz.'],
   ['Übersetze: Ich kenne ein Mädchen, das Walisisch spricht.', ['I know a girl who speaks Welsh.', 'I know a girl that speaks Welsh.'], 'Mädchen = Person → who (nicht which).'],
   ['Übersetze: Das Buch, das auf dem Tisch liegt, gehört mir.', ['The book which is on the table is mine.', 'The book that is on the table is mine.', 'The book on the table is mine.', 'The book which is lying on the table is mine.', 'The book that is lying on the table is mine.'], 'Subjekt → which/that bleibt.'],
-], 'Kein Komma vor dem notwendigen Relativsatz.'),
+  ['Übersetze: Wir haben das Spiel gewonnen, was toll war.', ['We won the game, which was great.', 'We won the match, which was great.', 'We won the game, which was fantastic.', 'We won the match, which was fantastic.', 'We won the game, which was amazing.', 'We won the match, which was amazing.'], '„was“ bezieht sich auf den ganzen Satz → Komma + which.'],
+], 'Kein Komma vor dem notwendigen Relativsatz; Komma nur bei „, which“ zum ganzen Satz.'),
 () => { const r = pick([
     ['The woman ___ (1) car is parked outside is the doctor ___ (2) helped my grandma.', [['whose'], ['who', 'that']]],
     ['The museum ___ (1) we visited had a dragon ___ (2) was ten metres long.', [['which', 'that', '-'], ['which', 'that']]],
     ['Is that the girl ___ (1) won the race? – No, that’s her friend ___ (2) bike broke down.', [['who', 'that'], ['whose']]],
   ]); return TXN(`Setze ein (Strich „-“, wenn nichts nötig ist): <i>${r[0].replace(/___/g, gap)}</i>`, r[1].map((a, i) => [(i + 1) + '. Lücke', a]), 'Person → who; Sache → which; Besitz → whose; Objekt → weglassbar.', 'Jede Lücke einzeln: Person, Sache, Besitz?'); },
+],
+} });
+
+/* ===================== Reflexivpronomen und each other ===================== */
+// [Subjekt, Objektpronomen, Reflexivpronomen]
+const PRON = [['I', 'me', 'myself'], ['you (eine Person)', 'you', 'yourself'], ['he', 'him', 'himself'], ['she', 'her', 'herself'], ['it', 'it', 'itself'], ['we', 'us', 'ourselves'], ['you (mehrere)', 'you', 'yourselves'], ['they', 'them', 'themselves']];
+const REFL = PRON.map(p => p[2]);
+// [Satz mit ___, Reflexivpronomen, Erklärung]
+const REF = [
+  ['I cut ___ when I was cooking.', 'myself', 'I → myself.'],
+  ['Did you hurt ___, Tom?', 'yourself', 'eine Person → yourself.'],
+  ['Emma taught ___ to play the guitar.', 'herself', 'Emma = she → herself.'],
+  ['Ben looked at ___ in the mirror.', 'himself', 'Ben = he → himself.'],
+  ['The cat is washing ___.', 'itself', 'Tier = it → itself.'],
+  ['We really enjoyed ___ at the party.', 'ourselves', 'enjoy oneself = Spaß haben; we → ourselves.'],
+  ['Help ___ to some cake, children!', 'yourselves', 'mehrere Personen → yourselves.'],
+  ['The players prepared ___ for the final.', 'themselves', 'they → themselves.'],
+  ['Lucy made the dress ___.', 'herself', 'Verstärkung: selbst gemacht, ohne Hilfe.'],
+  ['I can do it by ___.', 'myself', 'by myself = allein, ohne Hilfe.'],
+  ['They introduced ___ to the new teacher.', 'themselves', 'sich vorstellen = introduce oneself.'],
+  ['Be careful, kids! Don’t hurt ___.', 'yourselves', 'mehrere Personen → yourselves.'],
+  ['My dad built the shed ___.', 'himself', 'Verstärkung: selbst gebaut.'],
+  ['The door closed by ___.', 'itself', 'by itself = von allein.'],
+];
+// Objekt- oder Reflexivpronomen: [Satz, richtig, falsch, Erklärung]
+const OR = [
+  ['Tom is hungry. His mum makes ___ a sandwich.', 'him', 'himself', 'Die Mutter macht ihm ein Brot: andere Person → him.'],
+  ['Tom is hungry. He makes ___ a sandwich.', 'himself', 'him', 'Tom macht sich selbst ein Brot: dieselbe Person → himself.'],
+  ['Mia asked Ella a question, and Ella answered ___.', 'her', 'herself', 'Ella antwortet Mia: andere Person → her.'],
+  ['Ella taught ___ how to juggle.', 'herself', 'her', 'Ella bringt es sich selbst bei → herself.'],
+  ['Mr Smith is a nice teacher. We like ___.', 'him', 'himself', 'Wir mögen ihn: andere Person → him.'],
+  ['We saw ___ in the shop window.', 'ourselves', 'us', 'wir sehen uns selbst → ourselves.'],
+  ['Can you help ___? I can’t open this jar.', 'me', 'myself', 'Du hilfst mir: andere Person → me.'],
+  ['I fell off my bike, but I didn’t hurt ___.', 'myself', 'me', 'Ich habe mich selbst verletzt → myself.'],
+  ['The children were lost. A police officer helped ___.', 'them', 'themselves', 'Die Polizistin hilft ihnen → them.'],
+  ['The children enjoyed ___ at the zoo.', 'themselves', 'them', 'enjoy oneself; they → themselves.'],
+];
+// themselves oder each other: [Satz, Antwort, Erklärung]
+const EO = [
+  ['Mia and Ella are friends. They phone ___ every day.', 'each other', 'Die eine ruft die andere an → each other (einander).'],
+  ['The two boys looked at ___ and laughed.', 'each other', 'Jeder schaut den anderen an → each other.'],
+  ['Before the party, the girls looked at ___ in the mirror.', 'themselves', 'Jede schaut sich selbst im Spiegel an → themselves.'],
+  ['The twins often help ___ with their homework.', 'each other', 'gegenseitig → each other.'],
+  ['The Celts made their tools ___.', 'themselves', 'selbst gemacht → themselves.'],
+  ['The two sisters taught ___ how to swim.', 'each other', 'Sie brachten es sich gegenseitig bei → each other.'],
+  ['We send ___ messages every evening.', 'each other', 'Wir schreiben uns gegenseitig → each other.'],
+  ['Tom and Ben hurt ___ when they fell off the ladder.', 'themselves', 'Jeder hat sich selbst verletzt → themselves.'],
+  ['Sam and Leo didn’t like ___ at first.', 'each other', 'Er mochte sie nicht und sie ihn nicht → each other.'],
+  ['The players were proud of ___ after the match.', 'themselves', 'stolz auf sich selbst → themselves.'],
+];
+
+MODS.push({ id: 'reflexiv', grade: '7/8', short: 'Reflexivpronomen', title: 'Reflexivpronomen (myself, yourself …) und each other', area: 'Grammatik', ks: 'Personen und Sachverhalte genauer bestimmen: Reflexivpronomen und each other verwenden', needs: ['nomen'],
+sum: `
+<h3>Die Reflexivpronomen</h3>
+${tbl(['Subjekt', 'Objektpronomen', 'Reflexivpronomen'], PRON.map(p => [p[0], p[1], '<b>' + p[2] + '</b>']))}
+<p>Merkhilfe: Einzahl <b>-self</b>, Mehrzahl <b>-selves</b>. Es heißt <i>himself</i> und <i>themselves</i> (nicht hisself, theirselves).</p>
+<h3>Wann braucht man sie?</h3>
+<div class="merk"><b>1. Subjekt und Objekt sind dieselbe Person:</b> <i>Mia taught <b>herself</b> how to juggle.</i> (Sie brachte es sich selbst bei.)<br>Ist es eine <b>andere</b> Person, steht das Objektpronomen: <i>Ella asks <b>her</b> a lot of questions.</i> (Ella fragt Mia.)<br><b>2. Verstärkung „selbst“:</b> <i>I made the cake <b>myself</b>.</i> (ohne Hilfe) – <i>by myself</i> = allein.</div>
+<h3>themselves oder each other?</h3>
+<div class="merk"><b>themselves</b> = sich selbst: <i>The girls looked at <b>themselves</b> in the mirror.</i> (jede sich selbst)<br><b>each other</b> = einander, sich gegenseitig: <i>The girls looked at <b>each other</b>.</i> (die eine die andere)</div>
+<h3>Deutsches „sich“ – im Englischen oft ohne Pronomen</h3>
+${tbl(['Deutsch', 'Englisch'], [['sich fühlen', 'feel: <i>I feel tired.</i>'], ['sich treffen', 'meet: <i>We meet at six.</i>'], ['sich freuen auf', 'look forward to'], ['sich erinnern', 'remember'], ['sich beeilen', 'hurry (up)'], ['sich hinsetzen', 'sit down'], ['sich anziehen', 'get dressed'], ['sich entspannen', 'relax'], ['sich entscheiden', 'decide']])}
+<p>Mit Reflexivpronomen dagegen: <i>enjoy yourself</i> (Spaß haben), <i>help yourself</i> (sich bedienen), <i>hurt yourself</i>, <i>introduce yourself</i>, <i>teach yourself</i>.</p>
+<div class="fehl"><b>Typische Fehler:</b> <i>hisself, theirselves, ourself</i>; <i>I feel myself good</i> (→ I feel good); <i>We meet us</i> (→ We meet); <i>themselves</i> statt <i>each other</i>, wenn es gegenseitig ist.</div>`,
+gens: {
+1: [
+() => { const p = pick(PRON); return CH(`Welches Reflexivpronomen gehört zu <b>${p[0]}</b>?`, p[2], REFL.filter(x => x !== p[2]).concat(['hisself', 'theirselves', 'ourself']), `${p[0]} → ${p[2]}`, 'Einzahl -self, Mehrzahl -selves.'); },
+() => { const [s, r, ex] = pick(REF); return CH(s.replace('___', gap), r, REFL, ex, 'Wer ist das Subjekt?', s.replace('___', r)); },
+() => { const [s, r, w, ex] = pick(OR); return CH(s.replace('___', gap), r, [w], ex, 'Dieselbe Person wie das Subjekt? Dann -self/-selves.', s.replace('___', r)); },
+],
+2: [
+() => { const [s, r, ex] = pick(REF); return TX(s.replace('___', gap), r, ex, 'Reflexivpronomen passend zum Subjekt.', s.replace('___', r)); },
+() => { const [s, r, ex] = pick(EO); return CH(s.replace('___', gap), r, ['each other', 'themselves', 'ourselves'], ex, 'Jeder sich selbst oder gegenseitig?', s.replace('___', r)); },
+PK([
+  ['Übersetze: „Ich fühle mich müde.“', 'I feel tired.', ['I feel myself tired.', 'I am feeling me tired.', 'Me feel tired.'], 'feel ohne Reflexivpronomen.'],
+  ['Übersetze: „Wir treffen uns um acht.“', 'We’re meeting at eight.', ['We meet us at eight.', 'We are meeting ourselves at eight.', 'We meet each others at eight.'], 'meet ohne Pronomen.'],
+  ['Übersetze: „Beeil dich!“', 'Hurry up!', ['Hurry yourself!', 'Hurry you up!', 'Hurry up yourself!'], 'hurry up ohne Pronomen.'],
+  ['Übersetze: „Ich freue mich auf die Ferien.“', 'I’m looking forward to the holidays.', ['I look myself forward to the holidays.', 'I’m looking myself forward to the holidays.', 'I’m looking forward myself to the holidays.'], 'look forward to ohne Pronomen.'],
+  ['Übersetze: „Setz dich bitte!“', 'Sit down, please!', ['Sit yourself, please!', 'Set you, please!', 'Sit you down, please!'], 'sit down ohne Pronomen.'],
+  ['Übersetze: „Viel Spaß, ihr beiden!“', 'Enjoy yourselves, you two!', ['Enjoy you, you two!', 'Enjoy ourselves, you two!', 'Enjoy yourself them, you two!'], 'enjoy oneself; mehrere Personen → yourselves.'],
+], 'Viele deutsche sich-Verben haben im Englischen kein Pronomen.'),
+],
+3: [
+() => { const r = pick([
+    ['A: Did you make this cake ___ (1)? B: Yes, but my sister helped ___ (2). We really enjoyed ___ (3).', [['yourself', 'yourselves'], ['me'], ['ourselves']]],
+    ['Mia and Ella text ___ (1) every day. Ella says: “I’m teaching ___ (2) some Welsh, and Mia helps ___ (3) with the pronunciation.”', [['each other'], ['myself'], ['me']]],
+    ['The Celts built their houses ___ (1). The young men trained with ___ (2) every day and later protected ___ (3) in battles.', [['themselves'], ['each other'], ['themselves']]],
+    ['Grandpa cut ___ (1) while he was cooking. Grandma put a plaster on it for ___ (2). Then they sat in the garden and smiled at ___ (3).', [['himself'], ['him'], ['each other']]],
+  ]); return TXN(`Setze ein (Objektpronomen, Reflexivpronomen oder each other): <i>${r[0].replace(/___/g, gap)}</i>`, r[1].map((a, i) => [(i + 1) + '. Lücke', a]), 'Andere Person → me/him/her …; dieselbe Person → -self/-selves; gegenseitig → each other.', 'Jede Lücke einzeln: Wer tut was mit wem?'); },
+PT([
+  ['Übersetze: Er hat sich das selbst beigebracht.', ['He taught himself.', 'He taught himself that.', 'He taught himself this.', 'He has taught himself.', 'He taught it to himself.'], 'sich selbst beibringen = teach oneself.'],
+  ['Übersetze: Wir kennen uns seit Jahren.', ['We have known each other for years.', "We've known each other for years."], 'gegenseitig → each other; seit Jahren → present perfect mit for.'],
+  ['Übersetze: Bedient euch!', ['Help yourselves!'], 'sich bedienen = help oneself; mehrere → yourselves.'],
+  ['Übersetze: Die beiden Mädchen sahen sich an und lachten.', ['The two girls looked at each other and laughed.', 'The girls looked at each other and laughed.'], 'die eine die andere → each other.'],
+  ['Übersetze: Ich fühle mich heute nicht gut.', ["I don't feel well today.", "I don't feel good today.", "Today I don't feel well.", "I'm not feeling well today.", "I don't feel very well today."], 'feel ohne Reflexivpronomen.'],
+], 'Erst überlegen: dieselbe Person, andere Person oder gegenseitig?'),
 ],
 } });
 
@@ -1624,6 +1732,11 @@ LP.ACT = {
     'Satzstreifen verbinden: Schreibe zwei kurze Sätze auf Streifen (I have a friend. She lives in Wales.), schneide she weg und klebe einen who-Zettel dazwischen.',
     'Klebezettel-Rundgang: Klebe an Gegenstände zu Hause Definitionen („This is the cupboard which …“). Lies sie beim Vorbeigehen laut.',
   ],
+  'reflexiv': [
+    'Spiegel-Pantomime: Stell dich vor den Spiegel und spiele vor, was du sagst: „I’m looking at myself. I’m brushing my hair myself.“ Dann zu zweit gegenüber: „We’re looking at each other.“ Spürst du den Unterschied?',
+    'Pronomen-Karten: Schreibe I, you, he, she, it, we, you, they auf gelbe Karten und myself … themselves auf blaue. Mische die blauen und lege so schnell wie möglich die Paare. Stoppuhr mitlaufen lassen.',
+    'Selbst gemacht! Mach etwas allein (ein Brot, ein Origami, ein Bild) und erzähle es auf Englisch: „I made it myself. Nobody helped me.“ Dann etwas zu zweit: „We helped each other.“ Nimm beides mit dem Handy auf.',
+  ],
   'indirekt': [
     'Stille Post mit Rückschritt: Einer flüstert einen Satz (I like pizza.), der Nächste gibt ihn weiter als „She said that she liked pizza.“',
     'Interview und Bericht: Interviewe ein Familienmitglied mit 5 Fragen. Schreibe danach einen Bericht: He told me that … He said he had …',
@@ -1809,6 +1922,30 @@ P4('relativ', [
   PT([['Verbinde zu einem Satz: The boy is my cousin. He is wearing a red cap.', ['The boy who is wearing a red cap is my cousin.', 'The boy that is wearing a red cap is my cousin.', 'The boy in the red cap is my cousin.'], 'Relativsatz in den Hauptsatz einschieben.'], ['Verbinde zu einem Satz: I lost the book. You gave it to me.', ['I lost the book you gave me.', 'I lost the book which you gave me.', 'I lost the book that you gave me.', 'I lost the book you gave to me.', 'I lost the book which you gave to me.', 'I lost the book that you gave to me.'], 'Objekt → Kontaktsatz möglich.']], 'Einschieben, Pronomen ersetzen.'),
   PK([['In welchem Satz MUSS das Relativpronomen stehen bleiben?', 'The woman who called you is my aunt.', ['The woman (who) you called is my aunt.', 'The book (which) I read was boring.', 'The cake (that) we made was delicious.'], 'who ist Subjekt (sie rief an).']], 'Subjekt oder Objekt?'),
   LT([['Cardiff is the city ___ my pen friend lives. She has a brother ___ name is Owen, and a cat ___ sleeps all day.', [['where', 'in which'], ['whose'], ['which', 'that']], 'Ort → where; Besitz → whose; Tier → which.']], 'where für Orte.'),
+  FF([
+    ['Our bus was two hours late, what was really annoying.', ['Our bus was two hours late, which was really annoying.'], 'Bezug auf den ganzen Satz → which, nicht what.'],
+    ['She sent me a card, that was very nice of her.', ['She sent me a card, which was very nice of her.'], 'Nach Komma zum ganzen Satz nie that → which.'],
+  ], 'Zusatz zum ganzen Satz: Komma + which.'),
+]);
+
+P4('reflexiv', [
+  FF([
+    ['He taught hisself to play chess.', ['He taught himself to play chess.', 'He taught himself chess.'], 'him + self → himself.'],
+    ['They enjoyed theirselves at the party.', ['They enjoyed themselves at the party.'], 'them + selves → themselves.'],
+    ['I feel myself much better today.', ['I feel much better today.'], 'feel ohne Reflexivpronomen.'],
+    ['We meet us at the station at six.', ['We meet at the station at six.', "We're meeting at the station at six.", 'We are meeting at the station at six.'], 'meet ohne Pronomen.'],
+    ['Mia and Ella text themselves every evening.', ['Mia and Ella text each other every evening.'], 'gegenseitig → each other.'],
+    ['Can you help myself with this box?', ['Can you help me with this box?'], 'Andere Person hilft → Objektpronomen me.'],
+  ], 'Selbst, gegenseitig oder ganz ohne Pronomen?'),
+  LT([
+    ['Ben and Tom built a treehouse ___ (1). They helped ___ (2) a lot, and their dad only showed ___ (3) how to use the saw. Now they are very proud of ___ (4).', [['themselves'], ['each other'], ['them'], ['themselves']], 'selbst gebaut; gegenseitig; der Vater zeigt ihnen; stolz auf sich selbst.'],
+    ['A: Did you hurt ___ (1)? B: No, I’m fine. But can you help ___ (2) up? A: Sure. Let’s sit down and relax ___ (3).', [['yourself'], ['me'], ['-']], 'hurt yourself; help me; sit down and relax ohne Pronomen (Strich).'],
+  ], 'Strich „-“, wenn kein Pronomen nötig ist.'),
+  PK([['Was bedeutet „I did it by myself“?', 'Ich habe es allein gemacht, ohne Hilfe.', ['Ich habe es für mich gemacht.', 'Ich habe es neben mir gemacht.', 'Ich habe es mit mir gemacht.'], 'by myself = allein, ohne Hilfe.']], 'by + Reflexivpronomen.'),
+  PT([
+    ['Übersetze: Sie haben sich auf der Party gut amüsiert.', ['They enjoyed themselves at the party.', 'They had a good time at the party.', 'They had fun at the party.', 'They had a great time at the party.', 'They really enjoyed themselves at the party.'], 'sich amüsieren = enjoy oneself oder have a good time.'],
+    ['Übersetze: Wir haben uns seit dem Sommer nicht gesehen.', ["We haven't seen each other since the summer.", 'We have not seen each other since the summer.', "We haven't seen each other since summer."], 'gegenseitig → each other; since → present perfect.'],
+  ], 'Wer tut was mit wem?'),
 ]);
 
 P4('indirekt', [
@@ -1940,6 +2077,13 @@ LP.WISSEN = Object.assign(LP.WISSEN || {}, {
     ['Welches Relativpronomen für Personen, welches für Sachen?', 'who für Personen, which für Sachen, that für beides'],
     ['Wofür steht whose?', 'Besitz: dessen, deren'],
     ['Wann darf man das Relativpronomen weglassen?', 'wenn es Objekt ist (ein neues Subjekt folgt)'],
+    ['Wie hängt man eine Bemerkung an einen ganzen Satz?', 'Komma + which: It rained, which was sad.'],
+  ],
+  reflexiv: [
+    ['Nenne die Reflexivpronomen.', 'myself, yourself, himself, herself, itself, ourselves, yourselves, themselves'],
+    ['Wann steht ein Reflexivpronomen?', 'wenn Subjekt und Objekt dieselbe Person sind (She taught herself.) oder als Verstärkung „selbst“'],
+    ['Was ist der Unterschied zwischen themselves und each other?', 'themselves = sich selbst; each other = einander, gegenseitig'],
+    ['Wie sagt man „Ich fühle mich gut“?', 'I feel good (ohne myself)'],
   ],
   indirekt: [
     ['Was ist backshift?', 'die Zeit rückt in der indirekten Rede eine Stufe in die Vergangenheit'],
@@ -1978,7 +2122,7 @@ LP.WISSEN = Object.assign(LP.WISSEN || {}, {
 LP.CFG = {
   key: 'englisch-lernpfad-7.v1',
   title: 'Englisch-Lernpfad Klasse 7',
-  lead: 'Gymnasium Sachsen-Anhalt. Erst das Fundament aus Klasse 5/6 (Zeiten, Nomen und Pronomen, Modalverben), dann der Doppeljahrgang 7/8: neue Zeitformen, Passiv, if-Sätze, Relativsätze, indirekte Rede, question tags, Gerundium, Landeskunde Großbritannien und Irland und Redemittel. Merkwissen auf Deutsch mit englischen Beispielen; Antworten werden getippt, Kurz- und Langformen (don’t = do not) gelten beide. Nach dem Lösen kann man sich den Satz vorlesen lassen.',
+  lead: 'Gymnasium Sachsen-Anhalt. Erst das Fundament aus Klasse 5/6 (Zeiten, Nomen und Pronomen, Modalverben), dann der Doppeljahrgang 7/8: neue Zeitformen, Passiv, if-Sätze, Relativsätze, Reflexivpronomen, indirekte Rede, question tags, Gerundium, Landeskunde Großbritannien und Irland und Redemittel. Merkwissen auf Deutsch mit englischen Beispielen; Antworten werden getippt, Kurz- und Langformen (don’t = do not) gelten beide. Nach dem Lösen kann man sich den Satz vorlesen lassen.',
   file: 'Englisch-Lernpfad.html',
   sheet: 'Englisch-Arbeitsblatt',
   defMod: 'perfekt',
@@ -2005,7 +2149,8 @@ const LPL = {
     ['Personen, Dinge und Tätigkeiten vergleichen und genauer beschreiben', 'Steigerung der Adjektive (regelmäßig und unregelmäßig), Vergleiche mit than und as … as, Adverbien der Art und Weise und ihre Steigerung', 'adjektive'],
     ['Handlungsperspektiven verstehen und wechseln', 'active und passive voice im simple present, simple past, present perfect, will-future und mit Modalverben; by-agent', 'passiv'],
     ['Bedingungen und hypothetische Situationen ausdrücken', 'conditional I und II, If I were you …', 'conditional'],
-    ['Personen und Dinge näher bestimmen', 'notwendige Relativsätze (defining relative clauses) mit who, which, that, whose; contact clauses', 'relativ'],
+    ['Personen und Dinge näher bestimmen', 'notwendige Relativsätze (defining relative clauses) mit who, which, that, whose; contact clauses; „, which“ als Zusatz zum ganzen Satz', 'relativ'],
+    ['Personen und Sachverhalte genauer bestimmen', 'Reflexivpronomen (myself … themselves), each other; deutsche sich-Verben ohne Pronomen im Englischen', 'reflexiv'],
     ['Aussagen, Fragen und Aufforderungen wiedergeben', 'direkte und indirekte Rede: backshift, Pronomen, Orts- und Zeitangaben, indirekte Fragen, Aufforderungen', 'indirekt'],
     ['Im Gespräch Zustimmung erfragen', 'question tags, Sonderfälle (aren’t I, shall we, will you)', 'tags'],
     ['Vorlieben, Abneigungen und Absichten ausdrücken', 'Gerundium nach Verben, Adjektiven und Präpositionen; to-Infinitiv', 'gerund'],
@@ -2019,7 +2164,7 @@ LP.CFG.quellen = [
     ['Fachlehrplan Englisch Gymnasium, Stand 01.08.2022 (PDF, Lizenz CC BY-SA 3.0)', QE, 'Grundlage für die Schuljahrgänge 5/6 (Fundament) und 7/8: sprachliche Mittel (Grammatik), Kompetenzbereiche und interkulturelle Inhalte. Herausgeber: Ministerium für Bildung Sachsen-Anhalt, LISA.'],
   ] },
   { h: 'Zum Abgleich (keine Texte übernommen)', items: [
-    ['Schulbuch: Green Line 3, Klasse 7 (Klett, ISBN 978-3-12-864031-0)', 'https://www.klett.de/produkt/isbn/978-3-12-864031-0', 'Abgeglichen wurden nur die Kapitelüberschriften (Across Cultures: The British Isles, Unit 1 The weekend workshop, Unit 2 Welcome to Wales, Unit 3 The Emerald Isle, Unit 4 Faces of Britain). Die Zuordnung der Grammatik zu den Units folgt, sobald das Inhaltsverzeichnis vorliegt. Wörter aus dem Buch werden nicht veröffentlicht; die Wortlisten im Vokabeltrainer sind selbst zusammengestellt.'],
+    ['Schulbuch: Green Line 3, Klasse 7 (Klett, ISBN 978-3-12-864031-0)', 'https://www.klett.de/produkt/isbn/978-3-12-864031-0', 'Abgeglichen wurden das Inhaltsverzeichnis (Units 1 bis 4) und die Grammatikthemen der Units 1 und 2. Jedes Modul nennt oben, in welcher Unit das Thema im Buch steht. Nach dem Abgleich neu: das Modul Reflexivpronomen und each other (Unit 2) und „, which“ zum ganzen Satz bei den Relativsätzen (Unit 1); 13 fehlende unregelmäßige Verben aus dem Verbverzeichnis kamen in den Vokabeltrainer. Texte und Wörter aus dem Buch werden nicht veröffentlicht; die Wortlisten im Vokabeltrainer sind selbst zusammengestellt.'],
   ] },
 ];
 LP.CFG.lp = { intro: 'Fachlehrplan Englisch für das Gymnasium in Sachsen-Anhalt (Stand 01.08.2022). Die Tabelle ordnet die sprachlichen Mittel (Grammatik) und die interkulturellen Inhalte den Modulen zu.',
@@ -2030,6 +2175,752 @@ LP.CFG.lp = { intro: 'Fachlehrplan Englisch für das Gymnasium in Sachsen-Anhalt
   notes: '<p class="note">Der Lehrplan nennt für 7/8 außerdem Hör- und Leseverstehen, Sprechen, Schreiben (E-Mail, Blog, Tagebuch, Bericht, Beschreibung, Zusammenfassung), Sprachmittlung sowie Text- und Medienkompetenz. Diese übt man am besten mit echten Texten, Gesprächen und dem Schulbuch; der Lernpfad deckt die sprachlichen Mittel, Redemittel und Landeskunde ab. Wortschatz übt der Vokabeltrainer (Menüpunkt „Vokabeln“) mit eigenen Grundwortlisten von Klasse 3/4 bis 7; Wörter aus dem Schulbuch kann man dort selbst einfügen, sie bleiben im Browser.</p>',
 };
 }
+// Wo steht das Thema im Schulbuch? (nur Überschriften aus dem Inhaltsverzeichnis von Green Line 3)
+{
+const GL = {
+  modal: 'Green Line 3, Unit 1, Station 1: modals and their substitute forms (be able to, be allowed to, have to)',
+  past: 'Green Line 3, Unit 1, Station 2: Wiederholung present perfect und simple past',
+  relativ: 'Green Line 3, Unit 1, Station 3: defining relative clauses, contact clauses, „, which“ zum ganzen Satz',
+  future: 'Green Line 3, Unit 2, Station 1: Wiederholung conditional sentences type 1',
+  conditional: 'Green Line 3, Unit 2, Station 1 und 2: conditional sentences type 1 und 2',
+  reflexiv: 'Green Line 3, Unit 2, Station 3: reflexive pronouns, each other',
+  passiv: 'Green Line 3, Unit 3, Station 1: passive forms',
+  vergangenheit: 'Green Line 3, Unit 3, Station 2: past progressive',
+  adjektive: 'Green Line 3, Unit 3, Station 3: adjectives after certain verbs; Unit 4, Station 1: adverbs of manner, Vergleiche mit Adverbien',
+  uk: 'Green Line 3: Across cultures 1 (The British Isles), Unit 2 (Wales), Unit 3 (Irland), Unit 4 (Faces of Britain)',
+  redemittel: 'Green Line 3: Meinungen äußern und kommentieren (Unit 2), Blogeintrag, Mediation in jeder Unit',
+};
+for (const m of LP.MODS) if (GL[m.id]) m.book = GL[m.id];
+}
+
+</script>
+<script>
+// Beispielsätze für die eingebauten Wörter des Vokabeltrainers (selbst geschrieben).
+// Zeilenformat: englisches Wort genau wie in vokabeln.js | Beispielsatz
+// Eigene Wörter bekommen ihren Satz beim Einfügen: englisch = deutsch | Beispielsatz
+LP.VOKBSP = `
+red | My new bike is red.
+blue | The sky is blue today.
+green | Frogs are often green.
+yellow | Bananas are yellow.
+black | Our cat is black with white paws.
+white | Snow is white.
+brown | My dog has got brown eyes.
+pink | She is wearing a pink T-shirt.
+purple | I'd like the purple pen, please.
+grey / gray | The elephant is big and grey.
+one | I've got one brother.
+two | We have two cats.
+three | Three boys are playing football.
+four | A dog has got four legs.
+five | I have five fingers on each hand.
+six | Six people are sitting at the table.
+seven | There are seven days in a week.
+eight | A spider has got eight legs.
+nine | My little sister is nine years old.
+ten | Count to ten!
+eleven | There are eleven players in a football team.
+twelve | There are twelve months in a year.
+twenty | Twenty pupils are in my class.
+hundred | My grandpa is almost a hundred years old.
+mother / mum | My mum works in a hospital.
+father / dad | My dad likes cooking.
+sister | My sister is older than me.
+brother | My brother plays the guitar.
+grandmother / grandma | My grandma makes the best cakes.
+grandfather / grandpa | Grandpa tells us funny stories.
+family | There are five people in my family.
+aunt | My aunt lives in London.
+uncle | My uncle has got a big dog.
+friend | Tom is my friend.
+baby | The baby is sleeping.
+dog | The dog is barking.
+cat | The cat is sleeping on the sofa.
+horse | She rides her horse every Saturday.
+cow | The cow gives milk.
+pig | The pig is very dirty.
+sheep | There are lots of sheep on the farm.
+bird | A little bird is singing in the tree.
+fish | My fish swims in a big tank.
+mouse | The mouse is afraid of the cat.
+rabbit | My rabbit likes carrots.
+duck | The duck is swimming on the lake.
+hen | The hen lays an egg every day.
+lion | The lion is the king of the animals.
+elephant | An elephant has got big ears.
+monkey | The monkey is eating a banana.
+frog | The frog jumps into the water.
+snake | Be careful, that snake is dangerous!
+head | I've got a hat on my head.
+eye | Close your eyes!
+ear | Rabbits have got long ears.
+nose | My nose is cold.
+mouth | Open your mouth, please.
+hand | Put up your hand.
+arm | He broke his arm.
+leg | My leg hurts.
+foot | I've got a big blister on my foot.
+hair | She has got long brown hair.
+tooth | I lost a tooth yesterday.
+face | Wash your face!
+knee | I fell and hurt my knee.
+trousers | These trousers are too long.
+skirt | She is wearing a blue skirt.
+dress | That's a beautiful dress.
+shoes | Take off your shoes, please.
+socks | My socks are wet.
+jacket | Put on your jacket, it's cold.
+hat | Grandpa always wears a hat.
+cap | I've got a red baseball cap.
+jumper / pullover | This jumper is warm.
+shirt | Dad is wearing a white shirt.
+scarf | It's cold, take your scarf.
+apple | An apple a day keeps the doctor away.
+banana | I have a banana for my break.
+bread | We need some bread from the baker's.
+milk | Would you like some milk?
+water | Can I have a glass of water, please?
+egg | I have an egg for breakfast.
+cheese | I like cheese sandwiches.
+cake | Mum made a chocolate cake.
+juice | I'd like an orange juice, please.
+tea | My grandma drinks tea with milk.
+pear | This pear is very sweet.
+strawberry | Strawberries are my favourite fruit.
+potato | We have potatoes with fish.
+carrot | Rabbits love carrots.
+chocolate | Do you like chocolate?
+ice cream | Let's have an ice cream!
+school | I go to school by bus.
+teacher | Our teacher is very nice.
+pencil | Can I borrow your pencil?
+pen | Write it with a blue pen.
+rubber / eraser | I need a rubber, I made a mistake.
+ruler | Draw a line with your ruler.
+book | Open your books at page ten.
+schoolbag | My schoolbag is very heavy.
+chair | Sit down on your chair.
+board | The teacher writes on the board.
+classroom | Our classroom is on the first floor.
+glue | I need some glue for my picture.
+house | We live in a small house.
+door | Close the door, please.
+window | Open the window, it's hot.
+kitchen | Mum is cooking in the kitchen.
+bathroom | The bathroom is upstairs.
+bedroom | My bedroom is small but nice.
+living room | We watch TV in the living room.
+bed | It's late, go to bed!
+table | The books are on the table.
+garden | We play in the garden.
+room | This is my room.
+lamp | Switch on the lamp, please.
+sun | The sun is shining.
+rain | I don't like rain.
+snow | Let's build a snowman in the snow.
+wind | The wind is very strong today.
+cloud | There isn't a cloud in the sky.
+hot | It's very hot in summer.
+cold | It's cold outside.
+warm | The water is warm.
+spring | Flowers grow in spring.
+summer | We go to the beach in summer.
+autumn | Leaves fall in autumn.
+winter | It often snows in winter.
+day | Have a nice day!
+night | Owls fly at night.
+morning | I get up at seven in the morning.
+evening | We have dinner in the evening.
+(to) run | Run, the bus is coming!
+(to) jump | Can you jump over the box?
+(to) swim | Fish can swim.
+(to) sing | Let's sing a song.
+(to) dance | My sister loves to dance.
+(to) play | We play football after school.
+(to) read | I read a book every evening.
+(to) write | Write your name here.
+(to) eat | We eat lunch at twelve.
+(to) drink | Drink some water.
+(to) sleep | The baby sleeps a lot.
+(to) see | I can see a bird.
+(to) like | I like pizza.
+(to) open | Open the door, please.
+(to) close | Close your books.
+(to) listen | Listen to the CD.
+name | What's your name?
+age | At your age I was already at school.
+birthday | When is your birthday?
+boy | The boy next to me is called Ben.
+girl | The girl with the red hair is my friend.
+pet | Have you got a pet?
+parents | My parents are at work.
+child | She is an only child.
+children | The children are playing outside.
+twin | Lucy has got a twin sister.
+neighbour | Our neighbour has got a big garden.
+address | What's your address?
+(to) live | I live in Magdeburg.
+best friend | Emma is my best friend.
+lesson | Our first lesson is maths.
+break | Let's play football in the break.
+homework | I do my homework after lunch.
+timetable | Let's look at the timetable.
+subject | My favourite subject is English.
+maths | We have maths on Monday.
+art | In art we paint pictures.
+PE | We play basketball in PE.
+exercise book | Write the words in your exercise book.
+dictionary | Look up the word in a dictionary.
+word | What does this word mean?
+sentence | Read the first sentence.
+page | Turn to page twelve.
+mistake | Sorry, I made a mistake.
+(to) learn | We learn English at school.
+(to) explain | Can you explain the rule again?
+(to) ask | Can I ask a question?
+(to) answer | Please answer my question.
+(to) understand | I don't understand this word.
+(to) forget | Don't forget your homework!
+(to) start / (to) begin | School starts at eight.
+(to) get up | I get up at half past six.
+(to) wake up | I usually wake up early.
+(to) have breakfast | We have breakfast at seven.
+breakfast | I have cereal for breakfast.
+lunch | We have lunch at school.
+dinner | What's for dinner?
+(to) get dressed | Get dressed quickly, we're late!
+(to) go to bed | I go to bed at nine.
+(to) watch TV | We watch TV after dinner.
+(to) tidy up | Please tidy up your room.
+always | I always walk to school.
+usually | I usually have toast for breakfast.
+often | We often go swimming.
+sometimes | Sometimes I'm late.
+never | I never drink coffee.
+early | I get up early on school days.
+late | Sorry, I'm late.
+half | It's half past three.
+Monday | We have PE on Monday.
+Tuesday | On Tuesday I have football training.
+Wednesday | Wednesday is in the middle of the week.
+Thursday | My piano lesson is on Thursday.
+Friday | On Friday we have a test.
+Saturday | On Saturday I sleep long.
+Sunday | We visit grandma on Sunday.
+January | It's often cold in January.
+February | February is the shortest month.
+March | Spring starts in March.
+April | My birthday is in April.
+June | The summer holidays start in June or July.
+July | July is usually hot.
+August | We go on holiday in August.
+September | School starts again in September.
+October | Halloween is in October.
+December | Christmas is in December.
+week | I have English five times a week.
+month | My cousin visits us every month.
+year | There are 365 days in a year.
+weekend | What are you doing at the weekend?
+today | Today is Monday.
+tomorrow | See you tomorrow!
+yesterday | Yesterday it rained all day.
+town | I live in a small town.
+city | London is a big city.
+street | I live in Church Street.
+shop | The shop opens at nine.
+station | The train leaves the station at ten.
+bus stop | Wait for me at the bus stop.
+church | There's an old church in our village.
+library | I borrow books from the library.
+hospital | My mum works at the hospital.
+post office | I need stamps from the post office.
+swimming pool | Let's go to the swimming pool.
+cinema | We saw a great film at the cinema.
+market | We buy vegetables at the market.
+bridge | Walk over the bridge.
+left | Turn left at the church.
+right | The station is on the right.
+straight on | Go straight on to the bridge.
+(to) turn | Turn right at the traffic lights.
+money | I haven't got enough money.
+price | What's the price of this T-shirt?
+(to) buy | I want to buy a new phone.
+(to) sell | They sell fresh bread here.
+(to) pay | Can I pay by card?
+(to) cost | How much does it cost?
+cheap | This shirt is cheap.
+expensive | That bike is too expensive.
+bottle | A bottle of water, please.
+glass | Can I have a glass of milk?
+cup | Would you like a cup of tea?
+plate | Put the cake on a plate.
+knife | Cut the bread with a knife.
+fork | Eat your spaghetti with a fork.
+spoon | I need a spoon for my soup.
+meat | I don't eat meat.
+vegetables | Vegetables are healthy.
+fruit | Eat more fruit!
+rice | We have chicken with rice.
+sugar | Do you take sugar in your tea?
+hungry | I'm hungry. What's for lunch?
+thirsty | I'm thirsty. Can I have some water?
+delicious | This pizza is delicious!
+free time | What do you do in your free time?
+football | We play football in the park.
+team | Our team won the match.
+bike | I ride my bike to school.
+(to) ride a bike | Can you ride a bike?
+(to) ride | She rides her horse every day.
+(to) paint | I like to paint pictures of animals.
+(to) draw | Can you draw a cat?
+(to) collect | My brother collects stamps.
+(to) meet | Let's meet at the cinema.
+(to) visit | We visit our grandparents at Easter.
+(to) phone / (to) call | Call me later!
+club | I'm in a chess club.
+game | Let's play a game.
+song | This is my favourite song.
+piano | She plays the piano very well.
+(to) practise | I practise the guitar every day.
+(to) win | I hope we win the match.
+(to) lose | Our team didn't want to lose.
+big | That's a big dog!
+small / little | They live in a small flat.
+tall | My brother is very tall.
+short | The film is short.
+long | The Thames is a long river.
+new | I've got new shoes.
+old | This castle is very old.
+young | My aunt is still young.
+happy | I'm happy today.
+sad | Why are you sad?
+nice | Have a nice weekend!
+funny | That joke is really funny.
+boring | The film was boring.
+interesting | This book is very interesting.
+easy | The test was easy.
+difficult | Maths is difficult for me.
+fast | Cheetahs are very fast.
+slow | Snails are slow.
+loud | The music is too loud.
+quiet | Be quiet, please!
+clean | My room is clean now.
+dirty | Your shoes are dirty.
+tired | I'm tired. I want to sleep.
+angry | Dad was angry with me.
+great | That's a great idea!
+terrible | The weather was terrible.
+who | Who is that boy?
+what | What's your favourite colour?
+where | Where do you live?
+when | When does the film start?
+why | Why are you late?
+how | How are you?
+how much | How much is the ticket?
+how many | How many brothers have you got?
+because | I'm tired because I went to bed late.
+but | I like cats, but I don't like dogs.
+or | Tea or coffee?
+with | I go to school with my friend.
+without | I can't live without music.
+together | Let's do it together.
+again | Can you say that again, please?
+here | Come here, please!
+there | Put the bag over there.
+now | I have to go now.
+then | First we eat, then we play.
+also / too | I like pizza too.
+very | It's very cold today.
+only | I've only got two euros.
+please | A glass of water, please.
+thank you / thanks | Thank you for the present!
+holidays | Where are you going for your holidays?
+trip | Our class went on a trip to Berlin.
+journey | The journey to Scotland took ten hours.
+(to) travel | I'd like to travel around the world.
+suitcase | My suitcase is too heavy.
+ticket | Have you got your train ticket?
+passport | Don't forget your passport!
+map | Let's look at the map.
+plane | We went to London by plane.
+airport | The airport is far from the city.
+train | The train is late again.
+ship | The ship sails to Ireland.
+ferry | We took the ferry to Dublin.
+(to) fly | Birds can fly.
+(to) arrive | When does the train arrive?
+(to) leave | The bus leaves at eight.
+(to) stay | We stayed in a hotel.
+campsite | Our campsite was near the beach.
+tent | We slept in a tent.
+beach | Let's go to the beach.
+sea | The sea was cold.
+coast | We drove along the coast.
+island | Ireland is an island.
+abroad | Have you ever been abroad?
+luggage | Your luggage is very heavy.
+(to) pack | I have to pack my suitcase.
+(to) train | We train twice a week.
+coach | Our coach is very strict.
+player | He is the best player in the team.
+goal | What a great goal!
+(to) score a goal | She scored a goal in the last minute.
+race | Who won the race?
+competition | I won a painting competition.
+(to) climb | Let's climb that tree.
+fit | I go jogging to stay fit.
+healthy | Fruit is healthy.
+ill / sick | I'm ill, I can't go to school.
+pain | I've got a pain in my leg.
+headache | I've got a headache.
+(to) have a cold | I have a cold and can't stop sneezing.
+(to) hurt | My foot hurts.
+doctor | You should go to the doctor.
+medicine | Take this medicine three times a day.
+(to) feel | I feel much better today.
+blood | There was blood on his knee.
+(to) break | Be careful, don't break the glass!
+accident | There was an accident on the motorway.
+weather | What's the weather like today?
+sunny | It's sunny and warm.
+rainy | It's a rainy day.
+cloudy | It's cloudy, but it isn't raining.
+windy | It's very windy at the coast.
+foggy | It's foggy this morning.
+storm | The storm blew down a tree.
+temperature | The temperature is 25 degrees.
+sky | The sky is grey today.
+forest / wood | We went for a walk in the forest.
+tree | There's a big tree in our garden.
+flower | What a beautiful flower!
+grass | The grass is wet.
+river | The river flows through the city.
+lake | We swam in the lake.
+mountain | Snowdon is the highest mountain in Wales.
+hill | Our house is on a hill.
+field | The cows are in the field.
+farm | My uncle has got a farm.
+village | My grandparents live in a small village.
+country | Wales is a small country.
+countryside | I like walking in the countryside.
+fox | A fox ran across the road.
+deer | We saw a deer in the forest.
+owl | Owls hunt at night.
+bee | A bee stung me.
+butterfly | Look at that beautiful butterfly!
+spider | I'm afraid of spiders.
+squirrel | The squirrel is hiding nuts.
+hedgehog | A hedgehog lives in our garden.
+wolf | The wolf howled at the moon.
+bear | Bears like honey.
+dolphin | Dolphins are very clever.
+whale | The whale is the biggest animal in the sea.
+(to) feed | Don't feed the animals!
+cage | The bird is in a cage.
+party | Are you coming to my party?
+(to) celebrate | We celebrated her birthday.
+present / gift | Thank you for the present!
+(to) invite | I want to invite all my friends.
+invitation | Thanks for the invitation.
+guest | We have guests tonight.
+Christmas | Merry Christmas!
+Easter | We look for eggs at Easter.
+New Year's Eve | We watch fireworks on New Year's Eve.
+candle | Blow out the candles on your cake!
+(to) wish | I wish you a happy birthday!
+costume | She wore a witch costume.
+festival | There's a music festival in our town.
+(to) decorate | Let's decorate the Christmas tree.
+surprise | Surprise! Happy birthday!
+job | My dad has got a new job.
+(to) work | My mum works in an office.
+police officer | The police officer helped the old man.
+nurse | The nurse looks after the patients.
+farmer | The farmer feeds the cows.
+cook | The cook makes great soup.
+shop assistant | The shop assistant was very helpful.
+engineer | My aunt is an engineer.
+firefighter | The firefighters put out the fire.
+office | Dad works in an office.
+factory | They make cars in this factory.
+(to) earn | She earns a lot of money.
+scientist | The scientist works in a lab.
+vet | We took our dog to the vet.
+(to) bring | Bring your swimming things.
+(to) carry | Can you carry this bag for me?
+(to) wear | I wear a uniform at school.
+(to) find | I can't find my keys.
+(to) look for | I'm looking for my phone.
+(to) show | Can you show me the way?
+(to) tell | Tell me a story!
+(to) say | What did you say?
+(to) think | I think it's a good idea.
+(to) know | I don't know the answer.
+(to) hope | I hope you're well.
+(to) try | Try again!
+(to) help | Can you help me?
+(to) need | I need a new pen.
+(to) want | I want an ice cream.
+(to) hear | Can you hear me?
+(to) send | I'll send you a message.
+(to) catch | Catch the ball!
+(to) throw | Throw the ball to me!
+(to) fall | Be careful, don't fall!
+(to) build | They're building a new school.
+(to) hide | The cat is hiding under the bed.
+(to) laugh | We laughed a lot.
+(to) cry | The baby is crying.
+(to) shout | Don't shout at me!
+(to) wait | Wait for me!
+(to) choose | You can choose a cake.
+(to) decide | I can't decide.
+(to) remember | Do you remember his name?
+dangerous | Swimming in the river is dangerous.
+safe | Is it safe to swim here?
+sure | Are you sure?
+famous | She is a famous singer.
+strange | That's a strange noise.
+strong | He is very strong.
+weak | I felt weak after my illness.
+rich | They are very rich.
+poor | Many people in the world are poor.
+empty | The bottle is empty.
+full | The bus is full.
+heavy | This box is heavy.
+dark | It gets dark early in winter.
+beautiful | What a beautiful view!
+ugly | That's an ugly building.
+careful | Be careful!
+brave | The firefighter was very brave.
+proud | I'm proud of you.
+friendly | The people here are very friendly.
+polite | Always be polite to the teachers.
+rude | It's rude to talk with your mouth full.
+important | This is very important.
+different | My sister and I are very different.
+ready | Are you ready?
+suddenly | Suddenly the lights went out.
+finally | Finally we arrived.
+almost | It's almost ten o'clock.
+already | I've already done my homework.
+still | Are you still hungry?
+soon | See you soon!
+later | I'll call you later.
+once | I've been to London once.
+twice | I brush my teeth twice a day.
+every day | I walk the dog every day.
+at the weekend | At the weekend I play football.
+in the afternoon | I do my homework in the afternoon.
+last week | Last week we had a test.
+next year | Next year I'll be thirteen.
+at first | At first I didn't like it.
+in the end | In the end everything was fine.
+by the way | By the way, where's Tom?
+of course | Of course you can come!
+at home | I'm at home.
+on time | Please be on time.
+What's the matter? | What's the matter? You look sad.
+workshop | I'm going to a drama workshop at the weekend.
+course | She's doing a cooking course.
+(to) take part (in) | Thirty pupils took part in the competition.
+(to) join | Why don't you join our football club?
+member | I'm a member of the school choir.
+(to) organise / (to) organize | Our class organised a cake sale.
+event | The concert was the biggest event of the year.
+skill | Cooking is a useful skill.
+talent | He's got a real talent for music.
+(to) improve | I want to improve my English.
+(to) create | The pupils created a website.
+(to) design | She designed her own T-shirt.
+photography | I'm interested in photography.
+stage | The band is on the stage.
+audience | The audience clapped loudly.
+(to) perform | We're performing a play at the end of term.
+performance | The performance starts at seven.
+(to) rehearse | We rehearse every Tuesday afternoon.
+instrument | Do you play an instrument?
+(to) record | Let's record our song on the phone.
+volunteer | Volunteers clean the park every spring.
+experience | The trip was a great experience.
+(to) be interested in | I'm interested in history.
+(to) be good at | She's good at drawing.
+landscape | The landscape in Wales is wonderful.
+valley | The village lies in a green valley.
+cliff | Don't go too close to the edge of the cliff!
+castle | We visited an old castle.
+waterfall | The waterfall is twenty metres high.
+path | Follow the path to the lake.
+(to) hike | We hiked up the mountain.
+national park | Snowdonia is a national park in Wales.
+peak | We could see the peak of the mountain.
+rock | The children climbed on the rocks.
+cave | We explored a dark cave.
+stream | A little stream runs through the garden.
+wildlife | You can see a lot of wildlife here.
+environment | We must protect the environment.
+(to) protect | Sun cream protects your skin.
+(to) pollute | Cars pollute the air.
+pollution | Air pollution is a big problem in cities.
+rubbish | Put your rubbish in the bin.
+(to) recycle | We recycle paper and glass.
+nature | I love being out in nature.
+view | What a great view from the top!
+coal | People used to burn coal to heat their homes.
+mine | The miners worked deep down in the mine.
+dragon | There's a red dragon on the Welsh flag.
+flag | The Irish flag is green, white and orange.
+language | How many languages do you speak?
+bilingual | Road signs in Wales are bilingual.
+sign | The sign says "No swimming".
+local | We buy vegetables from a local farm.
+century | The castle was built in the 13th century.
+past | In the past, people didn't have phones.
+future | What do you want to be in the future?
+king | The king lived in a big castle.
+queen | The queen waved to the people.
+war | Many people died in the war.
+peace | Everybody wants to live in peace.
+(to) fight | The two boys started to fight.
+soldier | The soldiers marched through the town.
+(to) emigrate | Many Irish people emigrated to America.
+famine | During the famine, many people had nothing to eat.
+poverty | Many families lived in poverty.
+legend | There's a legend about a dragon.
+saint | St Patrick is the saint of Ireland.
+monk | The monks lived on a small island.
+ruin | We explored the ruins of an old abbey.
+(to) explore | Let's explore the old town.
+sight | Big Ben is a famous sight in London.
+guided tour | We went on a guided tour of the castle.
+harbour | The boats are in the harbour.
+border | We crossed the border into Scotland.
+capital | Cardiff is the capital of Wales.
+population | Ireland has a population of about five million.
+independent | Ireland became independent in 1922.
+tradition | Bonfire Night is a British tradition.
+traditional | We had a traditional Irish breakfast.
+luck | Good luck in your test!
+the United Kingdom | The United Kingdom has four parts.
+Great Britain | England, Scotland and Wales are on the island of Great Britain.
+Scotland | Edinburgh is the capital of Scotland.
+Northern Ireland | Belfast is in Northern Ireland.
+Ireland | Dublin is the capital of Ireland.
+Welsh | Many children in Wales learn Welsh at school.
+Scottish | He has got a Scottish accent.
+Irish | We listened to Irish music.
+British | Fish and chips is a British dish.
+society | Everybody is important in our society.
+culture | I want to learn more about Irish culture.
+community | Our community helps old people.
+government | The government made a new law.
+parliament | The Welsh parliament is in Cardiff.
+(to) vote | You can vote when you're 18.
+election | There's an election next year.
+law | It's against the law.
+(to) respect | You should respect other people's opinions.
+(to) accept | Please accept my apology.
+prejudice | We must fight against prejudice.
+religion | People of different religions live here.
+(to) be proud of | I'm proud of my team.
+background | My friends come from different backgrounds.
+immigrant | Her grandparents were immigrants from India.
+(to) belong (to) | This bag belongs to Tom.
+picture | Look at the picture.
+(to) take a photo | Can you take a photo of us?
+screen | Don't sit too close to the screen.
+advert / advertisement | I saw an advert for a new phone.
+poster | We made a poster about Wales.
+headline | Read the headline first.
+article | I read an interesting article about dolphins.
+news | Did you hear the news?
+newspaper | My grandpa reads the newspaper every morning.
+magazine | She bought a music magazine.
+(to) post | He posted a photo of his dog.
+(to) share | Let's share the pizza.
+(to) download | You can download the app for free.
+message | I got a message from Lucy.
+(to) influence | Adverts influence what we buy.
+(to) describe | Describe the picture.
+foreground | In the foreground you can see a boy.
+in the background | In the background there's a castle.
+fake | That photo is fake.
+true | Is that story true?
+(to) believe | I don't believe you.
+opinion | What's your opinion?
+host family | My host family lives near Dublin.
+exchange | I'm going on an exchange to England.
+exchange student | We've got an exchange student from France.
+(to) get on (well) with | I get on well with my sister.
+(to) introduce | Let me introduce my friend Ben.
+(to) miss | I miss my friends.
+(to) be homesick | On the first night I was homesick.
+rule | You have to follow the rules.
+(to) be allowed to | We aren't allowed to use phones in class.
+(to) have to | I have to tidy my room.
+housework | I help with the housework.
+(to) do the washing-up | It's my turn to do the washing-up.
+(to) do the shopping | Dad does the shopping on Saturday.
+(to) borrow | Can I borrow your ruler?
+(to) lend | Can you lend me five pounds?
+(to) offer | She offered me a cup of tea.
+(to) apologise / (to) apologize | I want to apologise for being late.
+(to) thank | I'd like to thank you for your help.
+misunderstanding | Sorry, that was a misunderstanding.
+manners | It's good manners to say please.
+custom | It's a custom to eat turkey at Christmas.
+meal | We have three meals a day.
+(to) taste | This soup tastes great.
+in my opinion | In my opinion, the book is better than the film.
+I agree | I agree with you.
+I disagree | I'm sorry, but I disagree.
+on the one hand | On the one hand, cities are exciting.
+on the other hand | On the other hand, they're very noisy.
+(to) argue | My brother and I often argue.
+reason | What's the reason for that?
+advantage | One advantage of the countryside is the fresh air.
+disadvantage | A disadvantage is that there are few buses.
+(to) suggest | I suggest we take the bus.
+suggestion | That's a good suggestion.
+(to) compare | Compare the two pictures.
+(to) prefer | I prefer tea to coffee.
+What do you mean? | What do you mean? I don't understand.
+(to) recommend | I can recommend this book.
+(to) complain | My grandpa always complains about the weather.
+(to) achieve | You can achieve a lot if you work hard.
+(to) avoid | Avoid the city centre at rush hour.
+(to) depend on | It depends on the weather.
+(to) develop | Scientists developed a new medicine.
+(to) discover | They discovered an old coin in the garden.
+(to) disappear | My keys have disappeared.
+(to) happen | What happened?
+(to) invent | Who invented the telephone?
+(to) notice | Did you notice anything strange?
+(to) realise / (to) realize | I didn't realise it was so late.
+(to) refuse | He refused to help me.
+(to) solve | Can you solve this problem?
+(to) succeed | If you try hard, you'll succeed.
+(to) surprise | Her answer surprised me.
+(to) warn | I warned you!
+(to) worry | Don't worry, everything will be fine.
+(to) manage | I managed to finish my homework.
+ancient | We visited an ancient Celtic fort.
+awful | The weather was awful.
+brilliant | That's a brilliant idea!
+confident | She's very confident.
+disappointed | I was disappointed with my mark.
+embarrassed | I was so embarrassed when I fell.
+excited | I'm excited about the trip.
+exhausted | After the hike we were exhausted.
+nervous | I'm nervous before tests.
+relaxed | On holiday I feel relaxed.
+unfair | That's unfair!
+unusual | It's unusual to see snow in May.
+wonderful | We had a wonderful time.
+probably | It will probably rain tomorrow.
+especially | I love fruit, especially apples.
+at least | Drink at least two litres of water a day.
+instead | We didn't take the bus. We walked instead.
+`;
 
 </script>
 <script>
@@ -2038,6 +2929,7 @@ LP.CFG.lp = { intro: 'Fachlehrplan Englisch für das Gymnasium in Sachsen-Anhalt
 // als „Eigene Wörter“ einfügen; sie bleiben nur im Browser (localStorage) und kommen nie in diese Datei.
 // Zeilenformat: englisch | deutsch. „ / “ trennt englische Varianten, „;“ deutsche Bedeutungen,
 // (…) ist ein Wortteil, der fehlen darf, […] ein Hinweis, der nur angezeigt wird.
+// Beispielsätze zu den Wörtern stehen in vokbsp.js (LP.VOKBSP), eigene Wörter bringen ihren Satz als dritte Spalte mit.
 {
 const L = LP;
 const VOK = {
@@ -2822,7 +3714,14 @@ wear | wore | worn | tragen [Kleidung]
 win | won | won | gewinnen
 break | broke | broken | brechen
 drive | drove | driven | fahren [Auto]
-teach | taught | taught | unterrichten; lehren`,
+teach | taught | taught | unterrichten; lehren
+cost | cost | cost | kosten
+cut | cut | cut | schneiden
+show | showed | shown | zeigen
+ring | rang | rung | klingeln; läuten
+feed | fed | fed | füttern
+fight | fought | fought | kämpfen; (sich) streiten
+dream | dreamt / dreamed | dreamt / dreamed | träumen`,
   7: `become | became | become | werden
 bite | bit | bitten | beißen
 blow | blew | blown | blasen; wehen
@@ -2854,7 +3753,13 @@ steal | stole | stolen | stehlen
 understand | understood | understood | verstehen
 wake | woke | woken | aufwachen; wecken
 forgive | forgave | forgiven | vergeben; verzeihen
-freeze | froze | frozen | frieren; gefrieren`,
+freeze | froze | frozen | frieren; gefrieren
+beat | beat | beaten | schlagen; besiegen
+bet | bet | bet | wetten
+deal | dealt | dealt | sich befassen (mit); umgehen (mit) [deal with]
+fit | fit / fitted | fit / fitted | passen
+smell | smelt / smelled | smelt / smelled | riechen; duften
+spell | spelt / spelled | spelt / spelled | buchstabieren`,
 };
 const GR = [['gs', 'Klasse 3/4'], ['5', 'Klasse 5'], ['6', 'Klasse 6'], ['7', 'Klasse 7'], ['own', 'Eigene Wörter']];
 const GN = Object.fromEntries(GR);
@@ -2900,18 +3805,22 @@ const deV = w => w._de || (w._de = uniq(deAlt(w).flatMap(expand).map(nDe)));
 const lev = (a, b) => { const d = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t; } } return d[b.length]; };
 const near = (x, ts) => { const xs = x.replace(/ /g, ''); return ts.some(t => { const s = t.replace(/ /g, ''); return s.length >= 4 && lev(xs, s) <= (s.length >= 10 ? 2 : 1); }); };
 
+// Beispielsätze: englisches Wort → Satz
+const BSP = new Map();
+for (const l of String(LP.VOKBSP || '').split('\n')) { const i = l.indexOf(' | '); if (i > 0) BSP.set(l.slice(0, i).trim(), l.slice(i + 3).trim()); }
+
 let W = [], enIdx, deIdx;
 function build() {
   W = [];
   for (const [g, topics] of Object.entries(VOK)) for (const [topic, txt] of topics) for (const line of txt.split('\n')) {
     const p = line.split('|').map(s => s.trim());
-    if (p.length >= 2 && p[0] && p[1]) W.push({ id: g + ':' + p[0] + '=' + p[1].split(';')[0], g, topic, en: p[0], de: p[1], kind: 'w' });
+    if (p.length >= 2 && p[0] && p[1]) W.push({ id: g + ':' + p[0] + '=' + p[1].split(';')[0], g, topic, en: p[0], de: p[1], ex: BSP.get(p[0]) || p[2] || '', kind: 'w' });
   }
   for (const [g, txt] of Object.entries(IRR)) for (const line of txt.split('\n')) {
     const p = line.split('|').map(s => s.trim());
     if (p.length === 4) W.push({ id: 'v:' + p[0], g, topic: 'Unregelmäßige Verben', en: p.slice(0, 3).join(' – '), de: p[3], kind: 'v', slots: p.slice(0, 3).map(s => s.split(/\s*\/\s*/).map(t => t.toLowerCase())) });
   }
-  V.own.forEach(o => W.push({ id: 'o:' + o.en + '=' + o.de, g: 'own', topic: o.topic || 'Eigene Wörter', en: o.en, de: o.de, kind: 'w' }));
+  V.own.forEach(o => W.push({ id: 'o:' + o.en + '=' + o.de, g: 'own', topic: o.topic || 'Eigene Wörter', en: o.en, de: o.de, ex: o.ex || '', kind: 'w' }));
   // Gleichbedeutende Wörter gelten auch (groß → big oder tall)
   enIdx = new Map(); deIdx = new Map();
   const add = (m, k, v) => { if (!m.has(k)) m.set(k, new Set()); m.get(k).add(v); };
@@ -3013,6 +3922,45 @@ const enSay = w => (w.kind === 'v' ? w.slots.map(a => a[0]).join(', ') : clean(e
 const solTxt = it => (it.dir === 'ed' ? it.w.de : it.w.en);
 const firstOf = it => (it.dir === 'v' ? it.w.slots.map(a => a[0]) : [it.dir === 'ed' ? clean(deAlt(it.w)[0]).trim().replace(/^(der|die|das) /i, '') : expand(enAlt(it.w)[0]).pop().trim().replace(/^to /, '')]);
 const helpTxt = it => firstOf(it).map(s => s.split(' ').map(p => p[0] + ' _'.repeat(Math.max(0, p.length - 1))).join('   ')).join('  –  ');
+// Beispielsatz mit hervorgehobenem Wort (gap: Wort durch Lücke ersetzen; null, wenn das Wort im Satz nicht zu finden ist)
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// Suchmuster je Wort: Formen von be, unregelmäßige Formen aus IRR, sonst Wortstamm mit Endung; * steht für eingeschobene Wörter (sb, sth, …)
+let IRRF = null;
+const irrForms = t => {
+  if (!IRRF) { IRRF = new Map(); for (const txt of Object.values(IRR)) for (const l of txt.split('\n')) { const p = l.split('|').map(x => x.trim()); if (p.length === 4) { const f = uniq(p.slice(0, 3).flatMap(x => x.split(/\s*\/\s*/)).map(x => x.toLowerCase())); IRRF.set(f[0], f); } } }
+  return IRRF.get(t.toLowerCase()) || [];
+};
+const wordRe = t => {
+  const tl = t.toLowerCase();
+  if (tl === 'be') return "(?:\\b(?:be|am|is|are|was|were|been|being|isn't|aren't|wasn't|weren't)\\b|'(?:m|s|re)\\b)";
+  if (tl === 'not') return "(?:\\bnot\\b|\\b\\w*n't\\b)";
+  const stem = t.length > 3 ? t.replace(/(e|y)$/, '') : t;
+  return '\\b(?:' + [...irrForms(t).map(reEsc), reEsc(stem) + '[a-z]*'].join('|') + ')\\b';
+};
+const FILL = n => `((?:\\s+[\\w'’,]+){0,${n}}?\\s+)`;
+function exMark(w, gap) {
+  const s = w.ex; if (!s) return null;
+  const heads = uniq(enAlt(w).flatMap(expand).map(x => clean(x).replace(/\b(sb|sth|oneself|one's)\b|\.\.\.|…/g, ' * ').replace(/[\/?!.,]/g, ' ').replace(/^\s*to\s+/, '').replace(/\s+/g, ' ').replace(/^(\* )+|( \*)+$/g, '').trim())).flatMap(h => (/^be \S/.test(h) ? [h, h.slice(3)] : [h])).filter(h => h && h !== '*').sort((a, b) => b.length - a.length);
+  for (const h of heads) {
+    const tk = h.split(' ').reduce((a, t) => (t === '*' && a[a.length - 1] === '*' ? a : [...a, t]), []);
+    const kinds = []; let re = '', nw = 0;
+    tk.forEach((t, i) => {
+      if (t === '*') return;
+      if (nw++) { re += tk[i - 1] === '*' ? FILL(8) : nw === 2 ? FILL(3) : '(\\s+)'; kinds.push(0); }
+      re += '(' + wordRe(t) + ')'; kinds.push(1);
+    });
+    const m = s.match(new RegExp(re, 'i')); if (!m) continue;
+    // Abschnitte: 1 = Wort der Vokabel, 0 = Zwischenraum oder eingeschobene Wörter; reine Leerzeichen zwischen zwei Vokabelwörtern gehören zur Vokabel
+    const seg = kinds.map((k, i) => ({ k, t: m[i + 1] || '' }));
+    seg.forEach((x, i) => { if (!x.k && /^\s+$/.test(x.t) && seg[i - 1] && seg[i - 1].k && seg[i + 1] && seg[i + 1].k) x.k = 1; });
+    let html = '', run = '';
+    const flush = () => { if (run) html += gap ? '<span class="gap">______</span>' : '<b>' + esc(run) + '</b>'; run = ''; };
+    for (const x of seg) { if (x.k) run += x.t; else { flush(); html += esc(x.t); } }
+    flush();
+    return esc(s.slice(0, m.index)) + html + esc(s.slice(m.index + m[0].length));
+  }
+  return gap ? null : esc(s);
+}
 let ses = { c: 0, a: 0, run: 0, best: 0 }, cur = null, st = {};
 
 function viewVok(main) {
@@ -3028,8 +3976,8 @@ function viewVok(main) {
       <div id="vk-card"></div>
       <div id="vk-stat"></div>
       <details class="vk-own"${V.own.length ? '' : ' open'}><summary><b>Eigene Wörter</b> (z. B. aus dem Schulbuch): <span id="vk-on">${V.own.length}</span></summary>
-        <p class="note">Eine Zeile je Wort: <code>englisch = deutsch</code> (auch mit Tabulator oder | getrennt, also direkt aus einer Tabelle kopierbar). Mehrere deutsche Bedeutungen mit „;“ trennen. Eine Zeile <code># Unit 1</code> setzt eine Überschrift für die folgenden Wörter. Die Wörter bleiben nur in diesem Browser und werden nirgends hochgeladen.</p>
-        <textarea id="vk-ta" rows="6" spellcheck="false" placeholder="# Unit 1&#10;workshop = der Workshop&#10;(to) rehearse = proben"></textarea>
+        <p class="note">Eine Zeile je Wort: <code>englisch = deutsch</code> (auch mit Tabulator oder | getrennt, also direkt aus einer Tabelle kopierbar). Mehrere deutsche Bedeutungen mit „;“ trennen. Ein Beispielsatz kommt dahinter: <code>englisch = deutsch | Beispielsatz</code>. Eine Zeile <code># Unit 1</code> setzt eine Überschrift für die folgenden Wörter. Die Wörter bleiben nur in diesem Browser und werden nirgends hochgeladen.</p>
+        <textarea id="vk-ta" rows="6" spellcheck="false" placeholder="# Unit 1&#10;workshop = der Workshop | We had a great workshop.&#10;(to) rehearse = proben"></textarea>
         <div class="btns"><button class="b pri" id="vk-add">Wörter übernehmen</button><label class="b vk-file">Textdatei laden<input type="file" id="vk-fi" accept=".txt,.csv,.tsv,text/plain" hidden></label><button class="b" id="vk-del">Eigene Wörter löschen</button></div>
         <p class="note" id="vk-om"></p>
       </details>
@@ -3040,19 +3988,20 @@ function viewVok(main) {
   main.querySelectorAll('[data-g]').forEach(c => c.onchange = () => { V.gr[c.dataset.g] = c.checked ? 1 : 0; set(); });
   const om = main.querySelector('#vk-om');
   const addTxt = txt => {
-    let topic = '', n = 0, skip = 0;
+    let topic = '', n = 0, nx = 0, skip = 0;
     for (let line of String(txt).replace(/^﻿/, '').split(/\r?\n/)) {
       line = line.trim(); if (!line) continue;
       if (line[0] === '#') { topic = line.replace(/^#+\s*/, ''); continue; }
       const m = line.match(/^(.+?)\s*(?:\t|=|\|)\s*(.+)$/);
       if (!m) { skip++; continue; }
-      const en = m[1].trim(), de = m[2].split(/\t/)[0].trim();
-      if (V.own.some(o => o.en === en && o.de === de)) continue;
-      V.own.push({ en, de, topic: topic || 'Eigene Wörter' }); n++;
+      const en = m[1].trim(), rest = m[2].split(/\t|\s*\|\s*/), de = rest[0].trim(), ex = (rest[1] || '').trim();
+      const o0 = V.own.find(o => o.en === en && o.de === de);
+      if (o0) { if (ex && o0.ex !== ex) { o0.ex = ex; nx++; } continue; }
+      V.own.push(ex ? { en, de, topic: topic || 'Eigene Wörter', ex } : { en, de, topic: topic || 'Eigene Wörter' }); n++;
     }
     V.gr.own = 1; save(); build(); main.querySelector('[data-g=own]').checked = true;
     main.querySelector('#vk-on').textContent = V.own.length;
-    om.textContent = `${n} Wörter übernommen.${skip ? ` ${skip} ${skip === 1 ? 'Zeile' : 'Zeilen'} ohne „=“ oder Tabulator übersprungen.` : ''}`;
+    om.textContent = `${n} Wörter übernommen.${nx ? ` Bei ${nx} vorhandenen Wörtern den Beispielsatz ergänzt.` : ''}${skip ? ` ${skip} ${skip === 1 ? 'Zeile' : 'Zeilen'} ohne „=“ oder Tabulator übersprungen.` : ''}`;
     hist = []; next();
   };
   main.querySelector('#vk-add').onclick = () => { const ta = main.querySelector('#vk-ta'); addTxt(ta.value); ta.value = ''; };
@@ -3082,15 +4031,19 @@ function drawCard() {
     return;
   }
   const it = cur, w = it.w, lv = LVS[V.lv - 1], r = R(it.k), enQ = it.dir === 'ed';
+  const exGap = w.kind === 'w' ? exMark(w, true) : null, spkEx = L.CAN_SPEAK ? ' <button class="b vk-spk vk-exspk" title="Satz anhören" aria-label="Satz anhören">🔊</button>' : '';
   host.innerHTML = `<div class="paper vk">
     <div class="tmeta"><span>${DIRL[it.dir]}</span><span class="tag">${GN[w.g]} · ${esc(w.topic)}</span>${r && r.bad ? '<span class="tag vk-bad">Fehlerwort</span>' : ''}<span class="lv" title="Fach im Karteikasten">${r ? 'Fach ' + (r.b + 1) : 'neu'}</span></div>
     <p class="vk-ask">${ASK[it.dir]}</p>
     <p class="vk-word" lang="${enQ ? 'en' : 'de'}">${show(enQ ? w.en : w.de)}${enQ && L.CAN_SPEAK ? ' <button class="b vk-spk" id="vk-ear" title="Anhören" aria-label="Anhören">🔊</button>' : ''}</p>
+    ${enQ && w.ex ? `<p class="vk-ex" lang="en"><span>${exMark(w)}</span>${spkEx}</p>` : ''}
     <p class="hint vk-help"${st.help ? '' : ' hidden'}>${esc(helpTxt(it))}</p>
+    ${it.dir === 'de' && exGap ? `<p class="vk-ex vk-help" lang="en"${st.help ? '' : ' hidden'}><span>${exGap}</span></p>` : ''}
     <div class="fields"><label class="fld wide"><span class="fl">${it.dir === 'ed' ? 'Deutsch' : 'Englisch'}</span><span class="iw"><input id="vk-in" lang="${enQ ? 'de' : 'en'}" autocomplete="off" autocapitalize="off" spellcheck="false"${it.dir === 'v' ? ' placeholder="Grundform – simple past – past participle"' : ''}></span></label></div>
     <div class="fb" aria-live="polite"></div>
     <div class="sol vk-sol" hidden><b>Richtig ist:</b> <span class="vk-solt">${show(solTxt(it))}</span>
       <label class="fld wide vk-cpl"><span class="fl">Schreib es einmal richtig ab (Enter):</span><span class="iw"><input id="vk-cp" autocomplete="off" autocapitalize="off" spellcheck="false"></span></label></div>
+    ${it.dir === 'de' && w.ex ? `<p class="vk-ex vk-exsol" lang="en" hidden><span>${exMark(w)}</span>${spkEx}</p>` : ''}
     <div class="btns"><button class="b pri" id="vk-go">Prüfen</button>${lv.help ? '<button class="b" id="vk-hlp">Hilfe</button>' : ''}<button class="b" id="vk-skip">Weiß ich nicht</button>${L.CAN_SPEAK ? '<button class="b" id="vk-say" hidden>Anhören</button>' : ''}</div>
   </div>`;
   const $ = s => host.querySelector(s), inp = $('#vk-in');
@@ -3100,6 +4053,7 @@ function drawCard() {
     ses.a++; if (res !== 'bad') { ses.c++; ses.run++; ses.best = Math.max(ses.best, ses.run); } else ses.run = 0;
     inp.readOnly = true; $('#vk-go').textContent = 'Weiter'; const s = $('#vk-say'); if (s) s.hidden = false;
     const h = $('#vk-hlp'); if (h) h.hidden = true; $('#vk-skip').hidden = true;
+    const xs = $('.vk-exsol'); if (xs) xs.hidden = false;
     if (res === 'bad') { st.copy = true; $('.vk-sol').hidden = false; $('#vk-go').textContent = 'Abschrift prüfen'; $('#vk-cp').focus(); }
     drawStat();
   };
@@ -3130,11 +4084,12 @@ function drawCard() {
   $('#vk-go').onclick = check;
   inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); check(); } };
   $('#vk-cp').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); if (st.copy) copyCheck(); else next(); } };
-  const h = $('#vk-hlp'); if (h) h.onclick = () => { st.used = true; $('.vk-help').hidden = false; inp.focus(); };
+  const h = $('#vk-hlp'); if (h) h.onclick = () => { st.used = true; host.querySelectorAll('.vk-help').forEach(e => e.hidden = false); inp.focus(); };
   $('#vk-skip').onclick = () => { if (st.done) return; fb('Kein Problem – schau es dir an.', 'neu'); finish('bad'); };
   const say = () => L.speak && L.speak(enSay(w));
   const s = $('#vk-say'); if (s) s.onclick = say;
   const ear = $('#vk-ear'); if (ear) ear.onclick = say;
+  host.querySelectorAll('.vk-exspk').forEach(b => b.onclick = () => L.speak && L.speak(w.ex));
   inp.focus({ preventScroll: true });
 }
 function drawStat() {
@@ -3166,7 +4121,7 @@ LP.CFG.progExtra = () => {
 };
 LP.CFG.views = Object.assign(LP.CFG.views || {}, { vokabeln: viewVok });
 LP.CFG.acts = (LP.CFG.acts || '') + '<a class="act" href="#vokabeln"><b>Vokabeltrainer</b><span>Englisch ↔ Deutsch, endlos; Fehlerwörter kommen wieder</span></a>';
-LP.VOK = { W: () => W, build, judge, pool, pickNext, record, LVS, V: () => V };
+LP.VOK = { W: () => W, build, judge, pool, pickNext, record, LVS, V: () => V, exMark };
 }
 
 </script>
@@ -3358,6 +4313,7 @@ function viewMod(m) {
       <h1>${m.title}</h1>
       <p class="ks">Lehrplan: ${m.ks} · ${starTxt(stars(m.id))}${profi(m.id) ? ' · Profi geschafft' : ''}</p>
       ${m.needs.length ? `<p class="needs">Baut auf: ${m.needs.map(n => `<a href="#${n}">${byId[n].short}</a>`).join('')}</p>` : ''}
+      ${m.book ? `<p class="needs">Im Schulbuch: ${m.book}</p>` : ''}
       <div class="jump"><a href="#" data-j="sum">Merkwissen</a><a href="#" data-j="card">Aufgaben</a>
       ${m.grade === CUR.g ? `<label class="chk"><input type="checkbox" id="done7" ${S.done7[m.id] ? 'checked' : ''}> Im Unterricht schon behandelt</label>` : ''}</div>
     </div>

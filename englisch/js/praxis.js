@@ -55,6 +55,11 @@ LP.ACT = {
     'Satzstreifen verbinden: Schreibe zwei kurze Sätze auf Streifen (I have a friend. She lives in Wales.), schneide she weg und klebe einen who-Zettel dazwischen.',
     'Klebezettel-Rundgang: Klebe an Gegenstände zu Hause Definitionen („This is the cupboard which …“). Lies sie beim Vorbeigehen laut.',
   ],
+  'reflexiv': [
+    'Spiegel-Pantomime: Stell dich vor den Spiegel und spiele vor, was du sagst: „I’m looking at myself. I’m brushing my hair myself.“ Dann zu zweit gegenüber: „We’re looking at each other.“ Spürst du den Unterschied?',
+    'Pronomen-Karten: Schreibe I, you, he, she, it, we, you, they auf gelbe Karten und myself … themselves auf blaue. Mische die blauen und lege so schnell wie möglich die Paare. Stoppuhr mitlaufen lassen.',
+    'Selbst gemacht! Mach etwas allein (ein Brot, ein Origami, ein Bild) und erzähle es auf Englisch: „I made it myself. Nobody helped me.“ Dann etwas zu zweit: „We helped each other.“ Nimm beides mit dem Handy auf.',
+  ],
   'indirekt': [
     'Stille Post mit Rückschritt: Einer flüstert einen Satz (I like pizza.), der Nächste gibt ihn weiter als „She said that she liked pizza.“',
     'Interview und Bericht: Interviewe ein Familienmitglied mit 5 Fragen. Schreibe danach einen Bericht: He told me that … He said he had …',

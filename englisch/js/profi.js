@@ -154,6 +154,30 @@ P4('relativ', [
   PT([['Verbinde zu einem Satz: The boy is my cousin. He is wearing a red cap.', ['The boy who is wearing a red cap is my cousin.', 'The boy that is wearing a red cap is my cousin.', 'The boy in the red cap is my cousin.'], 'Relativsatz in den Hauptsatz einschieben.'], ['Verbinde zu einem Satz: I lost the book. You gave it to me.', ['I lost the book you gave me.', 'I lost the book which you gave me.', 'I lost the book that you gave me.', 'I lost the book you gave to me.', 'I lost the book which you gave to me.', 'I lost the book that you gave to me.'], 'Objekt → Kontaktsatz möglich.']], 'Einschieben, Pronomen ersetzen.'),
   PK([['In welchem Satz MUSS das Relativpronomen stehen bleiben?', 'The woman who called you is my aunt.', ['The woman (who) you called is my aunt.', 'The book (which) I read was boring.', 'The cake (that) we made was delicious.'], 'who ist Subjekt (sie rief an).']], 'Subjekt oder Objekt?'),
   LT([['Cardiff is the city ___ my pen friend lives. She has a brother ___ name is Owen, and a cat ___ sleeps all day.', [['where', 'in which'], ['whose'], ['which', 'that']], 'Ort → where; Besitz → whose; Tier → which.']], 'where für Orte.'),
+  FF([
+    ['Our bus was two hours late, what was really annoying.', ['Our bus was two hours late, which was really annoying.'], 'Bezug auf den ganzen Satz → which, nicht what.'],
+    ['She sent me a card, that was very nice of her.', ['She sent me a card, which was very nice of her.'], 'Nach Komma zum ganzen Satz nie that → which.'],
+  ], 'Zusatz zum ganzen Satz: Komma + which.'),
+]);
+
+P4('reflexiv', [
+  FF([
+    ['He taught hisself to play chess.', ['He taught himself to play chess.', 'He taught himself chess.'], 'him + self → himself.'],
+    ['They enjoyed theirselves at the party.', ['They enjoyed themselves at the party.'], 'them + selves → themselves.'],
+    ['I feel myself much better today.', ['I feel much better today.'], 'feel ohne Reflexivpronomen.'],
+    ['We meet us at the station at six.', ['We meet at the station at six.', "We're meeting at the station at six.", 'We are meeting at the station at six.'], 'meet ohne Pronomen.'],
+    ['Mia and Ella text themselves every evening.', ['Mia and Ella text each other every evening.'], 'gegenseitig → each other.'],
+    ['Can you help myself with this box?', ['Can you help me with this box?'], 'Andere Person hilft → Objektpronomen me.'],
+  ], 'Selbst, gegenseitig oder ganz ohne Pronomen?'),
+  LT([
+    ['Ben and Tom built a treehouse ___ (1). They helped ___ (2) a lot, and their dad only showed ___ (3) how to use the saw. Now they are very proud of ___ (4).', [['themselves'], ['each other'], ['them'], ['themselves']], 'selbst gebaut; gegenseitig; der Vater zeigt ihnen; stolz auf sich selbst.'],
+    ['A: Did you hurt ___ (1)? B: No, I’m fine. But can you help ___ (2) up? A: Sure. Let’s sit down and relax ___ (3).', [['yourself'], ['me'], ['-']], 'hurt yourself; help me; sit down and relax ohne Pronomen (Strich).'],
+  ], 'Strich „-“, wenn kein Pronomen nötig ist.'),
+  PK([['Was bedeutet „I did it by myself“?', 'Ich habe es allein gemacht, ohne Hilfe.', ['Ich habe es für mich gemacht.', 'Ich habe es neben mir gemacht.', 'Ich habe es mit mir gemacht.'], 'by myself = allein, ohne Hilfe.']], 'by + Reflexivpronomen.'),
+  PT([
+    ['Übersetze: Sie haben sich auf der Party gut amüsiert.', ['They enjoyed themselves at the party.', 'They had a good time at the party.', 'They had fun at the party.', 'They had a great time at the party.', 'They really enjoyed themselves at the party.'], 'sich amüsieren = enjoy oneself oder have a good time.'],
+    ['Übersetze: Wir haben uns seit dem Sommer nicht gesehen.', ["We haven't seen each other since the summer.", 'We have not seen each other since the summer.', "We haven't seen each other since summer."], 'gegenseitig → each other; since → present perfect.'],
+  ], 'Wer tut was mit wem?'),
 ]);
 
 P4('indirekt', [

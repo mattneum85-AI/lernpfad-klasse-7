@@ -1,6 +1,6 @@
 # Lernpfad Klasse 7 – Dokumentation
 
-Stand: 12.12.2026 · Fächer: Mathematik, Physik, Chemie, Biologie und Englisch (weitere können im selben Aufbau folgen)
+Stand: 13.12.2026 · Fächer: Mathematik, Physik, Chemie, Biologie und Englisch (weitere können im selben Aufbau folgen)
 
 Schulbegleitender Lernpfad für die 7. Klasse am Gymnasium in Sachsen-Anhalt. Er fasst den Stoff nach Lehrplan zusammen, bietet Aufgaben in drei Schwierigkeitsstufen plus einer Profi-Stufe und wiederholt dabei laufend den Stoff ab Klasse 5. Grund dafür: Ohne Anwendung werden Regeln und Vorgehensweisen vergessen. Weil Lernen mit den Händen besonders wichtig ist, lassen sich Arbeitsblätter ausdrucken, und zu jedem Thema gibt es Übungen zum Anfassen.
 
@@ -13,7 +13,7 @@ Schulbegleitender Lernpfad für die 7. Klasse am Gymnasium in Sachsen-Anhalt. Er
 | ein Fach auswählen | `index.html` (Zugangsseite) doppelklicken, dann Mathe, Physik, Chemie, Biologie oder Englisch wählen |
 | am Rechner üben, ohne Anmeldung | `mathe/Mathe-Lernpfad.html`, `physik/Physik-Lernpfad.html`, `chemie/Chemie-Lernpfad.html`, `biologie/Biologie-Lernpfad.html` oder `englisch/Englisch-Lernpfad.html` doppelklicken (öffnet im Browser, läuft auch offline) |
 | ein Arbeitsblatt drucken | In der Datei oben auf **Arbeitsblatt** → Themen, Stufen, Anzahl wählen → **Drucken**. Im Druckdialog „Hintergrundgrafiken“ einschalten, damit das Karomuster mitgedruckt wird |
-| Vokabeln üben | Im Englisch-Lernpfad oben auf **Vokabeln** → Stufe und Klassen wählen, Übersetzung tippen, Enter. Eigene Wörter (z. B. aus dem Buch) unter „Eigene Wörter“ einfügen oder als Textdatei laden |
+| Vokabeln üben | Im Englisch-Lernpfad oben auf **Vokabeln** → Stufe und Klassen wählen, Übersetzung tippen, Enter. Eigene Wörter (z. B. aus dem Buch) unter „Eigene Wörter“ einfügen oder als Textdatei laden. Zu jedem Wort gibt es einen englischen Beispielsatz |
 | den Lernstand ansehen (Kind und Eltern) | Alle Fächer: auf der Zugangsseite `index.html` unter **Lernfortschritt aller Fächer**. Einzelheiten je Thema: im Fach oben auf **Fortschritt**, dort auch **Drucken** |
 | die Dateien auf einen anderen Rechner bringen | `index.html` sowie die Ordner `mathe/`, `physik/`, `chemie/`, `biologie/` und `englisch/` kopieren. Nötig sind nur die sechs Dateien `index.html`, `mathe/Mathe-Lernpfad.html`, `physik/Physik-Lernpfad.html`, `chemie/Chemie-Lernpfad.html`, `biologie/Biologie-Lernpfad.html` und `englisch/Englisch-Lernpfad.html`. Eine einzelne Fachdatei läuft auch allein |
 | im Internet oder auf dem Tablet üben | https://mattneum85-ai.github.io/lernpfad-klasse-7/ (öffentlich, ohne Anmeldung, siehe Abschnitt 6) |
@@ -213,22 +213,35 @@ Englisch funktioniert anders als die anderen Fächer: Das Merkwissen ist auf Deu
 | Adjektive & Adverbien | Steigerung, than / as … as, Adverbien auf -ly, Adjektiv nach look/feel/taste |
 | Passiv | Passiv in vier Zeiten und mit Modalverben, by-agent, Aktiv → Passiv |
 | If-Sätze I und II | real und gedacht, If I were you |
-| Relativsätze | who, which, that, whose, Kontaktsätze, Definitionen |
+| Relativsätze | who, which, that, whose, Kontaktsätze, Definitionen, „, which“ zum ganzen Satz |
+| Reflexivpronomen | myself … themselves, each other, deutsche sich-Verben ohne Pronomen (feel, meet, hurry up) |
 | Indirekte Rede | backshift, Pronomen, Zeit- und Ortsangaben, Fragen, Aufforderungen |
 | Question tags | Regel und Sonderfälle (aren’t I, shall we, will you) |
 | Gerundium | -ing nach Verben und Präpositionen, to-Infinitiv |
 | Britain & Ireland | UK, Great Britain, British Isles; Hauptstädte, Schutzheilige, Symbole, Sprachen, Wales und Irland, britisches und amerikanisches Englisch |
 | Redemittel | Meinung, Zustimmung, Widerspruch, unterwegs, E-Mail und Brief, Sprachmittlung, falsche Freunde |
 
-**Umfang:** 150 Aufgabentypen in den Stufen ★ bis ★★★, dazu 64 Profi-Aufgabentypen (gemischte Zeiten im Zusammenhang, Fehler finden, freie Übersetzung). Außerdem 11 Skizzen (Zeitstrahlen, Steigerung, Aktiv/Passiv, Backshift, Mengenbild UK), 48 Übungen zum Anfassen (Leitner-Box, Pantomime, Rollenspiele, Treppen-Verben) und 59 Wissensfragen.
+**Umfang:** 159 Aufgabentypen in den Stufen ★ bis ★★★, dazu 69 Profi-Aufgabentypen (gemischte Zeiten im Zusammenhang, Fehler finden, freie Übersetzung). Außerdem 11 Skizzen (Zeitstrahlen, Steigerung, Aktiv/Passiv, Backshift, Mengenbild UK), 51 Übungen zum Anfassen (Leitner-Box, Pantomime, Rollenspiele, Treppen-Verben) und 64 Wissensfragen.
 
-**Abgleich mit dem Schulbuch** (Green Line 3, Klett, ISBN 978-3-12-864031-0): Online gibt es nur die Kapitelüberschriften (The British Isles, Unit 1 The weekend workshop, Unit 2 Welcome to Wales, Unit 3 The Emerald Isle, Unit 4 Faces of Britain). Welche Grammatik in welcher Unit steht, ist noch offen; dafür werden Fotos des Inhaltsverzeichnisses gebraucht. Wortlisten aus dem Buch bleiben privat und kommen nicht auf die öffentliche Website; man fügt sie im Vokabeltrainer selbst ein (siehe unten).
+**Abgleich mit dem Schulbuch** (Green Line 3, Klett, ISBN 978-3-12-864031-0): Am 13.12.2026 mit Fotos abgeglichen: Inhaltsverzeichnis (Across cultures 1 bis Unit 4, Station 1), die Seiten von Unit 1, Text smart 1 und Unit 2, das Vokabelverzeichnis S. 185–210 und die Verbtabelle S. 180–181. Jedes betroffene Modul zeigt oben „Im Schulbuch: Green Line 3, Unit …, Station …“ (Feld `book`, gesetzt am Ende von `englisch/js/fach.js`; die gemeinsame Oberfläche zeigt es bei jedem Fach, das es setzt).
+
+| Unit | Grammatik im Buch | Modul im Lernpfad |
+|---|---|---|
+| 1 | modals and their substitute forms | Modalverben (F) |
+| 1 | Wiederholung present perfect / simple past | Vergangenheit (F) |
+| 1 | defining relative clauses, contact clauses, which zum ganzen Satz | Relativsätze (which-Teil neu) |
+| 2 | Wiederholung if-Sätze Typ 1, if-Sätze Typ 2 | Zukunft (F), If-Sätze I und II |
+| 2 | reflexive pronouns, each other | Reflexivpronomen (neu) |
+| 3 | passive forms, past progressive, adjectives after certain verbs | Passiv, Past progressive & perfect, Adjektive & Adverbien |
+| 4 | adverbs of manner | Adjektive & Adverbien |
+
+Nach dem Abgleich neu: das Modul Reflexivpronomen, „, which“ zum ganzen Satz bei den Relativsätzen und 13 unregelmäßige Verben im Vokabeltrainer (cost, cut, show, ring, feed, fight, dream; beat, bet, deal, fit, smell, spell). Die Beispielsätze sind selbst geschrieben, keine Buchtexte und keine Namen der Buchfiguren. Die Wortliste aus dem Buch liegt privat in `share/Green Line 3/GL3_Vokabeln_Unit1-2.txt` (534 Einträge, Unit 1, Text smart 1, Unit 2, Across cultures 2, Media smart, Anfang Unit 3; geordnet nach Unit und Station, Nomen mit Artikel). Sie kommt nicht auf die öffentliche Website; man lädt sie im Vokabeltrainer unter „Eigene Wörter“ → „Textdatei laden“. Die Vokabeln zu Across cultures 1 (S. 182–184) fehlen noch.
 
 ### Vokabeltrainer (Menüpunkt „Vokabeln“, nur am Bildschirm)
 
 Der Trainer läuft endlos, eine Karte nach der anderen. Die Antwort wird getippt und sofort geprüft. Er steckt in `englisch/js/vokabeln.js` und kommt nicht auf Arbeitsblätter.
 
-- **Wortschatz:** 803 selbst zusammengestellte Karten aus dem Grundwortschatz, nach Klassen und Themen geordnet. Klasse 3/4: 148 Wörter, Klasse 5: 187, Klasse 6: 186, Klasse 7: 200 zu den Themen von Green Line 3, aber nicht aus dem Buch übernommen. Dazu 82 unregelmäßige Verben. Oben wählt man die Klassen aus. Neue Wörter aus Klasse 7 und eigene Wörter kommen etwas häufiger, frühere Klassen laufen dazwischen mit.
+- **Wortschatz:** 803 selbst zusammengestellte Karten aus dem Grundwortschatz, nach Klassen und Themen geordnet. Klasse 3/4: 148 Wörter, Klasse 5: 187, Klasse 6: 186, Klasse 7: 200 zu den Themen von Green Line 3, aber nicht aus dem Buch übernommen. Dazu 95 unregelmäßige Verben. Oben wählt man die Klassen aus. Neue Wörter aus Klasse 7 und eigene Wörter kommen etwas häufiger, frühere Klassen laufen dazwischen mit.
 - **Schwierigkeitsgrade:**
 
 | Stufe | Richtung | Hilfe | Versuche |
@@ -242,7 +255,9 @@ Der Trainer läuft endlos, eine Karte nach der anderen. Die Antwort wird getippt
 - **Fehlerwörter:** Ist ein Wort falsch, steht die Lösung da und muss einmal abgeschrieben werden. Danach kommt das Wort nach wenigen Karten wieder (frühestens nach zwei, im Test nach fünf). Es bleibt ein Fehlerwort, bis es zweimal hintereinander richtig war. Etwa 4 von 10 Karten sind Fehlerwörter; bei 8 und mehr offenen Fehlern kommen kaum neue Wörter dazu. Der Knopf „Nur Fehlerwörter üben“ übt nur diese.
 - **Karteikasten:** 5 Fächer. Richtig im ersten Versuch ohne Hilfe heißt ein Fach weiter; die Karte kommt nach 2, 5, 12, 30 und 80 Karten wieder. Mit Hilfe oder im zweiten Versuch bleibt sie im Fach. Bei einem Fehler geht sie zurück in Fach 1. Darunter stehen die Fehlerwörter und eine Statistik (heute, Serie, insgesamt).
 - **Eigene Wörter (z. B. aus dem Schulbuch):** unter „Eigene Wörter“ eintippen, einfügen oder als Textdatei laden. Eine Zeile je Wort: `englisch = deutsch`, auch mit Tabulator oder `|` getrennt, also direkt aus einer Tabelle kopierbar. Mehrere Bedeutungen trennt man mit `;`. Eine Zeile `# Unit 1` setzt die Überschrift für die folgenden Wörter. Die Wörter bleiben nur im Browser und kommen nie auf die Website. Die Datei dafür am besten privat in `share/` ablegen.
-- **Vorlesen:** Lautsprecher-Knopf am englischen Wort; nach dem Lösen „Anhören“.
+- **Beispielsätze:** Zu jedem der 721 eingebauten Wörter gibt es einen selbst geschriebenen englischen Satz (`englisch/js/vokbsp.js`, eine Zeile `Wort | Satz`). Bei Englisch → Deutsch steht er unter dem Wort, das Wort ist fett. Bei Deutsch → Englisch zeigt „Hilfe“ den Satz mit einer Lücke. Nach dem Lösen steht der ganze Satz da. Die Suche erkennt gebeugte Formen (was proud of, grew up) und eingeschobene Wörter (cheer you up). In der Lücke stehen dann nur die Wörter der Vokabel: „cheer ___ you ___“.
+- **Eigene Beispielsätze:** In der eigenen Liste steht der Satz als dritte Spalte: `englisch = deutsch | Beispielsatz`. Lädt man eine Liste neu, ergänzt der Trainer bei schon vorhandenen Wörtern nur den Satz. Die private Green-Line-Liste in `share/` hat für 354 der 534 Wörter den Satz aus dem Vokabelverzeichnis des Buchs.
+- **Vorlesen:** Lautsprecher-Knopf am englischen Wort und am Beispielsatz; nach dem Lösen „Anhören“.
 
 ---
 
@@ -382,7 +397,7 @@ learning course/
 └── englisch/
     ├── Englisch-Lernpfad.html fertige Einzeldatei (wird gebaut)
     ├── index.html
-    └── js/  e56.js (Fundament 5/6, Verbtabellen und Helfer LP.EN), e78a.js (Zeiten, Adjektive, Passiv, if-Sätze), e78b.js (Relativsätze, indirekte Rede, tags, Gerundium, Landeskunde, Redemittel), bilder.js (Zeitstrahlen), praxis.js (Zum Anfassen), profi.js (Profi-Stufe), wissen.js (Wissensfragen), fach.js, vokabeln.js (Vokabeltrainer mit Wortlisten, Zusatzseite #vokabeln)
+    └── js/  e56.js (Fundament 5/6, Verbtabellen und Helfer LP.EN), e78a.js (Zeiten, Adjektive, Passiv, if-Sätze), e78b.js (Relativsätze, Reflexivpronomen, indirekte Rede, tags, Gerundium, Landeskunde, Redemittel), bilder.js (Zeitstrahlen), praxis.js (Zum Anfassen), profi.js (Profi-Stufe), wissen.js (Wissensfragen), fach.js, vokabeln.js (Vokabeltrainer mit Wortlisten, Zusatzseite #vokabeln), vokbsp.js (Beispielsätze zum Vokabeltrainer)
 ```
 
 Jedes Fach legt in `fach.js` fest:
@@ -467,6 +482,8 @@ Ein neues Fach oder Modul folgt demselben Muster. Neue Module erscheinen automat
 | 21 | Englisch nach dem Fachlehrplan 2022: 5 Fundament-Module (5/6) und 11 Module für 7/8, 150 Aufgabentypen plus 64 Profi, 11 Skizzen, 48 Übungen zum Anfassen, 59 Wissensfragen. Im gemeinsamen Code neu: Antworttyp „englischer Text“ (Kurz-/Langformen, Tippfehler-Hinweis), breite Eingabefelder und Vorlesen per Browser-Sprachausgabe („Anhören“, „Satz anhören“). Karte auf der Zugangsseite, Offline-Speicher `lernpfad7-v18`. Test: 42 800 erzeugte Aufgaben, 0 Fehler. |
 | 22 | Englisch: Vokabeltrainer (`englisch/js/vokabeln.js`, Seite „Vokabeln“): 803 eigene Karten aus Klasse 3/4 bis 7 und unregelmäßige Verben, 4 Schwierigkeitsgrade, beide Richtungen, Karteikasten mit 5 Fächern, Fehlerwörter mit Abschreiben und baldiger Wiederholung, eigene Wörter einfügbar (bleiben im Browser). Im gemeinsamen Code neu: Zusatzseiten je Fach (`LP.CFG.views`). Offline-Speicher `lernpfad7-v19`. |
 | 23 | Lernfortschritt für Kind und Eltern: Seite „Fortschritt“ in jedem Fach (Kennzahlen, 14-Tage-Balken, Das sitzt / Daran arbeiten / Wiederholen, Tabelle aller Themen mit Stufen-Balken und Stand in Worten, Erklärung für Eltern, druckbar), in Englisch mit Vokabel-Stand. Zugangsseite: „Lernfortschritt aller Fächer“. Neu gespeichert: Übungstage (90 Tage) und eine Zusammenfassung je Fach. Offline-Speicher `lernpfad7-v20`. |
+| 24 | Englisch mit Green Line 3 abgeglichen (Fotos von Inhaltsverzeichnis, Unit 1 und 2, Vokabel- und Verbverzeichnis): neues Modul Reflexivpronomen und each other (8 Aufgabentypen plus 4 Profi, 3 Übungen zum Anfassen, 4 Wissensfragen), Relativsätze um „, which“ zum ganzen Satz ergänzt, 13 unregelmäßige Verben im Vokabeltrainer. Jedes Modul zeigt, in welcher Unit es im Buch steht (`book`). Private Buch-Wortliste in `share/` (534 Einträge). Offline-Speicher `lernpfad7-v21`. Test: 68 400 erzeugte Aufgaben, 0 Fehler. |
+| 25 | Vokabeltrainer mit Beispielsätzen: 721 selbst geschriebene Sätze (`vokbsp.js`), Satz unter dem Wort oder als Lückensatz in der Hilfe, mit Vorlesen. Eigene Wörter können einen Satz als dritte Spalte mitbringen; die private Buchliste hat 354 Sätze aus dem Buch. Test im Browser: Wort in 721 von 721 eingebauten und 352 von 354 Buchsätzen gefunden, 200 Karten ohne Fehler. |
 
 ## 9. Mögliche nächste Schritte
 - Themen 7/8 ergänzen: lineare Funktionen, Pythagoras, Körperberechnung, Ähnlichkeit, Baumdiagramme.
@@ -475,7 +492,7 @@ Ein neues Fach oder Modul folgt demselben Muster. Neue Module erscheinen automat
 - Biologie mit Fotos des Inhaltsverzeichnisses (Biosphäre 7/8) genauer abgleichen.
 - Physik, Chemie und Biologie mit dem Stoffverteilungsplan der Schule abgleichen: Welche 7/8-Themen kommen in Klasse 7?
 - Ein Biologie-Arbeitsblatt ausdrucken und auf Papier prüfen.
-- Englisch: Grammatik den Units von Green Line 3 zuordnen (Fotos des Inhaltsverzeichnisses). Die Buch-Wortlisten als Textdatei in `share/` anlegen und im Vokabeltrainer laden, nicht öffentlich.
+- Englisch: Vokabeln zu Across cultures 1 (S. 182–184) und ab Unit 3 in die private Wortliste in `share/` nachtragen, sobald Fotos da sind. Den Rest des Inhaltsverzeichnisses (ab Unit 4, Station 2) zuordnen.
 
 ---
 

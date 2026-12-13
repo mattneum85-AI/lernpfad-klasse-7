@@ -42,6 +42,8 @@ ${tbl(['Pronomen', 'wofür?', 'Beispiel'], [['<b>who</b>', 'Personen', 'the girl
 <div class="merk">Ist das Relativpronomen <b>Objekt</b> des Relativsatzes, darf es wegfallen: <i>The book (which) <b>I</b> am reading is great.</i> – nach dem Pronomen folgt gleich ein neues Subjekt (I).<br>Ist es <b>Subjekt</b>, muss es bleiben: <i>The boy <b>who sits</b> next to me …</i> – nach who folgt gleich das Verb.</div>
 <h3>Definitionen formulieren</h3>
 <p>Hilfreich, wenn dir ein Wort fehlt: <i>It’s a person who …, It’s a thing which …, It’s a place where …</i></p>
+<h3>Zusatzinformation zum ganzen Satz: , which …</h3>
+<div class="merk">Manchmal bezieht sich der Relativsatz nicht auf ein Nomen, sondern auf den <b>ganzen Satz</b> davor. Dann steht <b>immer which</b> und davor <b>ein Komma</b>: <i>It rained all day, <b>which was annoying</b>.</i> (= und das ist ärgerlich)<br>Nicht <i>what</i> und nicht <i>that</i>: <s>…, what is annoying</s>.</div>
 <div class="fehl"><b>Typische Fehler:</b> <i>the man which</i> (→ who); <i>the boy who’s bike</i> (→ whose); Komma vor dem notwendigen Relativsatz; Subjektpronomen weglassen (<i>the boy sits next to me is …</i>).</div>`,
 gens: {
 1: [
@@ -56,6 +58,12 @@ PK([
   ['Verbinde: „This is the cake. I made it yesterday.“', 'This is the cake I made yesterday.', ['This is the cake which I made it yesterday.', 'This is the cake who I made yesterday.', 'This is the cake I made it yesterday.'], 'Kontaktsatz; it fällt weg, weil das Relativpronomen es ersetzt.'],
   ['Verbinde: „That’s the boy. His sister is in my class.“', 'That’s the boy whose sister is in my class.', ['That’s the boy who’s sister is in my class.', 'That’s the boy which sister is in my class.', 'That’s the boy who his sister is in my class.'], 'his sister → whose sister.'],
 ], 'Das Relativpronomen ersetzt he/she/it/his.'),
+PK([
+  ['Verbinde: „It rained all weekend. That was disappointing.“', 'It rained all weekend, which was disappointing.', ['It rained all weekend which was disappointing.', 'It rained all weekend, what was disappointing.', 'It rained all weekend, that was disappointing.'], 'Bezieht sich auf den ganzen Satz → Komma + which.'],
+  ['Verbinde: „Tom passed the test. That surprised everyone.“', 'Tom passed the test, which surprised everyone.', ['Tom passed the test, who surprised everyone.', 'Tom passed the test, what surprised everyone.', 'Tom passed the test which surprised everyone.'], 'Nicht Tom überrascht, sondern dass er bestanden hat → , which.'],
+  ['Verbinde: „My brother always eats my crisps. That is really annoying.“', 'My brother always eats my crisps, which is really annoying.', ['My brother always eats my crisps, who is really annoying.', 'My brother always eats my crisps, what is really annoying.', 'My brother always eats my crisps that is really annoying.'], 'Ganzer Satz → Komma + which.'],
+  ['Verbinde: „We are flying to Dublin next weekend. That is exciting.“', 'We are flying to Dublin next weekend, which is exciting.', ['We are flying to Dublin next weekend, that is exciting.', 'We are flying to Dublin next weekend which is exciting.', 'We are flying to Dublin next weekend, what is exciting.'], 'Ganzer Satz → Komma + which.'],
+], 'Bezieht sich der Zusatz auf den ganzen Satz? Dann Komma + which.'),
 () => { const p = pick([['a baker', 'a person', 'who', 'makes bread', ['a person who makes bread', 'someone who makes bread', 'a person that makes bread']], ['a library', 'a place', 'where', 'you can borrow books', ['a place where you can borrow books', 'a building where you can borrow books']], ['a key', 'a thing', 'which', 'opens a door', ['a thing which opens a door', 'a thing that opens a door', 'a thing which opens doors', 'a thing that opens doors', 'something which opens a door', 'something that opens a door']], ['a nurse', 'a person', 'who', 'looks after sick people', ['a person who looks after sick people', 'someone who looks after sick people', 'a person that looks after sick people', 'a person who helps sick people', 'someone who helps sick people']]]); return TX(`Erkläre auf Englisch: <b>${p[0]}</b> is …`, p[4].map(x => x), `<i>${p[0][0].toUpperCase() + p[0].slice(1)} is ${p[4][0]}.</i>`, `Beginne mit „${p[1]} ${p[2]} …“.`); },
 ],
 3: [
@@ -64,12 +72,109 @@ PT([
   ['Übersetze: Der Film, den wir gesehen haben, war lustig.', ['The film we saw was funny.', 'The film which we saw was funny.', 'The film that we saw was funny.', 'The film we have seen was funny.', 'The film that we have seen was funny.', 'The film which we have seen was funny.'], 'den = Objekt → which/that oder Kontaktsatz.'],
   ['Übersetze: Ich kenne ein Mädchen, das Walisisch spricht.', ['I know a girl who speaks Welsh.', 'I know a girl that speaks Welsh.'], 'Mädchen = Person → who (nicht which).'],
   ['Übersetze: Das Buch, das auf dem Tisch liegt, gehört mir.', ['The book which is on the table is mine.', 'The book that is on the table is mine.', 'The book on the table is mine.', 'The book which is lying on the table is mine.', 'The book that is lying on the table is mine.'], 'Subjekt → which/that bleibt.'],
-], 'Kein Komma vor dem notwendigen Relativsatz.'),
+  ['Übersetze: Wir haben das Spiel gewonnen, was toll war.', ['We won the game, which was great.', 'We won the match, which was great.', 'We won the game, which was fantastic.', 'We won the match, which was fantastic.', 'We won the game, which was amazing.', 'We won the match, which was amazing.'], '„was“ bezieht sich auf den ganzen Satz → Komma + which.'],
+], 'Kein Komma vor dem notwendigen Relativsatz; Komma nur bei „, which“ zum ganzen Satz.'),
 () => { const r = pick([
     ['The woman ___ (1) car is parked outside is the doctor ___ (2) helped my grandma.', [['whose'], ['who', 'that']]],
     ['The museum ___ (1) we visited had a dragon ___ (2) was ten metres long.', [['which', 'that', '-'], ['which', 'that']]],
     ['Is that the girl ___ (1) won the race? – No, that’s her friend ___ (2) bike broke down.', [['who', 'that'], ['whose']]],
   ]); return TXN(`Setze ein (Strich „-“, wenn nichts nötig ist): <i>${r[0].replace(/___/g, gap)}</i>`, r[1].map((a, i) => [(i + 1) + '. Lücke', a]), 'Person → who; Sache → which; Besitz → whose; Objekt → weglassbar.', 'Jede Lücke einzeln: Person, Sache, Besitz?'); },
+],
+} });
+
+/* ===================== Reflexivpronomen und each other ===================== */
+// [Subjekt, Objektpronomen, Reflexivpronomen]
+const PRON = [['I', 'me', 'myself'], ['you (eine Person)', 'you', 'yourself'], ['he', 'him', 'himself'], ['she', 'her', 'herself'], ['it', 'it', 'itself'], ['we', 'us', 'ourselves'], ['you (mehrere)', 'you', 'yourselves'], ['they', 'them', 'themselves']];
+const REFL = PRON.map(p => p[2]);
+// [Satz mit ___, Reflexivpronomen, Erklärung]
+const REF = [
+  ['I cut ___ when I was cooking.', 'myself', 'I → myself.'],
+  ['Did you hurt ___, Tom?', 'yourself', 'eine Person → yourself.'],
+  ['Emma taught ___ to play the guitar.', 'herself', 'Emma = she → herself.'],
+  ['Ben looked at ___ in the mirror.', 'himself', 'Ben = he → himself.'],
+  ['The cat is washing ___.', 'itself', 'Tier = it → itself.'],
+  ['We really enjoyed ___ at the party.', 'ourselves', 'enjoy oneself = Spaß haben; we → ourselves.'],
+  ['Help ___ to some cake, children!', 'yourselves', 'mehrere Personen → yourselves.'],
+  ['The players prepared ___ for the final.', 'themselves', 'they → themselves.'],
+  ['Lucy made the dress ___.', 'herself', 'Verstärkung: selbst gemacht, ohne Hilfe.'],
+  ['I can do it by ___.', 'myself', 'by myself = allein, ohne Hilfe.'],
+  ['They introduced ___ to the new teacher.', 'themselves', 'sich vorstellen = introduce oneself.'],
+  ['Be careful, kids! Don’t hurt ___.', 'yourselves', 'mehrere Personen → yourselves.'],
+  ['My dad built the shed ___.', 'himself', 'Verstärkung: selbst gebaut.'],
+  ['The door closed by ___.', 'itself', 'by itself = von allein.'],
+];
+// Objekt- oder Reflexivpronomen: [Satz, richtig, falsch, Erklärung]
+const OR = [
+  ['Tom is hungry. His mum makes ___ a sandwich.', 'him', 'himself', 'Die Mutter macht ihm ein Brot: andere Person → him.'],
+  ['Tom is hungry. He makes ___ a sandwich.', 'himself', 'him', 'Tom macht sich selbst ein Brot: dieselbe Person → himself.'],
+  ['Mia asked Ella a question, and Ella answered ___.', 'her', 'herself', 'Ella antwortet Mia: andere Person → her.'],
+  ['Ella taught ___ how to juggle.', 'herself', 'her', 'Ella bringt es sich selbst bei → herself.'],
+  ['Mr Smith is a nice teacher. We like ___.', 'him', 'himself', 'Wir mögen ihn: andere Person → him.'],
+  ['We saw ___ in the shop window.', 'ourselves', 'us', 'wir sehen uns selbst → ourselves.'],
+  ['Can you help ___? I can’t open this jar.', 'me', 'myself', 'Du hilfst mir: andere Person → me.'],
+  ['I fell off my bike, but I didn’t hurt ___.', 'myself', 'me', 'Ich habe mich selbst verletzt → myself.'],
+  ['The children were lost. A police officer helped ___.', 'them', 'themselves', 'Die Polizistin hilft ihnen → them.'],
+  ['The children enjoyed ___ at the zoo.', 'themselves', 'them', 'enjoy oneself; they → themselves.'],
+];
+// themselves oder each other: [Satz, Antwort, Erklärung]
+const EO = [
+  ['Mia and Ella are friends. They phone ___ every day.', 'each other', 'Die eine ruft die andere an → each other (einander).'],
+  ['The two boys looked at ___ and laughed.', 'each other', 'Jeder schaut den anderen an → each other.'],
+  ['Before the party, the girls looked at ___ in the mirror.', 'themselves', 'Jede schaut sich selbst im Spiegel an → themselves.'],
+  ['The twins often help ___ with their homework.', 'each other', 'gegenseitig → each other.'],
+  ['The Celts made their tools ___.', 'themselves', 'selbst gemacht → themselves.'],
+  ['The two sisters taught ___ how to swim.', 'each other', 'Sie brachten es sich gegenseitig bei → each other.'],
+  ['We send ___ messages every evening.', 'each other', 'Wir schreiben uns gegenseitig → each other.'],
+  ['Tom and Ben hurt ___ when they fell off the ladder.', 'themselves', 'Jeder hat sich selbst verletzt → themselves.'],
+  ['Sam and Leo didn’t like ___ at first.', 'each other', 'Er mochte sie nicht und sie ihn nicht → each other.'],
+  ['The players were proud of ___ after the match.', 'themselves', 'stolz auf sich selbst → themselves.'],
+];
+
+MODS.push({ id: 'reflexiv', grade: '7/8', short: 'Reflexivpronomen', title: 'Reflexivpronomen (myself, yourself …) und each other', area: 'Grammatik', ks: 'Personen und Sachverhalte genauer bestimmen: Reflexivpronomen und each other verwenden', needs: ['nomen'],
+sum: `
+<h3>Die Reflexivpronomen</h3>
+${tbl(['Subjekt', 'Objektpronomen', 'Reflexivpronomen'], PRON.map(p => [p[0], p[1], '<b>' + p[2] + '</b>']))}
+<p>Merkhilfe: Einzahl <b>-self</b>, Mehrzahl <b>-selves</b>. Es heißt <i>himself</i> und <i>themselves</i> (nicht hisself, theirselves).</p>
+<h3>Wann braucht man sie?</h3>
+<div class="merk"><b>1. Subjekt und Objekt sind dieselbe Person:</b> <i>Mia taught <b>herself</b> how to juggle.</i> (Sie brachte es sich selbst bei.)<br>Ist es eine <b>andere</b> Person, steht das Objektpronomen: <i>Ella asks <b>her</b> a lot of questions.</i> (Ella fragt Mia.)<br><b>2. Verstärkung „selbst“:</b> <i>I made the cake <b>myself</b>.</i> (ohne Hilfe) – <i>by myself</i> = allein.</div>
+<h3>themselves oder each other?</h3>
+<div class="merk"><b>themselves</b> = sich selbst: <i>The girls looked at <b>themselves</b> in the mirror.</i> (jede sich selbst)<br><b>each other</b> = einander, sich gegenseitig: <i>The girls looked at <b>each other</b>.</i> (die eine die andere)</div>
+<h3>Deutsches „sich“ – im Englischen oft ohne Pronomen</h3>
+${tbl(['Deutsch', 'Englisch'], [['sich fühlen', 'feel: <i>I feel tired.</i>'], ['sich treffen', 'meet: <i>We meet at six.</i>'], ['sich freuen auf', 'look forward to'], ['sich erinnern', 'remember'], ['sich beeilen', 'hurry (up)'], ['sich hinsetzen', 'sit down'], ['sich anziehen', 'get dressed'], ['sich entspannen', 'relax'], ['sich entscheiden', 'decide']])}
+<p>Mit Reflexivpronomen dagegen: <i>enjoy yourself</i> (Spaß haben), <i>help yourself</i> (sich bedienen), <i>hurt yourself</i>, <i>introduce yourself</i>, <i>teach yourself</i>.</p>
+<div class="fehl"><b>Typische Fehler:</b> <i>hisself, theirselves, ourself</i>; <i>I feel myself good</i> (→ I feel good); <i>We meet us</i> (→ We meet); <i>themselves</i> statt <i>each other</i>, wenn es gegenseitig ist.</div>`,
+gens: {
+1: [
+() => { const p = pick(PRON); return CH(`Welches Reflexivpronomen gehört zu <b>${p[0]}</b>?`, p[2], REFL.filter(x => x !== p[2]).concat(['hisself', 'theirselves', 'ourself']), `${p[0]} → ${p[2]}`, 'Einzahl -self, Mehrzahl -selves.'); },
+() => { const [s, r, ex] = pick(REF); return CH(s.replace('___', gap), r, REFL, ex, 'Wer ist das Subjekt?', s.replace('___', r)); },
+() => { const [s, r, w, ex] = pick(OR); return CH(s.replace('___', gap), r, [w], ex, 'Dieselbe Person wie das Subjekt? Dann -self/-selves.', s.replace('___', r)); },
+],
+2: [
+() => { const [s, r, ex] = pick(REF); return TX(s.replace('___', gap), r, ex, 'Reflexivpronomen passend zum Subjekt.', s.replace('___', r)); },
+() => { const [s, r, ex] = pick(EO); return CH(s.replace('___', gap), r, ['each other', 'themselves', 'ourselves'], ex, 'Jeder sich selbst oder gegenseitig?', s.replace('___', r)); },
+PK([
+  ['Übersetze: „Ich fühle mich müde.“', 'I feel tired.', ['I feel myself tired.', 'I am feeling me tired.', 'Me feel tired.'], 'feel ohne Reflexivpronomen.'],
+  ['Übersetze: „Wir treffen uns um acht.“', 'We’re meeting at eight.', ['We meet us at eight.', 'We are meeting ourselves at eight.', 'We meet each others at eight.'], 'meet ohne Pronomen.'],
+  ['Übersetze: „Beeil dich!“', 'Hurry up!', ['Hurry yourself!', 'Hurry you up!', 'Hurry up yourself!'], 'hurry up ohne Pronomen.'],
+  ['Übersetze: „Ich freue mich auf die Ferien.“', 'I’m looking forward to the holidays.', ['I look myself forward to the holidays.', 'I’m looking myself forward to the holidays.', 'I’m looking forward myself to the holidays.'], 'look forward to ohne Pronomen.'],
+  ['Übersetze: „Setz dich bitte!“', 'Sit down, please!', ['Sit yourself, please!', 'Set you, please!', 'Sit you down, please!'], 'sit down ohne Pronomen.'],
+  ['Übersetze: „Viel Spaß, ihr beiden!“', 'Enjoy yourselves, you two!', ['Enjoy you, you two!', 'Enjoy ourselves, you two!', 'Enjoy yourself them, you two!'], 'enjoy oneself; mehrere Personen → yourselves.'],
+], 'Viele deutsche sich-Verben haben im Englischen kein Pronomen.'),
+],
+3: [
+() => { const r = pick([
+    ['A: Did you make this cake ___ (1)? B: Yes, but my sister helped ___ (2). We really enjoyed ___ (3).', [['yourself', 'yourselves'], ['me'], ['ourselves']]],
+    ['Mia and Ella text ___ (1) every day. Ella says: “I’m teaching ___ (2) some Welsh, and Mia helps ___ (3) with the pronunciation.”', [['each other'], ['myself'], ['me']]],
+    ['The Celts built their houses ___ (1). The young men trained with ___ (2) every day and later protected ___ (3) in battles.', [['themselves'], ['each other'], ['themselves']]],
+    ['Grandpa cut ___ (1) while he was cooking. Grandma put a plaster on it for ___ (2). Then they sat in the garden and smiled at ___ (3).', [['himself'], ['him'], ['each other']]],
+  ]); return TXN(`Setze ein (Objektpronomen, Reflexivpronomen oder each other): <i>${r[0].replace(/___/g, gap)}</i>`, r[1].map((a, i) => [(i + 1) + '. Lücke', a]), 'Andere Person → me/him/her …; dieselbe Person → -self/-selves; gegenseitig → each other.', 'Jede Lücke einzeln: Wer tut was mit wem?'); },
+PT([
+  ['Übersetze: Er hat sich das selbst beigebracht.', ['He taught himself.', 'He taught himself that.', 'He taught himself this.', 'He has taught himself.', 'He taught it to himself.'], 'sich selbst beibringen = teach oneself.'],
+  ['Übersetze: Wir kennen uns seit Jahren.', ['We have known each other for years.', "We've known each other for years."], 'gegenseitig → each other; seit Jahren → present perfect mit for.'],
+  ['Übersetze: Bedient euch!', ['Help yourselves!'], 'sich bedienen = help oneself; mehrere → yourselves.'],
+  ['Übersetze: Die beiden Mädchen sahen sich an und lachten.', ['The two girls looked at each other and laughed.', 'The girls looked at each other and laughed.'], 'die eine die andere → each other.'],
+  ['Übersetze: Ich fühle mich heute nicht gut.', ["I don't feel well today.", "I don't feel good today.", "Today I don't feel well.", "I'm not feeling well today.", "I don't feel very well today."], 'feel ohne Reflexivpronomen.'],
+], 'Erst überlegen: dieselbe Person, andere Person oder gegenseitig?'),
 ],
 } });
 

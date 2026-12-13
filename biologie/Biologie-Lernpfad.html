@@ -269,6 +269,9 @@ body{background:#fff}
 .vk-word{font-size:clamp(26px,4vw,34px);font-weight:700;line-height:1.25;margin:6px 0 4px;background:var(--bg);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .vk-ctx{font-size:16px;font-weight:400;color:var(--mut)}
 .vk-spk{min-height:40px;padding:0 10px;font-size:18px}
+.vk-ex{margin:2px 0 10px;font-size:18px;font-style:italic;background:var(--bg);display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.vk-ex b{font-style:normal}
+.vk-ex .vk-spk{min-height:34px;font-size:15px;font-style:normal}
 .vk-bad{background:color-mix(in srgb,var(--red) 18%,var(--bg))}
 .vk-note{font-family:Lexend,system-ui,sans-serif;font-size:15px;font-weight:400;color:var(--mut)}
 .vk-sol .vk-solt{font-weight:700;font-size:18px}
@@ -2626,6 +2629,7 @@ function viewMod(m) {
       <h1>${m.title}</h1>
       <p class="ks">Lehrplan: ${m.ks} · ${starTxt(stars(m.id))}${profi(m.id) ? ' · Profi geschafft' : ''}</p>
       ${m.needs.length ? `<p class="needs">Baut auf: ${m.needs.map(n => `<a href="#${n}">${byId[n].short}</a>`).join('')}</p>` : ''}
+      ${m.book ? `<p class="needs">Im Schulbuch: ${m.book}</p>` : ''}
       <div class="jump"><a href="#" data-j="sum">Merkwissen</a><a href="#" data-j="card">Aufgaben</a>
       ${m.grade === CUR.g ? `<label class="chk"><input type="checkbox" id="done7" ${S.done7[m.id] ? 'checked' : ''}> Im Unterricht schon behandelt</label>` : ''}</div>
     </div>

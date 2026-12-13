@@ -61,6 +61,13 @@ LP.WISSEN = Object.assign(LP.WISSEN || {}, {
     ['Welches Relativpronomen für Personen, welches für Sachen?', 'who für Personen, which für Sachen, that für beides'],
     ['Wofür steht whose?', 'Besitz: dessen, deren'],
     ['Wann darf man das Relativpronomen weglassen?', 'wenn es Objekt ist (ein neues Subjekt folgt)'],
+    ['Wie hängt man eine Bemerkung an einen ganzen Satz?', 'Komma + which: It rained, which was sad.'],
+  ],
+  reflexiv: [
+    ['Nenne die Reflexivpronomen.', 'myself, yourself, himself, herself, itself, ourselves, yourselves, themselves'],
+    ['Wann steht ein Reflexivpronomen?', 'wenn Subjekt und Objekt dieselbe Person sind (She taught herself.) oder als Verstärkung „selbst“'],
+    ['Was ist der Unterschied zwischen themselves und each other?', 'themselves = sich selbst; each other = einander, gegenseitig'],
+    ['Wie sagt man „Ich fühle mich gut“?', 'I feel good (ohne myself)'],
   ],
   indirekt: [
     ['Was ist backshift?', 'die Zeit rückt in der indirekten Rede eine Stufe in die Vergangenheit'],
