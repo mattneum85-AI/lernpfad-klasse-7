@@ -1121,7 +1121,7 @@ function drawCard() {
     <div class="btns"><button class="b pri" id="vk-go">Prüfen</button>${lv.help ? '<button class="b" id="vk-hlp">Hilfe</button>' : ''}<button class="b" id="vk-skip">Weiß ich nicht</button>${L.CAN_SPEAK ? '<button class="b" id="vk-say" hidden>Anhören</button>' : ''}</div>
   </div>`;
   const $ = s => host.querySelector(s), inp = $('#vk-in');
-  const fb = (t, c) => { const e = $('.fb'); e.className = 'fb ' + c; e.innerHTML = t; };
+  const fb = (t, c) => { const e = $('.fb'); e.className = 'fb ' + c; e.innerHTML = LP.fbHtml(t); };
   const finish = res => {
     st.done = true; record(it, res);
     ses.a++; if (res !== 'bad') { ses.c++; ses.run++; ses.best = Math.max(ses.best, ses.run); } else ses.run = 0;
@@ -1145,8 +1145,8 @@ function drawCard() {
     }
     inp.classList.add('bad');
     const left = j.almost ? !lv.strict && st.tries < 2 : st.tries < lv.tries;
-    if (left) { fb(j.almost ? 'Fast richtig – prüfe die Schreibweise.' : ['✗ Noch nicht.', j.note, 'Versuch es noch einmal.'].filter(Boolean).join(' '), 'bad'); inp.select(); return; }
-    fb(j.almost ? '✗ Fast – aber die Schreibweise stimmt nicht.' : ['✗ Leider nicht.', j.note].filter(Boolean).join(' '), 'bad');
+    if (left) { fb(j.almost ? 'Fast richtig – prüfe die Schreibweise.' : ['✗ Noch nicht.', j.note && esc(j.note), 'Versuch es noch einmal.'].filter(Boolean).join(' '), 'bad'); inp.select(); return; }
+    fb(j.almost ? '✗ Fast – aber die Schreibweise stimmt nicht.' : ['✗ Leider nicht.', j.note && esc(j.note)].filter(Boolean).join(' '), 'bad');
     finish('bad');
   };
   // Nach einem Fehler: die richtige Lösung einmal abschreiben (Schreiben mit der Hand im Kopf verankern)

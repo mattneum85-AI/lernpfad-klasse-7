@@ -1,0 +1,21 @@
+{
+  "titel": "Mathe-Lernpfad Klasse 7",
+  "marke": "Mathe-Lernpfad 7",
+  "beschreibung": "Ein interaktiver Mathe-Lernpfad für die 7. Klasse am Gymnasium in Sachsen-Anhalt, mit Wiederholung des Stoffs aus Klasse 5 und 6. Zu jedem Thema gibt es Merkwissen und unbegrenzt viele Übungsaufgaben in drei Schwierigkeitsstufen mit Selbstkontrolle, Tipps und Lösungswegen, dazu Mischtraining, ein Fehlerheft, druckbare A4-Arbeitsblätter mit Lösungsblatt und Übungen zum Anfassen. Gestaltet wie ein kariertes Schulheft mit blauer Tinte und rotem Korrekturstift.",
+  "themeColor": "#1d3fc4",
+  "dataFach": null,
+  "navExtra": [],
+  "skripte": [
+    "js/m56.js",
+    "js/m7.js",
+    "js/koerper7.js",
+    "js/m14.js",
+    "js/ergaenzung.js",
+    "js/profi.js",
+    "js/wissen.js",
+    "js/bilder.js",
+    "js/praxis.js",
+    "js/fach.js",
+    "js/hand.js"
+  ]
+}

@@ -3,7 +3,7 @@
 {
 const { R, pick, shuffle, N, A, round } = LP;
 const T = (q, a, sol, hint, fg) => ({ q, a, sol, hint, fig: fg || '' });
-const CH = (right, wrong) => { const o = shuffle([right, ...wrong.filter(w => w !== right)].slice(0, 5)); return A.ch(o, o.indexOf(right)); };
+const CH = (right, wrong) => { const o = shuffle([...new Set([right, ...wrong])].slice(0, 5)); return A.ch(o, o.indexOf(right)); };
 const nm = (v, l, u) => A.num(v, { ...(l ? { l } : {}), ...(u ? { u } : {}) });
 
 /* ---------- Zeichenhilfen (wie in bilder.js) ---------- */

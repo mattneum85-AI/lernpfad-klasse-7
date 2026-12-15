@@ -7,3 +7,6 @@ desktop.ini
 
 # Private Unterlagen (nicht veröffentlichen)
 share/
+
+# Temporäre Testseiten (tests/test.ps1)
+_test_*.html

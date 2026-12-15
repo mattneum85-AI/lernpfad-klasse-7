@@ -1,0 +1,10 @@
+Schriften des Lernpfads – lokal mitgeliefert, damit beim Öffnen nichts aus dem Internet geladen wird
+(kein Aufruf bei Google Fonts, keine Übertragung der IP-Adresse).
+
+lexend.woff2  Lexend (variable Schrift, Gewichte 400 bis 700), Zeichensatz Latin
+              Quelle: Google Fonts, https://github.com/googlefonts/lexend – Lizenz: OFL-Lexend.txt
+caveat.woff2  Caveat (Handschrift, nur Zierschrift auf der Zugangsseite), Zeichensatz Latin
+              Quelle: Google Fonts, https://github.com/googlefonts/caveat – Lizenz: OFL-Caveat.txt
+
+Beide stehen unter der SIL Open Font License 1.1 und dürfen mit dem Lernpfad weitergegeben werden.
+build.ps1 erzeugt daraus gemeinsam/schrift.css und gemeinsam/schrift-hand.css (Schriften als data:-URL eingebettet).

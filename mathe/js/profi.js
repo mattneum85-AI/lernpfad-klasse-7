@@ -3,7 +3,7 @@
 {
 const { R, pick, nz, gcd, shuffle, N, P, F, FR, FP, A, round } = LP;
 const T = (q, a, sol, hint, fg) => ({ q, a: Array.isArray(a) && a.length === 1 && a[0].t === 'choice' ? a[0] : a, sol, hint, fig: fg || '' });
-const CH = (right, wrong) => { const o = shuffle([right, ...wrong.filter(w => w !== right)]); return A.ch(o, o.indexOf(right)); };
+const CH = (right, wrong) => { const o = shuffle([...new Set([right, ...wrong])]); return A.ch(o, o.indexOf(right)); };
 const num = (v, o) => A.num(v, o || {});
 const ap = (v, u, d = 1, l) => A.num(round(v, d), { u, tol: .51 * 10 ** -d, ...(l ? { l } : {}) });
 const lcm = (a, b) => a / gcd(a, b) * b;

@@ -1,0 +1,19 @@
+{
+  "titel": "Biologie-Lernpfad Klasse 7",
+  "marke": "Biologie-Lernpfad 7",
+  "beschreibung": "Ein interaktiver Biologie-Lernpfad für die 7. Klasse am Gymnasium in Sachsen-Anhalt nach dem Fachlehrplan: Fundament 5/6 (Lebewesen, Wirbeltiere, Pubertät, Samenpflanzen) und 7/8 (Zelle und Mikroskop, Mikroorganismen, Wirbellose, Ernährung, Atmung und Kreislauf, Immunbiologie, Individualentwicklung, Stoffwechsel der Pflanzen). Merkwissen mit Bildern, Aufgaben in drei Stufen plus Profi-Stufe, Mischtraining, Fehlerheft, druckbare Arbeitsblätter und Versuche zum Selbermachen.",
+  "themeColor": "#2f6b2f",
+  "dataFach": "biologie",
+  "navExtra": [],
+  "skripte": [
+    "js/b56.js",
+    "js/b78a.js",
+    "js/b78b.js",
+    "js/bilder.js",
+    "js/praxis.js",
+    "js/profi.js",
+    "js/wissen.js",
+    "js/fach.js",
+    "js/hand.js"
+  ]
+}

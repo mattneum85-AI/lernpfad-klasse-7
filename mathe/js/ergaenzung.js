@@ -3,7 +3,7 @@
 {
 const { R, pick, nz, gcd, shuffle, N, P, F, FR, poly, polyA, A } = LP;
 const T = (q, a, sol, hint, fg) => ({ q, a, sol, hint, fig: fg || '' });
-const CH = (right, wrong) => { const o = shuffle([right, ...wrong]); return A.ch(o, o.indexOf(right)); };
+const CH = (right, wrong) => { const o = shuffle([...new Set([right, ...wrong])]); return A.ch(o, o.indexOf(right)); };
 const KAT = (right, all) => A.ch(all, all.indexOf(right));
 const gk = s => s[0].toUpperCase() + s.slice(1);
 const mod = id => LP.MODS.find(m => m.id === id);

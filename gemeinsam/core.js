@@ -25,6 +25,8 @@ L.pf = n => { const c = {}; L.pfac(n).forEach(p => c[p] = (c[p] || 0) + 1); retu
 // Terme: [[koeff, 'x^2'], [koeff, '']] → Anzeige bzw. Klartext für den Parser
 L.poly = ts => { let s = ''; for (const [c, v] of ts) { if (c === 0) continue; const a = Math.abs(c); const k = (a === 1 && v) ? '' : L.N(a); s += (s ? (c < 0 ? ' − ' : ' + ') : (c < 0 ? '−' : '')) + k + (v || '').replace(/\^(\d)/g, '<sup>$1</sup>'); } return s || '0'; };
 L.polyA = ts => ts.filter(t => t[0] !== 0).map(([c, v]) => `${c < 0 ? '-' : '+'}${Math.abs(c)}${v ? '*' + v : ''}`).join('') || '0';
+// Rückmeldung: Das Zeichen ✓ oder ✗ am Anfang wird groß dargestellt; die Worte „Richtig“ oder „Noch nicht“ tragen die Bedeutung (nicht nur die Farbe)
+L.fbHtml = t => String(t).replace(/^\s*([✓✗])\s*/, '<span class="fbi" aria-hidden="true">$1</span>');
 L.A = {
   num: (v, o = {}) => ({ t: 'num', v, ...o }),
   frac: (n, d, o = {}) => { const [a, b] = L.red(n, d); return { t: 'frac', n: a, d: b, ...o }; },
@@ -159,7 +161,8 @@ const arc = (cx, cy, r, a1, a2, cls) => {
   return `<path class="${cls}" d="M${cx},${cy} L${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 ${a2 - a1 > 180 ? 1 : 0} 0 ${x2.toFixed(1)},${y2.toFixed(1)} Z"/>`;
 };
 const lab = (cx, cy, r, a, txt) => `<text x="${(cx + r * Math.cos(rad(a))).toFixed(1)}" y="${(cy - r * Math.sin(rad(a)) + 5).toFixed(1)}" text-anchor="middle">${txt}</text>`;
-const wrap = (inner, h = 200) => `<svg class="fg" viewBox="0 0 320 ${h}" role="img" aria-label="Skizze">${inner}</svg>`;
+// role="group" statt "img": So liest ein Bildschirmleser die Beschriftungen der Skizze (Zahlen, Punkte) mit vor
+const wrap = (inner, h = 200) => `<svg class="fg" viewBox="0 0 320 ${h}" role="group" aria-label="Skizze zur Aufgabe">${inner}</svg>`;
 L.fig = {
   // zwei sich schneidende Geraden; sh = {α:'on'|'q'|'', …}
   cross(al, sh) {

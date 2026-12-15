@@ -15,7 +15,7 @@ const w999 = n => (n >= 100 ? ONE[Math.floor(n / 100)] + 'hundert' : '') + w99(n
 const wort = n => { const t = Math.floor(n / 1000), r = n % 1000; let s = (t ? w999(t) + 'tausend' : '') + w999(r); if (r % 100 === 1) s += 's'; return s; };
 
 // Skizzen
-const svg = (inner, w = 320, h = 200) => `<svg class="fg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Skizze">${inner}</svg>`;
+const svg = (inner, w = 320, h = 200) => `<svg class="fg" viewBox="0 0 ${w} ${h}" role="group" aria-label="Skizze zur Aufgabe">${inner}</svg>`;
 const tx = (x, y, s, cls) => `<text x="${x}" y="${y}" text-anchor="middle"${cls ? ` class="${cls}"` : ''}>${s}</text>`;
 // Zahlenmauer: rows von unten nach oben, Einträge Zahl oder '?' oder ''
 const mauer = rows => {

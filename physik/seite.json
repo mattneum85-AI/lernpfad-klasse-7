@@ -1,0 +1,20 @@
+{
+  "titel": "Physik-Lernpfad Klasse 7",
+  "marke": "Physik-Lernpfad 7",
+  "beschreibung": "Ein interaktiver Physik-Lernpfad für die 7. Klasse am Gymnasium in Sachsen-Anhalt, mit dem Fundament aus Klasse 6 (Optik, Dichte, Wärme, Magnetismus) und dem Stoff aus 7/8 (Kräfte, Strom, Wärme, Druck, Gase, Stromkreise). Merkwissen, Aufgaben in drei Stufen mit Selbstkontrolle, Mischtraining, Fehlerheft, druckbare Arbeitsblätter und Versuche zum Selbermachen.",
+  "themeColor": "#0b6b61",
+  "dataFach": "physik",
+  "navExtra": [],
+  "skripte": [
+    "js/p6.js",
+    "js/p78.js",
+    "js/ergaenzung.js",
+    "js/buch.js",
+    "js/profi.js",
+    "js/wissen.js",
+    "js/bilder.js",
+    "js/praxis.js",
+    "js/fach.js",
+    "js/hand.js"
+  ]
+}

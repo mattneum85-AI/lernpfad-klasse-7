@@ -1,0 +1,20 @@
+{
+  "titel": "Chemie-Lernpfad Klasse 7",
+  "marke": "Chemie-Lernpfad 7",
+  "beschreibung": "Ein interaktiver Chemie-Lernpfad für die 7. Klasse am Gymnasium in Sachsen-Anhalt nach dem Fachlehrplan 7/8: Stoffe und Labor, Metalle und Atombau, Luft und Verbrennung, Wasser und Ionen, Säuren, Basen, Neutralisation und Salze. Merkwissen mit Bildern, Aufgaben in drei Stufen mit Selbstkontrolle, Mischtraining, Fehlerheft, druckbare Arbeitsblätter und Versuche zum Selbermachen.",
+  "themeColor": "#5b2d8e",
+  "dataFach": "chemie",
+  "navExtra": [],
+  "skripte": [
+    "js/daten.js",
+    "js/c7.js",
+    "js/c8.js",
+    "js/bilder.js",
+    "js/praxis.js",
+    "js/ergaenzung.js",
+    "js/profi.js",
+    "js/wissen.js",
+    "js/fach.js",
+    "js/hand.js"
+  ]
+}

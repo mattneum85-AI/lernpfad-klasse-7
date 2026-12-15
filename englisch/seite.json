@@ -1,0 +1,26 @@
+{
+  "titel": "Englisch-Lernpfad Klasse 7",
+  "marke": "Englisch-Lernpfad 7",
+  "beschreibung": "Ein interaktiver Englisch-Lernpfad für die 7. Klasse am Gymnasium in Sachsen-Anhalt nach dem Fachlehrplan: Fundament 5/6 (Zeiten, Nomen und Pronomen, Modalverben) und 7/8 (present perfect progressive, past progressive und past perfect, Adjektive und Adverbien, Passiv, if-Sätze, Relativsätze, indirekte Rede, question tags, Gerundium, Landeskunde Großbritannien und Irland, Redemittel). Merkwissen auf Deutsch mit englischen Beispielen, Aufgaben mit Texteingabe und Vorlesefunktion, Mischtraining, Fehlerheft, Vokabeltrainer mit Karteikasten (Englisch und Deutsch, Klasse 3/4 bis 7), druckbare Arbeitsblätter.",
+  "themeColor": "#1f3a6e",
+  "dataFach": "englisch",
+  "navExtra": [
+    {
+      "href": "#vokabeln",
+      "text": "Vokabeln"
+    }
+  ],
+  "skripte": [
+    "js/e56.js",
+    "js/e78a.js",
+    "js/e78b.js",
+    "js/bilder.js",
+    "js/praxis.js",
+    "js/profi.js",
+    "js/wissen.js",
+    "js/fach.js",
+    "js/vokbsp.js",
+    "js/vokabeln.js",
+    "js/hand.js"
+  ]
+}

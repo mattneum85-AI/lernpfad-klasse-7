@@ -17,7 +17,7 @@ const G = (c, ...inner) => `<g class="${c}">${inner.join('')}</g>`;
 const head = (x1, y1, x2, y2, s = 10) => { const a = Math.atan2(y2 - y1, x2 - x1), p = b => [x2 - s * Math.cos(a - b), y2 - s * Math.sin(a - b)]; return PG([[x2, y2], p(.42), p(-.42)], 'ah'); };
 const A = (x1, y1, x2, y2, c = '', s = 10) => { const a = Math.atan2(y2 - y1, x2 - x1); return G(c, L(x1, y1, x2 - s * .6 * Math.cos(a), y2 - s * .6 * Math.sin(a)), head(x1, y1, x2, y2, s)); };
 const fig = (w, h, alt, cap, inner) => `<figure class="ill" style="max-width:${Math.round(w * 1.3)}px"><svg class="il" viewBox="0 0 ${w} ${h}" role="img" aria-label="${alt}">${inner}</svg><figcaption>${cap}</figcaption></figure>`;
-const sk = (w, h, inner) => `<svg class="il" viewBox="0 0 ${w} ${h}" role="img" aria-label="Skizze" style="max-width:${Math.round(w * 1.15)}px">${inner}</svg>`;
+const sk = (w, h, inner) => `<svg class="il" viewBox="0 0 ${w} ${h}" role="group" aria-label="Skizze zur Aufgabe" style="max-width:${Math.round(w * 1.15)}px">${inner}</svg>`;
 // Bausteine
 const flame = (x, y, h, c = 'f-flame', w = 12) => P(`M${x},${y} C${x - w},${y - h * .35} ${x - w * .5},${y - h * .7} ${x},${y - h} C${x + w * .5},${y - h * .7} ${x + w},${y - h * .35} ${x},${y} Z`, c);
 // Reagenzglas: x Mitte, y oben, Höhe h, Breite w, Füllung (Klasse oder Farbe) bis Füllhöhe f

@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lernpfad Klasse 7</title>
 <meta name="claude:search" content="Zugangsseite zu den Lernpfaden für die 7. Klasse am Gymnasium in Sachsen-Anhalt: Mathematik, Physik, Chemie, Biologie und Englisch, jeweils mit Wiederholung der Grundlagen, Übungsaufgaben in drei Stufen, Arbeitsblättern zum Ausdrucken und Übungen zum Anfassen.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- Datenschutz: Die Seite lädt nichts aus dem Internet. Die Regel unten sperrt fremde Server (Schriften liegen in gemeinsam/schrift). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="gemeinsam/schrift.css">
+<link rel="stylesheet" href="gemeinsam/schrift-hand.css">
+<script src="gemeinsam/ansicht.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="theme-color" content="#14203f">
@@ -17,7 +19,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif}
 .wrap{max-width:1040px;margin:0 auto;padding:0 max(5vw,16px)}
-header{background:var(--head);color:#fff;padding:clamp(36px,7vw,72px) 0 clamp(28px,5vw,48px)}
+header{position:relative;background:var(--head);color:#fff;padding:clamp(36px,7vw,72px) 0 clamp(28px,5vw,48px)}
 header h1{margin:0 0 8px;font-size:clamp(30px,5vw,48px);line-height:1.15;letter-spacing:-.01em}
 header p{margin:0;max-width:60ch;color:#d6ddf2;font-size:clamp(16px,2vw,18px)}
 .hand{font-family:Caveat,cursive;font-size:28px;color:#ffd84d;display:block;margin-bottom:4px}
@@ -36,7 +38,7 @@ main.wrap{padding-top:clamp(28px,5vw,48px);padding-bottom:56px}
 .card ul{margin:0 0 14px;padding-left:20px}
 .card li{margin:2px 0}
 .go{display:inline-block;font-weight:700;color:light-dark(var(--c),#fff);border-bottom:2px solid var(--c)}
-.stand{font-family:Caveat,cursive;font-size:22px;color:light-dark(var(--c),#fff);margin:0 0 6px;min-height:1em}
+.stand{font-weight:600;font-size:16px;color:light-dark(var(--c),#fff);margin:0 0 6px;min-height:1em}
 .soon{border-style:dashed;justify-content:center;align-items:center;text-align:center;padding:28px;color:var(--mut)}
 .soon:hover{transform:none;border-color:var(--line)}
 h3{margin:44px 0 10px;font-size:20px}
@@ -80,6 +82,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--mut);fon
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
 <header>
   <div class="wrap">
     <span class="hand">Schuljahr 7 – Gymnasium Sachsen-Anhalt</span>
@@ -87,7 +90,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--mut);fon
     <p>Merkwissen, Aufgaben in drei Stufen plus Profi-Stufe mit Selbstkontrolle, Arbeitsblätter zum Ausdrucken mit Wissensabfrage und Übungen zum Anfassen. Läuft ohne Anmeldung und ohne Internet.</p>
   </div>
 </header>
-<main class="wrap">
+<main class="wrap" id="main">
   <div class="cards">
     <a class="card mathe" href="mathe/Mathe-Lernpfad.html">
       <div class="top"><small>Mathematik</small><h2>Mathe-Lernpfad 7</h2></div>
@@ -170,43 +173,43 @@ footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--mut);fon
     <div>
       <h4>Mathematik – Lehrpläne</h4>
       <ul>
-        <li><a href="https://www.bildung-lsa.de/files/b45de329c361a40a2f0a7211902d5815/Mathematik_FLP_Gym_01_07_2019.pdf" target="_blank" rel="noopener">Fachlehrplan Gymnasium, Stand 2019</a><small>Grundlage für 5/6 und 7/8</small></li>
-        <li><a href="https://lisa.sachsen-anhalt.de/fileadmin/Bibliothek/Politik_und_Verwaltung/MK/LISA/Unterricht/Lehrplaene/Gym/Anpassung_2022/FLP_Mathe_Gym_010822_swd.pdf" target="_blank" rel="noopener">Fachlehrplan Gymnasium, Fassung 2022</a><small>aktuelle angepasste Fassung</small></li>
-        <li><a href="https://www.bildung-lsa.de/files/7c5f6ff122fa27b7eb9822ab54ee6396/FLP_GS_Mathe_LT_01082026.pdf" target="_blank" rel="noopener">Fachlehrplan Grundschule, Stand 2026</a><small>Grundlage für das Fundament 1–4</small></li>
+        <li><a href="https://www.bildung-lsa.de/files/b45de329c361a40a2f0a7211902d5815/Mathematik_FLP_Gym_01_07_2019.pdf" target="_blank" rel="noopener noreferrer">Fachlehrplan Gymnasium, Stand 2019</a><small>Grundlage für 5/6 und 7/8</small></li>
+        <li><a href="https://lisa.sachsen-anhalt.de/fileadmin/Bibliothek/Politik_und_Verwaltung/MK/LISA/Unterricht/Lehrplaene/Gym/Anpassung_2022/FLP_Mathe_Gym_010822_swd.pdf" target="_blank" rel="noopener noreferrer">Fachlehrplan Gymnasium, Fassung 2022</a><small>aktuelle angepasste Fassung</small></li>
+        <li><a href="https://www.bildung-lsa.de/files/7c5f6ff122fa27b7eb9822ab54ee6396/FLP_GS_Mathe_LT_01082026.pdf" target="_blank" rel="noopener noreferrer">Fachlehrplan Grundschule, Stand 2026</a><small>Grundlage für das Fundament 1–4</small></li>
       </ul>
     </div>
     <div>
       <h4>Physik – Lehrplan</h4>
       <ul>
-        <li><a href="https://www.bildung-lsa.de/files/b45de329c361a40a2f0a7211902d5815/FLP_Physik_Gym_01082022_swd.pdf" target="_blank" rel="noopener">Fachlehrplan Gymnasium, Stand 2022</a><small>Klasse 6 und 7/8, mit Pflicht-Schülerexperimenten</small></li>
+        <li><a href="https://www.bildung-lsa.de/files/b45de329c361a40a2f0a7211902d5815/FLP_Physik_Gym_01082022_swd.pdf" target="_blank" rel="noopener noreferrer">Fachlehrplan Gymnasium, Stand 2022</a><small>Klasse 6 und 7/8, mit Pflicht-Schülerexperimenten</small></li>
       </ul>
     </div>
     <div>
       <h4>Chemie – Lehrplan</h4>
       <ul>
-        <li><a href="https://www.bildung-lsa.de/files/b45de329c361a40a2f0a7211902d5815/FLP_Chemie_Gym_01082022_swd.pdf" target="_blank" rel="noopener">Fachlehrplan Gymnasium, Stand 2022</a><small>Klasse 7/8, acht Kompetenzschwerpunkte mit Pflicht-Schülerexperimenten</small></li>
-        <li><a href="https://www.bildung-lsa.de/files/4c5b6a56e524f226b482155fa029bd4f/Erg_nzende_fachspezifische_Hinweise_2025_Chemie.pdf" target="_blank" rel="noopener">Ergänzende fachspezifische Hinweise 2025</a><small>Hinweise des Landes zum Fachlehrplan</small></li>
+        <li><a href="https://www.bildung-lsa.de/files/b45de329c361a40a2f0a7211902d5815/FLP_Chemie_Gym_01082022_swd.pdf" target="_blank" rel="noopener noreferrer">Fachlehrplan Gymnasium, Stand 2022</a><small>Klasse 7/8, acht Kompetenzschwerpunkte mit Pflicht-Schülerexperimenten</small></li>
+        <li><a href="https://www.bildung-lsa.de/files/4c5b6a56e524f226b482155fa029bd4f/Erg_nzende_fachspezifische_Hinweise_2025_Chemie.pdf" target="_blank" rel="noopener noreferrer">Ergänzende fachspezifische Hinweise 2025</a><small>Hinweise des Landes zum Fachlehrplan</small></li>
       </ul>
     </div>
     <div>
       <h4>Biologie – Lehrplan</h4>
       <ul>
-        <li><a href="https://www.bildung-lsa.de/files/b45de329c361a40a2f0a7211902d5815/FLP_Biologie_Gym_01082022_swd.pdf" target="_blank" rel="noopener">Fachlehrplan Gymnasium, Stand 2022</a><small>Klasse 5/6 und 7/8, mit verbindlichen Schülerexperimenten</small></li>
+        <li><a href="https://www.bildung-lsa.de/files/b45de329c361a40a2f0a7211902d5815/FLP_Biologie_Gym_01082022_swd.pdf" target="_blank" rel="noopener noreferrer">Fachlehrplan Gymnasium, Stand 2022</a><small>Klasse 5/6 und 7/8, mit verbindlichen Schülerexperimenten</small></li>
       </ul>
     </div>
     <div>
       <h4>Englisch – Lehrplan</h4>
       <ul>
-        <li><a href="https://lisa.sachsen-anhalt.de/fileadmin/Bibliothek/Politik_und_Verwaltung/MK/LISA/Unterricht/Lehrplaene/Gym/Anpassung_2022/FLP_Englisch_Gym_010822_swd.pdf" target="_blank" rel="noopener">Fachlehrplan Gymnasium, Stand 2022</a><small>Klasse 5/6 und 7/8, Grammatik, Kompetenzen und Landeskunde</small></li>
+        <li><a href="https://lisa.sachsen-anhalt.de/fileadmin/Bibliothek/Politik_und_Verwaltung/MK/LISA/Unterricht/Lehrplaene/Gym/Anpassung_2022/FLP_Englisch_Gym_010822_swd.pdf" target="_blank" rel="noopener noreferrer">Fachlehrplan Gymnasium, Stand 2022</a><small>Klasse 5/6 und 7/8, Grammatik, Kompetenzen und Landeskunde</small></li>
       </ul>
     </div>
     <div>
       <h4>Zum Abgleich</h4>
       <ul>
-        <li><a href="https://www.frustfrei-lernen.de/mathematik/mathematik-uebersicht.html" target="_blank" rel="noopener">frustfrei-lernen.de – Mathematik</a><small>Klasse <a href="https://www.frustfrei-lernen.de/mathematik/mathematik-5-klasse.html" target="_blank" rel="noopener">5</a> · <a href="https://www.frustfrei-lernen.de/mathematik/mathematik-6-klasse.html" target="_blank" rel="noopener">6</a> · <a href="https://www.frustfrei-lernen.de/mathematik/mathematik-7-klasse.html" target="_blank" rel="noopener">7</a></small></li>
-        <li><a href="https://www.frustfrei-lernen.de/physik/physik-uebersicht.html" target="_blank" rel="noopener">frustfrei-lernen.de – Physik</a><small>Klasse <a href="https://www.frustfrei-lernen.de/physik/physik-klasse-6.html" target="_blank" rel="noopener">6</a> · <a href="https://www.frustfrei-lernen.de/physik/physik-klasse-7.html" target="_blank" rel="noopener">7</a> · <a href="https://www.frustfrei-lernen.de/physik/physik-klasse-8.html" target="_blank" rel="noopener">8</a></small></li>
-        <li><a href="https://www.frustfrei-lernen.de/chemie/chemie-uebersicht.html" target="_blank" rel="noopener">frustfrei-lernen.de – Chemie</a><small>Übersicht (nicht nach Klassen sortiert)</small></li>
-        <li><a href="https://www.frustfrei-lernen.de/biologie/biologie-uebersicht.html" target="_blank" rel="noopener">frustfrei-lernen.de – Biologie</a><small>Übersicht (nicht nach Klassen sortiert)</small></li>
+        <li><a href="https://www.frustfrei-lernen.de/mathematik/mathematik-uebersicht.html" target="_blank" rel="noopener noreferrer">frustfrei-lernen.de – Mathematik</a><small>Klasse <a href="https://www.frustfrei-lernen.de/mathematik/mathematik-5-klasse.html" target="_blank" rel="noopener noreferrer">5</a> · <a href="https://www.frustfrei-lernen.de/mathematik/mathematik-6-klasse.html" target="_blank" rel="noopener noreferrer">6</a> · <a href="https://www.frustfrei-lernen.de/mathematik/mathematik-7-klasse.html" target="_blank" rel="noopener noreferrer">7</a></small></li>
+        <li><a href="https://www.frustfrei-lernen.de/physik/physik-uebersicht.html" target="_blank" rel="noopener noreferrer">frustfrei-lernen.de – Physik</a><small>Klasse <a href="https://www.frustfrei-lernen.de/physik/physik-klasse-6.html" target="_blank" rel="noopener noreferrer">6</a> · <a href="https://www.frustfrei-lernen.de/physik/physik-klasse-7.html" target="_blank" rel="noopener noreferrer">7</a> · <a href="https://www.frustfrei-lernen.de/physik/physik-klasse-8.html" target="_blank" rel="noopener noreferrer">8</a></small></li>
+        <li><a href="https://www.frustfrei-lernen.de/chemie/chemie-uebersicht.html" target="_blank" rel="noopener noreferrer">frustfrei-lernen.de – Chemie</a><small>Übersicht (nicht nach Klassen sortiert)</small></li>
+        <li><a href="https://www.frustfrei-lernen.de/biologie/biologie-uebersicht.html" target="_blank" rel="noopener noreferrer">frustfrei-lernen.de – Biologie</a><small>Übersicht (nicht nach Klassen sortiert)</small></li>
       </ul>
     </div>
   </div>

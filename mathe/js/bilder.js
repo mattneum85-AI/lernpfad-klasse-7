@@ -40,7 +40,7 @@ const axis = (xa, xb, y, v0, v1, step = 1, every = 1, f = v => LP.N(v)) => {
   return [s, X];
 };
 const fig = (w, h, alt, cap, inner) => `<figure class="ill" style="max-width:${Math.round(w * 1.3)}px"><svg class="il" viewBox="0 0 ${w} ${h}" role="img" aria-label="${alt}">${inner}</svg><figcaption>${cap}</figcaption></figure>`;
-const sk = (w, h, inner) => `<svg class="il" viewBox="0 0 ${w} ${h}" role="img" aria-label="Skizze">${inner}</svg>`;
+const sk = (w, h, inner) => `<svg class="il" viewBox="0 0 ${w} ${h}" role="group" aria-label="Skizze zur Aufgabe">${inner}</svg>`;
 
 /* ===================== Grundschule ===================== */
 const punktfeld = () => {

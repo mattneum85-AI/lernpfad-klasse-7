@@ -10,7 +10,7 @@ const CH = (right, wrong) => { const o = shuffle([right, ...wrong]); return A.ch
 const M = LP.MODS, G = '6';
 
 /* ---------- Skizzen, auch für Klasse 7/8 ---------- */
-const svg = (inner, w = 320, h = 200) => `<svg class="fg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Skizze">${inner}</svg>`;
+const svg = (inner, w = 320, h = 200) => `<svg class="fg" viewBox="0 0 ${w} ${h}" role="group" aria-label="Skizze zur Aufgabe">${inner}</svg>`;
 const tx = (x, y, s, cls, anc = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anc}"${cls ? ` class="${cls}"` : ''}>${s}</text>`;
 const ln = (x1, y1, x2, y2, st) => `<line x1="${round(x1, 1)}" y1="${round(y1, 1)}" x2="${round(x2, 1)}" y2="${round(y2, 1)}"${st ? ` style="${st}"` : ''}/>`;
 const arrowHead = (x1, y1, x2, y2, s = 9) => { const a = Math.atan2(y2 - y1, x2 - x1), p = (b) => `${round(x2 - s * Math.cos(a - b), 1)},${round(y2 - s * Math.sin(a - b), 1)}`; return `<polygon points="${round(x2, 1)},${round(y2, 1)} ${p(.45)} ${p(-.45)}" style="fill:currentColor"/>`; };
@@ -116,7 +116,7 @@ gens: {
   return T(`Lena stoppt ${n} Schwingungen eines Pendels und misst ${N(tg)} s. Wie lange dauert eine Schwingung?`, [ap(tg / n, 's', 2)], `${N(tg)} s : ${n} = <b>${N(round(tg / n, 2))} s</b>. Viele Schwingungen zu messen verkleinert den Fehler durch die Reaktionszeit beim Stoppen.`, 'Die Gesamtzeit gehört zu ' + n + ' Schwingungen.'); },
 () => { const v = pick([['die Länge des Fadens', 'die Masse des Pendelkörpers und die Auslenkung'], ['die Masse des Pendelkörpers', 'die Fadenlänge und die Auslenkung'], ['die Auslenkung', 'die Fadenlänge und die Masse']]);
   return T(`Tom will untersuchen, ob ${v[0]} die Schwingungsdauer eines Pendels beeinflusst. Was muss er bei seinen Versuchen gleich lassen?`, CH(v[1], ['gar nichts, er soll alles ändern', ...['die Masse des Pendelkörpers und die Auslenkung', 'die Fadenlänge und die Auslenkung', 'die Fadenlänge und die Masse'].filter(x => x !== v[1])]), `Variablenkontrolle: Nur ${v[0]} wird verändert, <b>${v[1]}</b> bleiben gleich.`, 'Bei einem fairen Versuch ändert man nur eine Bedingung.'); },
-() => { const b = R(40, 80) / 10, xs = Array.from({ length: 5 }, () => round(b + R(-3, 3) / 10, 1)), k = R(0, 4); xs[k] = round(b + pick([-1, 1]) * R(15, 25) / 10, 1);
+() => { const b = R(40, 80) / 10, k = R(0, 4); let xs; do { xs = Array.from({ length: 5 }, () => round(b + R(-3, 3) / 10, 1)); xs[k] = round(b + pick([-1, 1]) * R(15, 25) / 10, 1); } while (new Set(xs).size < 5);
   const opts = xs.map(x => N(x) + ' s'); return T(`Fünf Gruppen messen die Zeit, die ein Spielzeugauto für 5 m braucht: ${opts.join('; ')}. Welcher Wert ist vermutlich ein Messfehler?`, A.ch(opts, k), `Die anderen Werte liegen nah beieinander, <b>${opts[k]}</b> weicht deutlich ab. Diesen Wert misst man besser noch einmal.`, 'Suche den Wert, der nicht zu den anderen passt.'); },
 () => { const n = pick([100, 200, 250, 500]), d = pick([.08, .1, .12, .05]), h = round(n * d, 1);
   return T(`Ein Stapel aus ${n} Blatt Papier ist ${N(h)} mm hoch. Wie dick ist ein Blatt?`, [ap(h / n, 'mm', 3)], `${N(h)} mm : ${n} = <b>${N(h / n)} mm</b>. Ein einzelnes Blatt könnte man mit dem Lineal gar nicht genau messen.`, 'Die Höhe gehört zu allen Blättern zusammen.'); },

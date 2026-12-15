@@ -15,8 +15,11 @@ Jedes Fach bietet:
 - Fortschrittsseite für Kind und Eltern (je Thema und Stufe, letzte 14 Tage, druckbar); die Zugangsseite zeigt den Stand aller Fächer
 - Arbeitsblätter zum Ausdrucken mit Wissensabfrage („Das brauchst du“) und Lösungsblatt
 - Übungen zum Anfassen bzw. Versuche zum Selbermachen
+- Aufgaben für die Hand am Bildschirm: Karten ordnen und zuordnen, Punkt auf dem Zahlenstrahl verschieben, Winkel einstellen
+- Merkwissen in aufklappbaren Abschnitten mit „Das musst du können“ zum Selbst-Abfragen
+- Lesehilfe „Ansicht“: größere Schrift, weiterer Zeilenabstand, hell oder dunkel
 
-Alles läuft offline im Browser, ohne Anmeldung. Der Fortschritt bleibt im Browser des Geräts.
+Alles läuft offline im Browser, ohne Anmeldung. Der Fortschritt bleibt im Browser des Geräts. Die Seiten laden nichts von fremden Servern, auch keine Schriften (eine Sicherheitsregel im Browser sperrt das).
 
 ## Benutzen
 
@@ -30,5 +33,13 @@ Die Quelltexte liegen in `gemeinsam/`, `mathe/js/`, `physik/js/`, `chemie/js/`, 
 ```powershell
 powershell -ExecutionPolicy Bypass -File build.ps1
 ```
+
+Prüfen (Windows mit Microsoft Edge, dauert einige Minuten):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tests\test.ps1
+```
+
+Die Fach-`index.html` und die Einzeldateien werden gebaut und nicht von Hand geändert; die Vorlage dafür ist `gemeinsam/fach-vorlage.html`.
 
 Ausführliche Beschreibung, Aufbau und Quellen: [DOKUMENTATION.md](DOKUMENTATION.md).
