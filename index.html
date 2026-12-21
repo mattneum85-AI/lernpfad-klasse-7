@@ -76,6 +76,12 @@ h3{margin:44px 0 10px;font-size:20px}
 .pgf p{margin:3px 0;font-size:14px}
 .pgf .m{color:var(--mut)}
 .pgf .w{color:light-dark(#cc1f36,#ff8392)}
+.pgrec{border:1.5px solid var(--line);border-left:6px solid light-dark(#b8741a,#f0b45c);border-radius:12px;padding:12px 16px;margin:0 0 18px;max-width:90ch}
+.pgrec h4{margin:0 0 6px;font-size:18px}
+.pgrec ol{margin:6px 0;padding-left:22px}
+.pgrec li{margin:5px 0}
+.pgrec p{margin:4px 0}
+.pgrec .m{color:var(--mut);font-size:14px}
 .pgbtn{font:inherit;font-weight:600;font-size:15px;min-height:42px;padding:0 16px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;margin-top:14px}
 @media print{.pgbtn,.cards,.tips,.quellen,.qintro,#quellen,.tiph{display:none!important}.pgf>div,.pgall,.pgdays{break-inside:avoid}}
 footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--mut);font-size:14px}
@@ -229,7 +235,8 @@ for (const el of document.querySelectorAll('.stand')) {
   } catch (e) { /* ohne Speicher */ }
 }
 // Gesamtübersicht: Jedes Fach legt beim Üben eine Zusammenfassung ab (lernpfad7.sum.<fach>)
-(() => {
+// Als Funktion, damit die Tests sie mit einem anderen Lernstand neu zeichnen können
+window.LPUebersicht = () => {
   const F = [['mathe', 'Mathematik', 'mathe/Mathe-Lernpfad.html', '#1d3fc4'], ['physik', 'Physik', 'physik/Physik-Lernpfad.html', '#0b6b61'], ['chemie', 'Chemie', 'chemie/Chemie-Lernpfad.html', '#5b2d8e'], ['biologie', 'Biologie', 'biologie/Biologie-Lernpfad.html', '#2f6b2f'], ['englisch', 'Englisch', 'englisch/Englisch-Lernpfad.html', '#5b7fc4']];
   const get = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
   const dk = t => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
@@ -246,6 +253,48 @@ for (const el of document.querySelectorAll('.stand')) {
   for (const x of D) if (x.s) for (const m of x.s.mods) { st += m.st; stMax += 3; mods++; if (m.st === 3) full++; }
   for (const x of D) if (x.old && x.old.p) for (const m of Object.values(x.old.p)) for (const v of Object.values(m)) { n += v.a || 0; ok += v.c || 0; }
   const wk = tot.slice(7).reduce((a, b) => a + b, 0), act = tot.filter(Boolean).length;
+  // Lernempfehlungen: aus den Zusammenfassungen im Browser berechnet, höchstens sechs, die wichtigsten zuerst
+  const rec = () => {
+    const num = v => (typeof v === 'number' && isFinite(v) ? v : null), pc = a => Math.round(a * 100) + ' %';
+    const lk = (x, m) => (typeof m.id === 'string' && /^[a-z0-9_-]{1,40}$/i.test(m.id) ? `<a href="${x.file}#${m.id}">${esc(m.s)}</a>` : esc(m.s));
+    const tips = [], gut = [], antipp = [], kand = [], fh = [];
+    for (const x of D) {
+      const s = x.s, ms = (s && s.mods) || [];
+      if (!ms.some(m => m.n)) { tips.push({ p: 4, t: `<b>${x.name}</b> ist noch nicht begonnen. Einmal reinschauen: <a href="${x.file}">${x.name} öffnen</a>.` }); continue; }
+      const cur = s.rows.find(r => r.cur), isCur = m => !!cur && m.g === cur.g;
+      const wack = ms.filter(m => m.k === 'wack' && num(m.acc) !== null).sort((a, b) => b.n - a.n);
+      const fundWeak = ms.filter(m => !isCur(m) && m.n >= 3 && num(m.acc) !== null && m.acc < 0.5 && m.k !== 'wack');
+      const wc = wack.find(isCur);
+      if (wc && fundWeak.length) {
+        tips.push({ p: 1, t: `<b>${x.name}:</b> ${lk(x, wc)} ist wackelig (Treffer ${pc(wc.acc)} bei ${wc.n} Aufgaben), und auch Grundlagen aus früheren Klassen klappen noch nicht: ${fundWeak.slice(0, 3).map(m => `${lk(x, m)} ${pc(m.acc)} bei ${m.n} Aufgaben`).join(', ')}. Erst die Grundlagen festigen, dann zurück zum neuen Thema.` });
+        for (const m of wack.filter(m => m !== wc).slice(0, 1)) tips.push({ p: 2, t: `<b>${x.name}:</b> ${lk(x, m)} ist wackelig (Treffer ${pc(m.acc)} bei ${m.n} Aufgaben). Weiterüben, gern mit dem Arbeitsblatt auf Papier.` });
+      } else {
+        for (const m of wack.slice(0, 2)) tips.push({ p: 2, t: `<b>${x.name}:</b> ${lk(x, m)} ist wackelig (Treffer ${pc(m.acc)} bei ${m.n} Aufgaben). Weiterüben, gern mit dem Arbeitsblatt auf Papier.` });
+        for (const m of fundWeak.slice(0, 1)) tips.push({ p: 3, t: `<b>${x.name}:</b> Die Grundlage ${lk(x, m)} klappt noch nicht (${pc(m.acc)} bei ${m.n} Aufgaben). Noch einmal üben.` });
+      }
+      antipp.push(...ms.filter(m => m.n > 0 && m.n < 5));
+      const k = ms.filter(m => isCur(m) && m.st < 3 && m.n >= 5 && num(m.acc) !== null && m.acc >= 0.7).sort((a, b) => b.n - a.n)[0];
+      if (k && !ms.some(m => m.st >= 2)) kand.push(`${x.name}: ${lk(x, k)}`);
+      if (num(s.err) >= 10) fh.push(`<a href="${x.file}#fehlerheft">${x.name}</a> (${s.err})`);
+      for (const m of ms) if (m.st === 3) gut.push(`${x.name}: ${lk(x, m)} ★★★`); else if (m.n >= 10 && num(m.acc) !== null && m.acc >= 0.8) gut.push(`${x.name}: ${lk(x, m)} (${pc(m.acc)} bei ${m.n} Aufgaben)`);
+    }
+    if (antipp.length >= 5 && kand.length) tips.push({ p: 4, t: `Viele Themen sind nur angetippt (${antipp.length} mit weniger als 5 Aufgaben). Besser je Fach ein Thema durchziehen, bis es ★★ hat. Gute Kandidaten: ${kand.join(', ')}.` });
+    if (fh.length) tips.push({ p: 5, t: `Fehlerheft durchgehen: ${fh.join(', ')}. Dort stehen die Aufgaben, die noch nicht geklappt haben.` });
+    if (voc && voc.gr) {
+      const g = Object.values(voc.gr), b = g.reduce((a, y) => a + (num(y.bad) || 0), 0), si = g.reduce((a, y) => a + (num(y.sitzt) || 0), 0);
+      if (b >= 5) tips.push({ p: 5, t: `Vokabeln: ${b} Fehlerwörter im <a href="englisch/Englisch-Lernpfad.html#vokabeln">Vokabeltrainer</a> wiederholen.` });
+      if (si >= 10) gut.push(`${si} Vokabeln sitzen`);
+    }
+    const act7 = tot.slice(7).filter(Boolean).length;
+    if (act7 >= 4) gut.unshift(`an ${act7} der letzten 7 Tage geübt`);
+    else if (act7 <= 2) tips.push({ p: 3, t: `In den letzten 7 Tagen wurde an ${act7 ? act7 + (act7 === 1 ? ' Tag' : ' Tagen') : 'keinem Tag'} geübt. Kurz und oft hilft mehr: 15 Minuten an den meisten Tagen.` });
+    if (!tips.length && !gut.length) return '';
+    tips.sort((a, b) => a.p - b.p);
+    return `<div class="pgrec"><h4>Lernempfehlungen</h4>
+      ${gut.length ? `<p><b>Läuft gut:</b> ${gut.slice(0, 4).join(' · ')}</p>` : ''}
+      ${tips.length ? `<ol>${tips.slice(0, 6).map(x => `<li>${x.t}</li>`).join('')}</ol>` : '<p>Weiter so, gerade gibt es nichts Dringendes.</p>'}
+      <p class="m">Aus dem Lernstand in diesem Browser berechnet. Bei weniger als etwa 10 Aufgaben je Thema sind die Prozente nur ein erster Hinweis.</p></div>`;
+  };
   let h = `<div class="pgall">
     <div><b>${act} von 14</b><span>Tagen geübt</span></div>
     <div><b>${wk}</b><span>Aufgaben und Karten in den letzten 7 Tagen</span></div>
@@ -254,6 +303,7 @@ for (const el of document.querySelectorAll('.stand')) {
   </div>
   <div class="pgdays" role="img" aria-label="Aufgaben pro Tag in den letzten 14 Tagen, nach Fach">${days.map((d, i) => `<div title="${d.d}.: ${series.map(x => x.v[i] ? x.name + ' ' + x.v[i] : '').filter(Boolean).join(', ') || 'nichts'}"><span class="pgcol">${series.map(x => x.v[i] ? `<i style="height:${x.v[i] / mx * 100}%;background:${x.col}"></i>` : '').join('')}</span><b>${tot[i] || ''}</b><small>${d.w}<br>${d.d}.</small></div>`).join('')}</div>
   <div class="pgleg">${series.map(x => `<span><i style="background:${x.col}"></i>${x.name}</span>`).join('')}</div>
+  ${rec()}
   <div class="pgf">`;
   for (const x of D) {
     const s = x.s, link = `<a href="${x.file}#fortschritt">Details →</a>`;
@@ -273,7 +323,8 @@ for (const el of document.querySelectorAll('.stand')) {
     </div>`;
   }
   document.getElementById('pg').innerHTML = h + '</div>';
-})();
+};
+LPUebersicht();
 if (window.LPSich) { LPSich.kasten(document.getElementById('sich')); document.addEventListener('lernpfad-eingelesen', () => setTimeout(() => location.reload(), 1500)); }
 document.getElementById('pgpr').onclick = () => { try { window.print(); } catch (e) { /* gesperrt */ } };
 try { if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) { /* nicht verfügbar */ }

@@ -46,6 +46,14 @@ Zusätzlich zum Eintippen und Ankreuzen gibt es Aufgaben, bei denen man etwas be
 - In Englisch steht dazu der Stand der Vokabeln je Klassenstufe (Wörter, schon geübt, sitzt = Fach 4 oder 5, Fehlerwörter).
 - Ein Abschnitt erklärt den Eltern, wie man die Zahlen liest. Mit „Drucken“ wird die Seite ohne Menü gedruckt.
 - **Zugangsseite: „Lernfortschritt aller Fächer“.** Sie zeigt Übungstage und die Aufgaben der letzten 7 Tage über alle Fächer, die richtigen Aufgaben, Themen mit ★★★ und einen Balken je Tag, nach Fach gefärbt. Dazu kommt je Fach eine Karte mit Sternen, dem Stand in der aktuellen Klasse und im Fundament, dem Fehlerheft, „Daran arbeiten“, „Mal wiederholen“ und einem Link „Details →“ zur Fortschrittsseite des Fachs. Mit „Übersicht drucken“ wird nur dieser Teil gedruckt.
+- **Lernempfehlungen** (Kasten über den Fach-Karten): werden im Browser aus den Zusammenfassungen berechnet, nichts wird verschickt. Oben „Läuft gut“ (regelmäßiges Üben an mindestens 4 der letzten 7 Tage, Themen mit ★★★ oder mindestens 80 % bei 10 und mehr Aufgaben, sitzende Vokabeln), darunter höchstens sechs Empfehlungen, die wichtigsten zuerst:
+  1. wackeliges Thema der aktuellen Klasse, wenn zugleich Grundlagen aus früheren Klassen unter 50 % liegen (mindestens 3 Aufgaben): erst die Grundlagen festigen. Ob die Themen inhaltlich zusammenhängen, weiß die Seite nicht; sie nennt beides nur nebeneinander.
+  2. wackelige Themen (unter 70 % bei mindestens 5 Aufgaben), mit dem Hinweis aufs Arbeitsblatt
+  3. schwache Grundlage allein; weniger als 3 Übungstage in den letzten 7 Tagen
+  4. Fach noch nicht begonnen; viele nur angetippte Themen (mindestens 5 mit weniger als 5 Aufgaben), dann je Fach ein Thema zum Durchziehen bis ★★
+  5. Fehlerheft ab 10 Einträgen; Vokabeltrainer ab 5 Fehlerwörtern
+
+  Themennamen aus einer eingelesenen Datei werden als Text ausgegeben, Links nur für gültige Themen-Kennungen gebaut.
 - Die Zugangsseite liest dazu eine kleine Zusammenfassung, die jedes Fach beim Öffnen und nach jeder Aufgabe ablegt. Ein Fach, das seit diesem Stand noch nicht geöffnet wurde, zeigt „Fach einmal öffnen“. Übungstage werden ab diesem Stand gezählt; ältere Übungen fehlen im Tagesbalken, zählen aber bei Sternen und Aufgaben mit.
 - **Zum Wiederholen fällig:** Die Startseite zeigt die 4 Fundament-Themen (aus 1–4 und 5/6), die nie oder lange nicht geübt wurden oder eine Trefferquote unter 70 % haben.
 - **Lehrplan-Übersicht:** alle Kompetenzschwerpunkte aus 1–4, 5/6 und 7/8 mit Inhalten und Verweis auf das passende Modul.
