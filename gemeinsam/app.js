@@ -12,7 +12,7 @@ try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; }
 S.p = S.p || {}; S.last = S.last || {}; S.err = S.err || []; S.lv = S.lv || {}; S.done7 = S.done7 || {}; S.days = S.days || {}; if (S.mix === undefined) S.mix = true;
 // Jedes Fach legt zusätzlich eine kleine Zusammenfassung ab; die Zugangsseite zeigt daraus den Fortschritt aller Fächer
 const FACH = KEY.split('-')[0], SUMKEY = 'lernpfad7.sum.' + FACH;
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); localStorage.setItem(SUMKEY, JSON.stringify(summary())); } catch (e) { /* ohne Speicher weiter */ } };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); localStorage.setItem(SUMKEY, JSON.stringify(summary())); window.LPSich && LPSich.geaendert(); } catch (e) { /* ohne Speicher weiter */ } };
 const dayKey = (t = new Date()) => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
 const stat = (id, l) => (S.p[id] || {})[l] || { c: 0, a: 0 };
 const stars = id => [1, 2, 3].filter(l => stat(id, l).c >= GOAL).length;

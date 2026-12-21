@@ -1,4 +1,4 @@
-﻿# Prüft den ganzen Lernpfad: abgeleitete Dateien, Aufgaben, Seiten, Bedienung, Vokabeltrainer, Datenschutz.
+﻿# Prüft den ganzen Lernpfad: abgeleitete Dateien, Aufgaben, Seiten, Bedienung, Vokabeltrainer, Lernstand-Sicherung, Datenschutz.
 # Aufruf (Windows PowerShell, Edge muss installiert sein):
 #   powershell -ExecutionPolicy Bypass -File tests\test.ps1
 #   ... -Nur aufgaben,datenschutz     nur diese Prüfungen
@@ -97,6 +97,10 @@ try {
   if (Wollen 'bedienung') {
     Write-Host 'Bedienung (Karten, Zahlenstrahl, Winkel, Lesehilfe)'
     Zeige 'Mathe' (Lauf 'bedienung' 'mathe\Mathe-Lernpfad.html')
+  }
+  if (Wollen 'sicherung') {
+    Write-Host 'Lernstand sichern und einlesen'
+    foreach ($f in $faecher) { Zeige (Titel $f) (Lauf 'sicherung' "$f\$(Titel $f)-Lernpfad.html" -Seed) }
   }
   if (Wollen 'vokabeln') {
     Write-Host 'Vokabeltrainer: bösartige Wortliste'

@@ -5,6 +5,7 @@
 ## Was gespeichert wird
 - Fortschritt, Fehlerheft und Einstellungen speichert der **Browser auf dem jeweiligen Gerät** (localStorage, ein Schlüssel je Fach, z. B. `mathe-lernpfad-7.v1`; der Vokabeltrainer nutzt `englisch-vokabeln.v1`, dort liegen auch die eigenen Wörter; für die Übersicht auf der Zugangsseite legt jedes Fach zusätzlich `lernpfad7.sum.<fach>` ab, der Vokabeltrainer `lernpfad7.sum.vokabeln`). Die Lesehilfe („Ansicht“: Schriftgröße, Zeilenabstand, Farben) liegt unter `lernpfad7.ansicht`.
 - **Gesamtübersicht offline:** Auf der Website (und auf dem Tablet) sieht die Zugangsseite alle Fächer. Beim Doppelklick auf die Dateien klappt das in Edge und Chrome. Firefox trennt den Speicher je Datei; dort bleibt die Übersicht auf der Zugangsseite leer, die Seite „Fortschritt“ im Fach funktioniert aber.
+- **Sicherungsdatei:** Auf Wunsch wird der Lernstand in eine Datei geschrieben (`lernstand-klasse7.json`, siehe [Funktionen](funktionen.md)). Die Datei wählt man selbst aus; den Verweis darauf merkt sich der Browser in einer IndexedDB-Datenbank, den Zeitpunkt der letzten Sicherung im Schlüssel `lernpfad7.sicherung`. Es gibt keinen Server.
 - **Folge:** Ein anderer Rechner oder Browser beginnt bei null. Wer den Browserverlauf samt Websitedaten löscht, löscht auch den Fortschritt.
 - Die Seite enthält keine persönlichen Daten. Es gibt kein Konto, keine Statistik und keine Werbung.
 

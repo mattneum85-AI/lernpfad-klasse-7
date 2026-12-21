@@ -49,8 +49,10 @@ function viewProg() {
         <li><b>✓ Unterricht:</b> im Thema angehakt, dass es in der Schule schon dran war.</li>
         <li>Der Fortschritt liegt nur in diesem Browser auf diesem Gerät. Auf einem anderen Gerät beginnt er bei null.</li>
       </ul>
+      <div id="sich" class="noprint"></div>
       <div class="btns noprint"><button class="b pri" id="pgpr">Drucken</button><a class="b" href="#mix">Mischtraining starten</a></div>
     </div>`;
+  if (window.LPSich) LPSich.kasten(main.querySelector('#sich'));
   main.querySelector('#pgpr').onclick = () => { try { window.print(); } catch (e) { /* in der Vorschau gesperrt */ } };
 }
 return { viewProg };

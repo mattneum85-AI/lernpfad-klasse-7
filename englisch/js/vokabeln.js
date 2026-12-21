@@ -851,7 +851,7 @@ const KEY = 'englisch-vokabeln.v1';
 let V = {};
 try { V = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { V = {}; }
 V.days = V.days || {}; V.lv = V.lv || 2; V.gr = V.gr || { gs: 1, 5: 1, 6: 1, 7: 1, own: 1 }; V.it = V.it || {}; V.step = V.step || 0; V.own = V.own || []; V.tot = V.tot || { c: 0, a: 0 }; V.only = !!V.only;
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(V)); localStorage.setItem('lernpfad7.sum.vokabeln', JSON.stringify(vsum())); } catch (e) { /* ohne Speicher weiter */ } };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(V)); localStorage.setItem('lernpfad7.sum.vokabeln', JSON.stringify(vsum())); window.LPSich && LPSich.geaendert(); } catch (e) { /* ohne Speicher weiter */ } };
 const dayKey = (t = new Date()) => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
 // Stand je Klassenstufe: Wörter gesehen, sitzen (Fach 4 oder 5), Fehlerwörter
 function vstat() {

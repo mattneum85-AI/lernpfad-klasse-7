@@ -31,6 +31,7 @@ Der Aufruf dauert einige Minuten. Mit `-Nur aufgaben,datenschutz` laufen nur ein
 | `seiten` | alle Seiten, jedes Thema in allen Stufen, Arbeitsblatt (60/40/6 Aufgaben), Fehlerheft, Mischtraining, Fortschritt mit Übungsdaten, tote Links |
 | `bedienung` | Karten legen (Tippen, Ziehen, Pfeiltasten), Zahlenstrahl, Winkel, Fokus, Lesehilfe, Arbeitsblatt mit Hand-Aufgaben (Mathe) |
 | `vokabeln` | Wächter: Eine absichtlich bösartige Wortliste (HTML und Skripte in Wort, Thema und Satz) darf in keiner Stufe fremdes HTML einfügen oder Code ausführen |
+| `sicherung` | Lernstand-Datei: Format, nur bekannte Schlüssel, Einlesen auf leerem Gerät, weiter fortgeschrittener Stand wird nie überschrieben, kaputte und bösartige Dateien (Text statt Zahl, fremde Schlüssel) werden abgewiesen, Kasten auf der Fortschrittsseite |
 | `datenschutz` | zur Laufzeit: nichts wird von außen geladen, die Sicherheitsregel sperrt fremde Bilder, Abrufe, Skripte und Rahmen, nur bekannte Speicherschlüssel, keine Cookies; für Einzeldateien, Ordner-Version und Zugangsseite |
 | `ordner` | Ordner-Version und Zugangsseite laden ohne Fehler und zeigen Inhalt |
 
