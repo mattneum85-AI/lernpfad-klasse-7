@@ -51,6 +51,25 @@
     setTimeout(() => URL.revokeObjectURL(url), 2000); merke('datei'); return true;
   }
 
+  // ---------- Teilen (Handy): Teilen-Menü mit der Datei, z. B. an die OneDrive-App. Die Seite selbst schickt nichts ins Netz. ----------
+  // Manche Browser (Chrome auf Android) teilen keine .json-Dateien; dann dieselbe Datei als .txt.
+  const teilDatei = () => {
+    try {
+      if (typeof navigator.share !== 'function' || typeof navigator.canShare !== 'function' || typeof File !== 'function') return null;
+      for (const [name, typ] of [[DATEI, 'application/json'], [DATEI.replace(/\.json$/, '.txt'), 'text/plain']]) {
+        if (navigator.canShare({ files: [new File(['{}'], name, { type: typ })] })) return [name, typ];
+      }
+    } catch (e) { /* kein Teilen */ }
+    return null;
+  };
+  const kannTeilen = () => !!teilDatei();
+  // Ergebnis: 'ok' | 'abbruch' | 'fehler'
+  async function teilen() {
+    const art = teilDatei(); if (!art) return 'fehler';
+    try { await navigator.share({ files: [new File([text()], art[0], { type: art[1] })], title: 'Lernstand Klasse 7' }); merke('geteilt'); return 'ok'; }
+    catch (e) { return e && e.name === 'AbortError' ? 'abbruch' : 'fehler'; }
+  }
+
   // ---------- Automatisch mitschreiben (File System Access API, nur Edge/Chrome am Rechner) ----------
   const kann = () => typeof window.showSaveFilePicker === 'function' && !!window.indexedDB;
   const idb = (modus, fn) => new Promise(res => {
@@ -75,7 +94,9 @@
     schreibt = true;
     try {
       if (!(await freigabe(false))) { zustand = 'wartet'; return; }
-      const w = await handle.createWritable(); await w.write(text()); await w.close();
+      // Hat inzwischen ein anderes Gerät die Datei ersetzt (z. B. das Handy über OneDrive), dessen weiteren Stand zuerst übernehmen
+      try { const t = await (await handle.getFile()).text(); if (t.trim()) { const r = einlesen(t); if (r.neu && r.neu.length) document.dispatchEvent(new Event('lernpfad-eingelesen')); } } catch (e) { /* leer oder unlesbar: einfach schreiben */ }
+      const w =await handle.createWritable(); await w.write(text()); await w.close();
       zustand = 'bereit'; merke('auto');
     } catch (e) { zustand = 'fehler'; } finally { schreibt = false; melde(); if (nochmal) { nochmal = false; schreibe(); } }
   }
@@ -108,7 +129,7 @@
     if (!document.getElementById('sich-css')) { const st = document.createElement('style'); st.id = 'sich-css'; st.textContent = CSS; document.head.append(st); }
     host.className = (host.className + ' sich').trim();
     const zeige = () => {
-      const st = status(), auto = kann();
+      const st = status(), auto = kann(), teil = !auto && kannTeilen();
       let z;
       if (zustand === 'bereit') z = `<b>Automatische Sicherung läuft.</b> Beim Üben wird die gewählte Datei mitgeschrieben${st.at ? ' (zuletzt ' + ago(st.at) + ')' : ''}.`;
       else if (zustand === 'wartet') z = '<b>Automatische Sicherung wartet.</b> Der Browser braucht für diese Sitzung einmal die Freigabe für die Datei.';
@@ -120,16 +141,19 @@
           ${zustand === 'wartet' ? '<button class="b pri" type="button" data-a="fort">Sicherung fortsetzen</button>' : ''}
           ${auto && zustand === 'aus' ? '<button class="b pri" type="button" data-a="verb">Automatisch in eine Datei sichern …</button>' : ''}
           ${auto && zustand !== 'aus' ? '<button class="b" type="button" data-a="trenn">Automatik beenden</button>' : ''}
-          <button class="b${auto ? '' : ' pri'}" type="button" data-a="dl">Lernstand als Datei laden</button>
+          ${teil ? '<button class="b pri" type="button" data-a="teil">In OneDrive sichern …</button>' : ''}
+          <button class="b${auto || teil ? '' : ' pri'}" type="button" data-a="dl">Lernstand als Datei laden</button>
           <button class="b" type="button" data-a="ein">Datei einlesen …</button>
-          <input type="file" accept=".json,application/json" hidden>
+          <input type="file" accept=".json,.txt,application/json,text/plain" hidden>
         </div>
         <p class="note" id="sichmsg" role="status"></p>
-        <p class="note">${auto ? 'Tipp: Die Datei in einem Ordner speichern, der sich mit dem Handy oder Rechner der Eltern abgleicht (z. B. OneDrive oder Familien-Cloud). ' : 'Auf diesem Gerät kann der Browser nicht von selbst in eine Datei schreiben; dafür gibt es „als Datei laden“. '}Die Eltern öffnen den Lernpfad auf ihrem Gerät und lesen die Datei dort mit „Datei einlesen“ ein. Die Datei bleibt bei euch, es wird nichts ins Internet geschickt.</p>`;
+        <p class="note">${auto ? 'Tipp: Die Datei in einem Ordner speichern, der sich mit dem Handy oder Rechner der Eltern abgleicht (z. B. OneDrive oder Familien-Cloud). ' : teil ? '„In OneDrive sichern“ öffnet das Teilen-Menü: dort OneDrive wählen und den gemeinsamen Ordner, z. B. „Lernpfad“. Eine vorhandene Datei dabei ersetzen. ' : 'Auf diesem Gerät kann der Browser nicht von selbst in eine Datei schreiben; dafür gibt es „als Datei laden“. '}Die Eltern öffnen den Lernpfad auf ihrem Gerät und lesen die Datei dort mit „Datei einlesen“ ein. Die Datei bleibt bei euch, es wird nichts ins Internet geschickt.</p>`;
       const msg = t => { host.querySelector('#sichmsg').textContent = t; };
       const fi = host.querySelector('input[type=file]');
       host.querySelector('[data-a=dl]').onclick = () => { herunterladen(); msg('Die Datei „' + DATEI + '“ wurde geladen (siehe Downloads).'); zeige(); };
       host.querySelector('[data-a=ein]').onclick = () => fi.click();
+      const te = host.querySelector('[data-a=teil]');
+      if (te) te.onclick = async () => { const r = await teilen(); zeige(); msg(r === 'ok' ? 'Übergeben. Liegt die Datei in OneDrive, kann sie auf dem anderen Gerät mit „Datei einlesen“ geöffnet werden.' : r === 'abbruch' ? 'Nicht gesichert (abgebrochen).' : 'Teilen ging nicht. Bitte „Lernstand als Datei laden“ nehmen.'); };
       fi.onchange = async () => { const f = fi.files[0]; if (!f) return; const r = einlesen(await f.text()); zeige(); host.querySelector('#sichmsg').textContent = r.text; if (r.neu && r.neu.length) document.dispatchEvent(new Event('lernpfad-eingelesen')); };
       const v = host.querySelector('[data-a=verb]'), fo = host.querySelector('[data-a=fort]'), tr = host.querySelector('[data-a=trenn]');
       if (v) v.onclick = async () => { const ok = await verbinden(); zeige(); if (ok) host.querySelector('#sichmsg').textContent = 'Fertig: Der bisherige Stand ist in der Datei, ab jetzt wird mitgeschrieben.'; };
@@ -139,5 +163,5 @@
     zeige.host = host; lauscher.add(zeige); bereit.then(zeige); zeige();
   }
 
-  window.LPSich = { geaendert, kasten, daten, text, einlesen, herunterladen, menge, FORMAT, kann, get zustand() { return zustand; } };
+  window.LPSich = { geaendert, kasten, daten, text, einlesen, herunterladen, teilen, kannTeilen, menge, FORMAT, kann, get zustand() { return zustand; } };
 })();

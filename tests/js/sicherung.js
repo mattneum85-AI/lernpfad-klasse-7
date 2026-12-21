@@ -46,5 +46,8 @@ T.start(async () => {
   ok(!!host && /sichern/i.test(host.textContent), 'Fortschrittsseite zeigt den Sicherungskasten');
   ok(!!host.querySelector('[data-a=dl]') && !!host.querySelector('[data-a=ein]') && !!host.querySelector('input[type=file]'), 'Kasten hat „als Datei laden“ und „Datei einlesen“');
   ok(!/NaN|undefined|\[object/.test(host.textContent), 'kein NaN/undefined im Kasten');
+  ok(typeof S.teilen === 'function' && typeof S.kannTeilen() === 'boolean', 'Teilen-Funktion vorhanden');
+  ok(!!host.querySelector('[data-a=teil]') === (!S.kann() && S.kannTeilen()), 'Knopf „In OneDrive sichern“ nur, wo geteilt werden kann und keine Automatik geht');
+  ok(/\.txt/.test(host.querySelector('input[type=file]').accept), 'Einlesen nimmt auch die .txt-Datei vom Handy');
   // Der Download selbst wird hier nicht ausgelöst (im Browser ohne Fenster würde er den Test aufhalten).
 });
