@@ -7,6 +7,8 @@ Schulbegleitender Lernpfad für die 7. Klasse am Gymnasium in Sachsen-Anhalt, au
 - **Chemie:** Rüstzeug aus Physik und Mathe, dazu Klasse 7/8
 - **Biologie:** Fundament Klasse 5/6, dazu Klasse 7/8
 - **Englisch:** Fundament Klasse 5/6 (Grammatik), dazu Klasse 7/8 mit Landeskunde und Redemitteln; Antworten werden getippt, Sätze lassen sich vorlesen; Vokabeltrainer mit Karteikasten (Wörter aus Klasse 3/4 bis 7, eigene Wörter einfügbar)
+- **Geographie:** Fundament Klasse 5/6 (Erde, Deutschland, Europa), dazu Klasse 7/8 nach den Kapiteln von Diercke 7/8; Klimadiagramme lesen und auswerten
+- **Geschichte:** Fundament Klasse 5/6 (Frühgeschichte bis mittelalterliche Stadt), dazu Klasse 7/8 (Klasse 7: Entdeckungen bis Französische Revolution; Klasse 8: 19. Jahrhundert); Zeitstrahl-Aufgaben und Quellenkritik
 
 Jedes Fach bietet:
 - Merkwissen
@@ -15,7 +17,7 @@ Jedes Fach bietet:
 - Fortschrittsseite für Kind und Eltern (je Thema und Stufe, letzte 14 Tage, druckbar); die Zugangsseite zeigt den Stand aller Fächer
 - Arbeitsblätter zum Ausdrucken mit Wissensabfrage („Das brauchst du“) und Lösungsblatt
 - Übungen zum Anfassen bzw. Versuche zum Selbermachen
-- Aufgaben für die Hand am Bildschirm: Karten ordnen und zuordnen, Punkt auf dem Zahlenstrahl verschieben, Winkel einstellen
+- Aufgaben für die Hand am Bildschirm: Karten ordnen und zuordnen, Punkt auf dem Zahlenstrahl oder Zeitstrahl verschieben, Winkel einstellen
 - Merkwissen in aufklappbaren Abschnitten mit „Das musst du können“ zum Selbst-Abfragen
 - Lesehilfe „Ansicht“: größere Schrift, weiterer Zeilenabstand, hell oder dunkel
 
@@ -28,7 +30,7 @@ Alles läuft offline im Browser, ohne Anmeldung. Der Fortschritt bleibt im Brows
 
 ## Ändern
 
-Die Quelltexte liegen in `gemeinsam/`, `mathe/js/`, `physik/js/`, `chemie/js/`, `biologie/js/` und `englisch/js/`. Nach jeder Änderung die Einzeldateien neu bauen:
+Die Quelltexte liegen in `gemeinsam/`, `mathe/js/`, `physik/js/`, `chemie/js/`, `biologie/js/`, `englisch/js/`, `geographie/js/` und `geschichte/js/`. Nach jeder Änderung die Einzeldateien neu bauen:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File build.ps1
