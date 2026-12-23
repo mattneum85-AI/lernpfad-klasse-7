@@ -10,7 +10,7 @@ T.start(async () => {
     T.ok(getComputedStyle(document.documentElement).getPropertyValue('--band') !== '' , 'Gestaltung (app.css) geladen');
     await T.go('#' + LP.MODS[0].id); T.ok(!!document.getElementById('card'), 'Modulseite mit Übungsheft');
   } else {
-    T.ok(document.querySelectorAll('a.card').length === 5, 'Zugangsseite: 5 Fächer-Karten');
+    T.ok(document.querySelectorAll('a.card').length === 7, 'Zugangsseite: 7 Fächer-Karten');
     T.ok(document.querySelectorAll('a.card').length > 0 && [...document.querySelectorAll('a.card')].every(a => /-Lernpfad\.html$/.test(a.getAttribute('href'))), 'Karten verweisen auf die Einzeldateien');
     T.ok(!!document.querySelector('details.lh') && !!document.querySelector('.skip'), 'Lesehilfe „Ansicht“ und Sprunglink vorhanden');
     T.ok(!!document.getElementById('pg'), 'Bereich „Lernfortschritt aller Fächer“ vorhanden');

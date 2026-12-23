@@ -17,6 +17,7 @@ T.start(async () => {
     if (!(m.gens[4] || []).length) err.push(`${m.id}: keine Profi-Aufgaben`);
     if (!(LP.ACT || {})[m.id]) err.push(`${m.id}: keine Übung „zum Anfassen“`);
   }
+  if ((LP.ILLMISS || []).length) err.push('Bilder ohne passenden Abschnitt im Merkwissen: ' + LP.ILLMISS.join(', '));
   T.list(err.splice(0), `${LP.MODS.length} Module: Aufbau, Wissensfragen, Merkwissen, Übungen vollständig`, 'Aufbau');
   // 2) Aufgaben erzeugen und prüfen
   const musterAntwort = sp => {

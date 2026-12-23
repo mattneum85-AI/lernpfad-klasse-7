@@ -1,0 +1,19 @@
+{
+  "titel": "Geschichte-Lernpfad Klasse 7",
+  "marke": "Geschichte-Lernpfad 7",
+  "beschreibung": "Ein interaktiver Geschichte-Lernpfad für die 7. Klasse am Gymnasium in Sachsen-Anhalt nach dem Fachlehrplan: Fundament 5/6 (Quellen und Zeitrechnung, Frühgeschichte mit der Himmelsscheibe von Nebra, Ägypten, Athen und Rom, frühes Mittelalter mit Otto dem Großen, Grundherrschaft und mittelalterliche Stadt) und 7/8 (Entdeckungen, Reformation, Absolutismus, Französische Revolution, Freiheit und Einheit, Industrialisierung, Kaiserreich, Imperialismus und Kolonialismus). Merkwissen mit Skizzen, Aufgaben in drei Stufen plus Profi-Stufe, Zeitstrahl-Aufgaben, Mischtraining, Fehlerheft, druckbare Arbeitsblätter und Ideen zum Basteln und Nachspielen.",
+  "themeColor": "#7c2234",
+  "dataFach": "geschichte",
+  "navExtra": [],
+  "skripte": [
+    "js/h56.js",
+    "js/h78a.js",
+    "js/h78b.js",
+    "js/bilder.js",
+    "js/praxis.js",
+    "js/profi.js",
+    "js/wissen.js",
+    "js/fach.js",
+    "js/hand.js"
+  ]
+}

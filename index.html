@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lernpfad Klasse 7</title>
-<meta name="claude:search" content="Zugangsseite zu den Lernpfaden für die 7. Klasse am Gymnasium in Sachsen-Anhalt: Mathematik, Physik, Chemie, Biologie und Englisch, jeweils mit Wiederholung der Grundlagen, Übungsaufgaben in drei Stufen, Arbeitsblättern zum Ausdrucken und Übungen zum Anfassen.">
+<meta name="claude:search" content="Zugangsseite zu den Lernpfaden für die 7. Klasse am Gymnasium in Sachsen-Anhalt: Mathematik, Physik, Chemie, Biologie, Englisch, Geographie und Geschichte, jeweils mit Wiederholung der Grundlagen, Übungsaufgaben in drei Stufen, Arbeitsblättern zum Ausdrucken und Übungen zum Anfassen.">
 <!-- Datenschutz: Die Seite lädt nichts aus dem Internet. Die Regel unten sperrt fremde Server (Schriften liegen in gemeinsam/schrift). -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="stylesheet" href="gemeinsam/schrift.css">
@@ -31,6 +31,8 @@ main.wrap{padding-top:clamp(28px,5vw,48px);padding-bottom:56px}
 .card.chemie{--c:#5b2d8e;--t:light-dark(#f5f0fc,#1d1530)}
 .card.biologie{--c:#2f6b2f;--t:light-dark(#f0f8ee,#14240f)}
 .card.englisch{--c:#1f3a6e;--t:light-dark(#f1f4fb,#121a2e)}
+.card.geographie{--c:#8a5a14;--t:light-dark(#fbf5ea,#231a0c)}
+.card.geschichte{--c:#7c2234;--t:light-dark(#fbf0f2,#22101a)}
 .card:hover,.card:focus-visible{border-color:var(--c);transform:translateY(-2px)}
 .card .top{background:var(--c);color:#fff;padding:20px 22px 18px}
 .card .top small{display:block;opacity:.85;font-size:14px}
@@ -68,7 +70,7 @@ h3{margin:44px 0 10px;font-size:20px}
 .pgleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .pgf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
 .pgf>div{--c:#1d3fc4;border:1.5px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:12px 16px}
-.pgf .physik{--c:#0b6b61}.pgf .chemie{--c:#5b2d8e}.pgf .biologie{--c:#2f6b2f}.pgf .englisch{--c:#1f3a6e}
+.pgf .physik{--c:#0b6b61}.pgf .chemie{--c:#5b2d8e}.pgf .biologie{--c:#2f6b2f}.pgf .englisch{--c:#1f3a6e}.pgf .geographie{--c:#8a5a14}.pgf .geschichte{--c:#7c2234}
 .pgf h4{margin:0 0 6px;font-size:18px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .pgf h4 a{font-size:14px;font-weight:600;color:light-dark(var(--c),#fff)}
 .pgbar{height:10px;border-radius:99px;background:var(--grid);overflow:hidden;margin:2px 0 6px}
@@ -159,6 +161,30 @@ footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--mut);fon
         <span class="go">Englisch öffnen →</span>
       </div>
     </a>
+    <a class="card geographie" href="geographie/Geographie-Lernpfad.html">
+      <div class="top"><small>Geographie</small><h2>Geographie-Lernpfad 7</h2></div>
+      <div class="body">
+        <p class="stand" data-key="geographie-lernpfad-7.v1"></p>
+        <ul>
+          <li>Fundament Klasse 5/6: die Erde als Planet, Deutschland, Europa</li>
+          <li>Klasse 7/8: Gradnetz, Zeit- und Klimazonen, Orient, Tropen Afrikas, Plattentektonik und Gesteine, Asien mit China und Indien, Russland, Weltmeer und Polargebiete</li>
+          <li>Klimadiagramme lesen und zeichnen, Modelle bauen: Bruchscholle, Faltengebirge, Flusslauf</li>
+        </ul>
+        <span class="go">Geographie öffnen →</span>
+      </div>
+    </a>
+    <a class="card geschichte" href="geschichte/Geschichte-Lernpfad.html">
+      <div class="top"><small>Geschichte</small><h2>Geschichte-Lernpfad 7</h2></div>
+      <div class="body">
+        <p class="stand" data-key="geschichte-lernpfad-7.v1"></p>
+        <ul>
+          <li>Fundament Klasse 5/6: Quellen und Zeitrechnung, Frühgeschichte, Ägypten, Athen und Rom, Otto der Große, Leben im Mittelalter</li>
+          <li>Klasse 7/8: Entdeckungen, Reformation, Absolutismus, Französische Revolution, Einheit und Freiheit, Industrialisierung, Kaiserreich, Imperialismus</li>
+          <li>Zeitstrahl-Aufgaben, Quellen prüfen, Basteln und Nachspielen: Himmelsscheibe, Buchdruck, Volksversammlung</li>
+        </ul>
+        <span class="go">Geschichte öffnen →</span>
+      </div>
+    </a>
     <div class="card soon"><p><b>Weitere Fächer</b><br>folgen nach und nach.</p></div>
   </div>
 
@@ -212,6 +238,18 @@ footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--mut);fon
       </ul>
     </div>
     <div>
+      <h4>Geographie – Lehrplan</h4>
+      <ul>
+        <li><a href="https://lisa.sachsen-anhalt.de/fileadmin/Bibliothek/Politik_und_Verwaltung/MK/LISA/Unterricht/Lehrplaene/Gym/Anpassung_2022/FLP_Geo_Gym_010822_swd.pdf" target="_blank" rel="noopener noreferrer">Fachlehrplan Gymnasium, Stand 2022</a><small>Klasse 5/6 und 7/8, Kompetenzschwerpunkte und Fachbegriffe</small></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Geschichte – Lehrplan</h4>
+      <ul>
+        <li><a href="https://www.bildung-lsa.de/files/b45de329c361a40a2f0a7211902d5815/FLP_Geschichte_Gym_01082022_swd.pdf" target="_blank" rel="noopener noreferrer">Fachlehrplan Gymnasium, Stand 2022</a><small>Klasse 5/6 und 7/8, Kompetenzschwerpunkte und Fachpraktika</small></li>
+      </ul>
+    </div>
+    <div>
       <h4>Zum Abgleich</h4>
       <ul>
         <li><a href="https://www.frustfrei-lernen.de/mathematik/mathematik-uebersicht.html" target="_blank" rel="noopener noreferrer">frustfrei-lernen.de – Mathematik</a><small>Klasse <a href="https://www.frustfrei-lernen.de/mathematik/mathematik-5-klasse.html" target="_blank" rel="noopener noreferrer">5</a> · <a href="https://www.frustfrei-lernen.de/mathematik/mathematik-6-klasse.html" target="_blank" rel="noopener noreferrer">6</a> · <a href="https://www.frustfrei-lernen.de/mathematik/mathematik-7-klasse.html" target="_blank" rel="noopener noreferrer">7</a></small></li>
@@ -237,7 +275,7 @@ for (const el of document.querySelectorAll('.stand')) {
 // Gesamtübersicht: Jedes Fach legt beim Üben eine Zusammenfassung ab (lernpfad7.sum.<fach>)
 // Als Funktion, damit die Tests sie mit einem anderen Lernstand neu zeichnen können
 window.LPUebersicht = () => {
-  const F = [['mathe', 'Mathematik', 'mathe/Mathe-Lernpfad.html', '#1d3fc4'], ['physik', 'Physik', 'physik/Physik-Lernpfad.html', '#0b6b61'], ['chemie', 'Chemie', 'chemie/Chemie-Lernpfad.html', '#5b2d8e'], ['biologie', 'Biologie', 'biologie/Biologie-Lernpfad.html', '#2f6b2f'], ['englisch', 'Englisch', 'englisch/Englisch-Lernpfad.html', '#5b7fc4']];
+  const F = [['mathe', 'Mathematik', 'mathe/Mathe-Lernpfad.html', '#1d3fc4'], ['physik', 'Physik', 'physik/Physik-Lernpfad.html', '#0b6b61'], ['chemie', 'Chemie', 'chemie/Chemie-Lernpfad.html', '#5b2d8e'], ['biologie', 'Biologie', 'biologie/Biologie-Lernpfad.html', '#2f6b2f'], ['englisch', 'Englisch', 'englisch/Englisch-Lernpfad.html', '#5b7fc4'], ['geographie', 'Geographie', 'geographie/Geographie-Lernpfad.html', '#b07a2a'], ['geschichte', 'Geschichte', 'geschichte/Geschichte-Lernpfad.html', '#a3405a']];
   const get = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
   const dk = t => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
   const ago = t => { if (!t) return '–'; const d = Math.floor((Date.now() - t) / 864e5); return d <= 0 ? 'heute' : d === 1 ? 'gestern' : `vor ${d} Tagen`; };

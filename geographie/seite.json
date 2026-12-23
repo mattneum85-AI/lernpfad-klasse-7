@@ -1,0 +1,19 @@
+{
+  "titel": "Geographie-Lernpfad Klasse 7",
+  "marke": "Geographie-Lernpfad 7",
+  "beschreibung": "Ein interaktiver Geographie-Lernpfad für die 7. Klasse am Gymnasium in Sachsen-Anhalt nach dem Fachlehrplan: Fundament 5/6 (Planet Erde, Deutschland, Europa) und 7/8 (räumliche Ordnungssysteme mit Gradnetz, Zeitzonen und Klimazonen, Orient, Tropen und subsaharisches Afrika, Plattentektonik und Gesteine, Ost-, Süd- und Südostasien mit China und Indien, Russland, Weltmeer und Polargebiete). Merkwissen mit Skizzen und Klimadiagrammen, Aufgaben in drei Stufen plus Profi-Stufe, Mischtraining, Fehlerheft, druckbare Arbeitsblätter und Modelle zum Selberbauen.",
+  "themeColor": "#8a5a14",
+  "dataFach": "geographie",
+  "navExtra": [],
+  "skripte": [
+    "js/g56.js",
+    "js/g78a.js",
+    "js/g78b.js",
+    "js/bilder.js",
+    "js/praxis.js",
+    "js/profi.js",
+    "js/wissen.js",
+    "js/fach.js",
+    "js/hand.js"
+  ]
+}

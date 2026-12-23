@@ -42,7 +42,7 @@ $cssCache = @{
 Write-Output 'Schriften:'
 foreach ($k in $cssCache.Keys) { Save-Out (Join-Path $root "gemeinsam\$k") $cssCache[$k] }
 
-$faecher = @(@{ dir = 'mathe'; out = 'Mathe-Lernpfad.html' }, @{ dir = 'physik'; out = 'Physik-Lernpfad.html' }, @{ dir = 'chemie'; out = 'Chemie-Lernpfad.html' }, @{ dir = 'biologie'; out = 'Biologie-Lernpfad.html' }, @{ dir = 'englisch'; out = 'Englisch-Lernpfad.html' })
+$faecher = @(@{ dir = 'mathe'; out = 'Mathe-Lernpfad.html' }, @{ dir = 'physik'; out = 'Physik-Lernpfad.html' }, @{ dir = 'chemie'; out = 'Chemie-Lernpfad.html' }, @{ dir = 'biologie'; out = 'Biologie-Lernpfad.html' }, @{ dir = 'englisch'; out = 'Englisch-Lernpfad.html' }, @{ dir = 'geographie'; out = 'Geographie-Lernpfad.html' }, @{ dir = 'geschichte'; out = 'Geschichte-Lernpfad.html' })
 $vorlage = Read-Text (Join-Path $root 'gemeinsam\fach-vorlage.html')
 foreach ($f in $faecher) {
   $dir = Join-Path $root $f.dir

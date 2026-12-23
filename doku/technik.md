@@ -25,6 +25,7 @@ learning course/
 │   ├── seite-druck.js         Seite Arbeitsblatt zum Ausdrucken
 │   ├── seite-fortschritt.js   Seite Fortschritt für Kind und Eltern
 │   ├── seite-lehrplan.js      Seite Lehrplan
+│   ├── sicherung.js           Lernstand sichern, teilen (OneDrive) und einlesen; Kasten auf Zugangsseite und Fortschrittsseite
 │   ├── tabellen.js            beschriftet Tabellenzellen für das Handy
 │   ├── fach-vorlage.html      gemeinsame Vorlage für die `index.html` aller Fächer
 │   └── app.css                Gestaltung inkl. Druck-Layout (A4); jedes Fach hat eine eigene Farbe (data-fach)
@@ -45,10 +46,18 @@ learning course/
 │   ├── Biologie-Lernpfad.html fertige Einzeldatei (wird gebaut)
 │   ├── index.html
 │   └── js/  b56.js (Fundament 5/6, Helfer LP.BIO), b78a.js (Zelle, Mikroorganismen, Wirbellose), b78b.js (Mensch, Stoffwechsel der Pflanzen), bilder.js (Skizzen), praxis.js (Versuche), profi.js (Profi-Stufe), wissen.js (Wissensfragen), fach.js, hand.js (Aufgaben für die Hand)
-└── englisch/
-    ├── Englisch-Lernpfad.html fertige Einzeldatei (wird gebaut)
+├── englisch/
+│   ├── Englisch-Lernpfad.html fertige Einzeldatei (wird gebaut)
+│   ├── index.html
+│   └── js/  e56.js (Fundament 5/6, Verbtabellen und Helfer LP.EN), e78a.js (Zeiten, Adjektive, Passiv, if-Sätze), e78b.js (Relativsätze, Reflexivpronomen, indirekte Rede, tags, Gerundium, Landeskunde, Redemittel), bilder.js (Zeitstrahlen), praxis.js (Zum Anfassen), profi.js (Profi-Stufe), wissen.js (Wissensfragen), fach.js, vokabeln.js (Vokabeltrainer mit Wortlisten, Zusatzseite #vokabeln), vokbsp.js (Beispielsätze zum Vokabeltrainer), hand.js (Aufgaben für die Hand)
+├── geographie/
+│   ├── Geographie-Lernpfad.html fertige Einzeldatei (wird gebaut)
+│   ├── index.html
+│   └── js/  g56.js (Fundament 5/6, Klimadaten und Klimadiagramme LP.GEO), g78a.js (Ordnungssysteme, Orient, Tropen), g78b.js (Erdgestalt, Asien, Russland, Weltmeer), bilder.js (Skizzen und Beispiel-Klimadiagramme), praxis.js (Modelle und Versuche), profi.js, wissen.js, fach.js (mit Schulbuch-Zuordnung), hand.js
+└── geschichte/
+    ├── Geschichte-Lernpfad.html fertige Einzeldatei (wird gebaut)
     ├── index.html
-    └── js/  e56.js (Fundament 5/6, Verbtabellen und Helfer LP.EN), e78a.js (Zeiten, Adjektive, Passiv, if-Sätze), e78b.js (Relativsätze, Reflexivpronomen, indirekte Rede, tags, Gerundium, Landeskunde, Redemittel), bilder.js (Zeitstrahlen), praxis.js (Zum Anfassen), profi.js (Profi-Stufe), wissen.js (Wissensfragen), fach.js, vokabeln.js (Vokabeltrainer mit Wortlisten, Zusatzseite #vokabeln), vokbsp.js (Beispielsätze zum Vokabeltrainer), hand.js (Aufgaben für die Hand)
+    └── js/  h56.js (Fundament 5/6, Helfer LP.GES für Jahreszahlen und Zeitleisten), h78a.js (Entdeckungen bis Französische Revolution, Klasse 7), h78b.js (Freiheit und Einheit bis Imperialismus, Klasse 8), bilder.js (Skizzen), praxis.js (Basteln, Nachspielen, Erkunden), profi.js, wissen.js, fach.js, hand.js (Zeitstrahl-Aufgaben)
 ```
 
 Jedes Fach legt in `fach.js` fest:
@@ -59,7 +68,7 @@ Jedes Fach legt in `fach.js` fest:
 
 Zusatzseiten wie den Vokabeltrainer hängt ein Fach über `LP.CFG.views` (Name → Funktion, die die Seite zeichnet) und `LP.CFG.acts` (Knopf auf der Startseite) an; den Menüpunkt und die Skripte trägt man in `seite.json` des Fachs ein (`navExtra`, `skripte`). Die `index.html` eines Fachs wird nie von Hand geändert: Sie entsteht aus `gemeinsam/fach-vorlage.html` und `seite.json`.
 
-Ein neues Fach bekommt einen eigenen Ordner nach diesem Muster (mit `seite.json`), eine Zeile in `build.ps1` und eine Karte in `index.html`.
+Ein neues Fach bekommt einen eigenen Ordner nach diesem Muster (mit `seite.json`), eine Zeile in `build.ps1` und `tests/test.ps1`, eine Farbzeile `:root[data-fach=…]` in `gemeinsam/app.css`, einen Eintrag in `FAECHER` von `gemeinsam/sicherung.js` und in der Dateiliste von `sw.js`, eine Karte, eine Farbe (`.card.…`, `.pgf .…`) und einen Eintrag im Feld `F` der Übersicht in `index.html` sowie die erwartete Kartenzahl in `tests/js/ordner.js`.
 
 **Die Oberfläche in Teilen:** `app.js` hält den Zustand und die Helfer und reicht sie als Objekt `X` an die vier Seitenskripte `seite-*.js` weiter. Jede Seite liefert ihre Ansichten zurück (`viewStart`, `viewMod`, …); `route()` in `app.js` ruft sie auf. Die Seitenskripte müssen vor `app.js` geladen werden (steht in der Vorlage). Das globale Objekt `LP` und die Skripte statt ES-Module bleiben bewusst, damit die Seiten per Doppelklick ohne Server laufen.
 
@@ -69,7 +78,7 @@ Wie Änderungen getestet werden, steht unter [Qualitätssicherung](qualitaetssic
 ```powershell
 powershell -ExecutionPolicy Bypass -File build.ps1
 ```
-Das Skript erzeugt zuerst die `index.html` jedes Fachs, bettet dann CSS und alle Skripte in `Mathe-Lernpfad.html`, `Physik-Lernpfad.html`, `Chemie-Lernpfad.html`, `Biologie-Lernpfad.html` und `Englisch-Lernpfad.html` ein und bricht mit einer Meldung ab, wenn etwas fehlt. Zum Schluss setzt es die Cache-Version in `sw.js` (Hash über alle Seiten); die Version muss deshalb nicht mehr von Hand hochgezählt werden. `build.ps1 -Check` baut nichts, sondern meldet nur, ob Dateien veraltet sind (der Test nutzt das).
+Das Skript erzeugt zuerst die `index.html` jedes Fachs, bettet dann CSS und alle Skripte in `Mathe-Lernpfad.html`, `Physik-Lernpfad.html`, `Chemie-Lernpfad.html`, `Biologie-Lernpfad.html`, `Englisch-Lernpfad.html`, `Geographie-Lernpfad.html` und `Geschichte-Lernpfad.html` ein und bricht mit einer Meldung ab, wenn etwas fehlt. Zum Schluss setzt es die Cache-Version in `sw.js` (Hash über alle Seiten); die Version muss deshalb nicht mehr von Hand hochgezählt werden. `build.ps1 -Check` baut nichts, sondern meldet nur, ob Dateien veraltet sind (der Test nutzt das).
 ## Aufbau eines Moduls (z. B. in `m7.js` oder `p78.js`)
 ```js
 M.push({ id, grade: '1-4' | '5/6' | '7' | '6' | '7/8', short, title, area, ks /* Lehrplan */, needs: [/* Modul-ids */],

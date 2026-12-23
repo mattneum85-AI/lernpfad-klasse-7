@@ -5,7 +5,7 @@
 //  - Einlesen: Der weiter fortgeschrittene Stand je Fach gewinnt; es wird nichts gelöscht, was weiter ist als die Datei.
 // Geladen von jedem Fach (vor app.js) und von der Zugangsseite. Aufruf aus den save()-Funktionen: LPSich.geaendert().
 (() => {
-  const FORMAT = 'lernpfad7-lernstand', FAECHER = ['mathe', 'physik', 'chemie', 'biologie', 'englisch'];
+  const FORMAT = 'lernpfad7-lernstand', FAECHER = ['mathe', 'physik', 'chemie', 'biologie', 'englisch', 'geographie', 'geschichte'];
   // je Gruppe: Lernstand und die Zusammenfassung für die Zugangsseite. Nur diese Schlüssel werden gesichert oder eingelesen.
   const GRUPPEN = [...FAECHER.map(f => [f + '-lernpfad-7.v1', 'lernpfad7.sum.' + f, f]), ['englisch-vokabeln.v1', 'lernpfad7.sum.vokabeln', 'Vokabeln']];
   const STATUS = 'lernpfad7.sicherung', DATEI = 'lernstand-klasse7.json', IDB = 'lernpfad7.sicherung';

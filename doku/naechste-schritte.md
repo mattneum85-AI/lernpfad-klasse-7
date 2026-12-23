@@ -12,3 +12,10 @@
 - Ein Arbeitsblatt mit den neuen Aufgaben für die Hand (Karten, Zahlenstrahl, Winkel) ausdrucken und auf Papier prüfen.
 - Weitere Aufgaben für die Hand, z. B. Punkte im Koordinatensystem setzen, Balken eines Diagramms ziehen, Teile eines Bildes beschriften (Zelle, Herz, Blüte).
 - Vorlesen auf Deutsch (Aufgaben und Merkwissen) – vorerst zurückgestellt.
+- Den Knopf „In OneDrive sichern“ auf dem Handy ausprobieren (Android und iPhone): Erscheint er, bietet das Teilen-Menü OneDrive an, kommt die Datei an?
+- Variante „nur ansehen“ für Eltern am Rechner: Die Lernstand-Datei im OneDrive-Ordner bei jedem Öffnen selbst einlesen, ohne je hineinzuschreiben, mit Anzeige, wann sie zuletzt vom Handy kam.
+- Lernempfehlungen auch auf der Fortschrittsseite jedes Fachs zeigen.
+- Geschichte: Fotos des Inhaltsverzeichnisses von Forum Geschichte 7 (ISBN 978-3-464-64343-3) machen, dann jedem Modul das Buchkapitel zuordnen (`book` in `geschichte/js/fach.js`) und fehlende Themen ergänzen.
+- Geographie: das Arbeitsheft Diercke Geographie 7 abgleichen; Atlasarbeit (Register, Planquadrate) als Aufgaben für die Hand, z. B. Orte auf einer stummen Karte zuordnen.
+- Geographie und Geschichte mit dem Stoffverteilungsplan der Schule abgleichen: Welche 7/8-Themen kommen in Klasse 7? (Geschichte folgt bisher der Aufteilung über die Fachpraktika.)
+- Je ein Geographie- und Geschichte-Arbeitsblatt ausdrucken und auf Papier prüfen (Zeitstrahl-Aufgaben, Klimadiagramme).

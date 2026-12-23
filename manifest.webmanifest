@@ -1,7 +1,7 @@
 {
   "name": "Lernpfad Klasse 7",
   "short_name": "Lernpfad 7",
-  "description": "Mathe und Physik für Klasse 7 (Gymnasium Sachsen-Anhalt): Merkwissen, Übungsaufgaben in drei Stufen und Arbeitsblätter zum Ausdrucken.",
+  "description": "Lernpfade für Klasse 7 (Gymnasium Sachsen-Anhalt) in Mathe, Physik, Chemie, Biologie, Englisch, Geographie und Geschichte: Merkwissen, Übungsaufgaben in Stufen und Arbeitsblätter zum Ausdrucken.",
   "lang": "de",
   "start_url": "./index.html",
   "scope": "./",
